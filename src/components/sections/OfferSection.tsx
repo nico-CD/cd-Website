@@ -10,7 +10,7 @@ const OfferSection = () => {
     ? [
         {
           title: "Capture the job",
-          body: "Web and phone intake that lands on a board — not a sticky note or a lost text.",
+          body: "Web and phone intake that lands on a board, not a sticky note or a lost text.",
         },
         {
           title: "Run the day",
@@ -24,7 +24,7 @@ const OfferSection = () => {
     : [
         {
           title: "Capture el trabajo",
-          body: "Captación web y telefónica que cae en un tablero — no en un post-it o un texto perdido.",
+          body: "Captación web y telefónica que cae en un tablero, no en un post-it o un texto perdido.",
         },
         {
           title: "Corra el día",

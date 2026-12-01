@@ -64,7 +64,7 @@ To complete the loop, the AI Agent must configure an n8n workflow with the follo
 *If you are an AI agent building a new version of this site, follow these rules:*
 
 1.  **Stop Asterisk Proliferation**: Never allow list items to be prefixed with `*` or `-` in the final UI text. Integrate them into cohesive paragraphs.
-2.  **No Em Dashes**: Avoid `—` in copy. Use commas or colons for a more human, direct tone.
+2.  **No Em Dashes**: Avoid `-` in copy. Use commas or colons for a more human, direct tone.
 3.  **Industrial "Stress" Test**: When building data visualizations, make them react to user input. If numbers go up, make the UI "glow" or "vibrate" to show the impact of the data.
 4.  **Dark Mode First**: Do not implement a light mode toggle. The brand identity depends on the "Deep Black" industrial aesthetic.
 5.  **Performance Over Flavor**: Prioritize fast page loads (Vite/Brotli) over heavy SVG illustrations. Use code-based effects (gradients/glassmorphism) instead of images.

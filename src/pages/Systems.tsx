@@ -14,7 +14,7 @@ const Systems = () => {
         {
           n: "01",
           title: "Who it's for",
-          body: "Local operators — waste, HVAC, plumbing, and the rest of the trades — who lose jobs to missed calls, paper dispatch, and money that never shows paid on one screen.",
+          body: "Local operators, waste, HVAC, plumbing, and the rest of the trades who lose jobs to missed calls, paper dispatch, and money that never shows paid on one screen.",
         },
         {
           n: "02",
@@ -24,7 +24,7 @@ const Systems = () => {
         {
           n: "03",
           title: "What we ship",
-          body: "Intake that lands on an owner board. Jobs that move with clear status. Money that shows paid. English and Spanish. Built around how your shop actually runs — not another generic login.",
+          body: "Intake that lands on an owner board. Jobs that move with clear status. Money that shows paid. English and Spanish. Built around how your shop actually runs, not another generic login.",
         },
         {
           n: "04",
@@ -36,7 +36,7 @@ const Systems = () => {
         {
           n: "01",
           title: "Para quién es",
-          body: "Operadores locales — residuos, HVAC, plomería y demás oficios — que pierden trabajos por llamadas perdidas, despacho en papel y dinero que nunca aparece pagado en una sola pantalla.",
+          body: "Operadores locales, residuos, HVAC, plomería y demás oficios que pierden trabajos por llamadas perdidas, despacho en papel y dinero que nunca termina pagado en una sola pantalla.",
         },
         {
           n: "02",
@@ -46,7 +46,7 @@ const Systems = () => {
         {
           n: "03",
           title: "Qué entregamos",
-          body: "Captación que cae en un tablero de dueño. Trabajos que avanzan con estado claro. Dinero que se ve pagado. Inglés y español. Hecho a cómo corre su taller — no otro login genérico.",
+          body: "Captación que cae en un tablero de dueño. Trabajos que avanzan con estado claro. Dinero que se ve pagado. Inglés y español. Hecho a cómo corre su taller, no otro login genérico.",
         },
         {
           n: "04",
@@ -85,8 +85,8 @@ const Systems = () => {
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
               {en
-                ? "We build the path from a lead hitting your shop to money in the account — with your name on the board."
-                : "Construimos el camino desde que un lead llega a su taller hasta el dinero en la cuenta — con su nombre en el tablero."}
+                ? "We build the path from a lead hitting your shop to money in the account, with your name on the board."
+                : "Construimos el camino desde que un lead llega a su taller hasta el dinero en la cuenta, con su nombre en el tablero."}
             </p>
           </div>
         </section>
