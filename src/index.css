@@ -41,6 +41,41 @@
     @apply border-border;
   }
 
+  /* WCAG 2.4.7 / 2.4.11: visible keyboard focus on every interactive element. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* WCAG 2.4.1: skip link, first focusable element. */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 0;
+    z-index: 100;
+    transform: translateY(-120%);
+    border-radius: 0.25rem;
+    background: #10b981;
+    color: #09090b;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  .skip-link:focus {
+    transform: translateY(0.75rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Space Grotesk', system-ui, sans-serif;

@@ -71,7 +71,7 @@ const Book = () => {
       />
       <Navbar />
 
-      <section className="relative flex min-h-screen flex-col items-center overflow-hidden bg-background px-4 pb-24 pt-28 sm:px-6">
+      <main id="main" tabIndex={-1} className="relative flex min-h-screen flex-col items-center overflow-hidden bg-background px-4 pb-24 pt-28 sm:px-6">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.28]"
           style={{
@@ -178,7 +178,7 @@ const Book = () => {
             ))}
           </div>
         </motion.div>
-      </section>
+      </main>
 
       <Footer />
     </div>

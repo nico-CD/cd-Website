@@ -100,7 +100,7 @@ const Start = () => {
         </div>
       </header>
 
-      <main className="relative z-10">
+      <main id="main" tabIndex={-1} className="relative z-10">
         <div
           className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.22]"
           style={{

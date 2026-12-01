@@ -50,7 +50,7 @@ function Field({
 function Stat({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
     <div className="border border-white/10 bg-background/80 p-4 md:p-5">
-      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500">{label}</p>
+      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400">{label}</p>
       <p className={`mt-2 font-mono text-3xl font-bold tabular-nums ${accent ? "text-[#10b981]" : "text-foreground"}`}>
         {value}
       </p>
@@ -112,7 +112,7 @@ const Tools = () => {
         }
       />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="relative overflow-hidden border-b border-white/10 px-6 pb-14 pt-28 md:pb-16 md:pt-36">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.2]"
@@ -221,7 +221,7 @@ const Tools = () => {
             </div>
           </section>
 
-          <p className="text-xs text-zinc-500">{disclaimer}</p>
+          <p className="text-xs text-zinc-400">{disclaimer}</p>
 
           <div className="flex flex-col gap-3 border-t border-white/10 pt-10 sm:flex-row sm:flex-wrap">
             <Link

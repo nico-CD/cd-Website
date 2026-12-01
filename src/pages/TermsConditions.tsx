@@ -13,7 +13,7 @@ const TermsConditions = () => {
         description={t.termsOfService.titleMain}
       />
       <Navbar />
-      <main className="flex-1 px-6 py-40 mx-auto max-w-4xl w-full">
+      <main id="main" tabIndex={-1} className="flex-1 px-6 py-40 mx-auto max-w-4xl w-full">
         <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tight mb-12 text-foreground">
           {t.termsOfService.titleMain} <span className="text-[#10b981] italic">{t.termsOfService.titleAccent}</span>
         </h1>

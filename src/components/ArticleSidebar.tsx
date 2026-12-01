@@ -23,7 +23,7 @@ const ArticleSidebar = () => {
                   "block border-l-2 px-4 py-3 text-sm font-bold uppercase tracking-tight transition-all",
                   id === article.id
                     ? "border-[#10b981] bg-[#10b981]/10 text-foreground"
-                    : "border-transparent text-zinc-500 hover:border-[#27272A] hover:text-foreground"
+                    : "border-transparent text-zinc-400 hover:border-[#27272A] hover:text-foreground"
                 )}
               >
                 {article.title}

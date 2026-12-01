@@ -66,7 +66,7 @@ const Systems = () => {
         }
       />
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
         <section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-28 md:pb-20 md:pt-36">
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.2]"

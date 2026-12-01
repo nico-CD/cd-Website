@@ -25,7 +25,7 @@ const NotFound = () => {
       />
       <Navbar />
 
-      <main className="relative z-10 flex flex-grow flex-col items-center justify-center px-6 pb-24 pt-32">
+      <main id="main" tabIndex={-1} className="relative z-10 flex flex-grow flex-col items-center justify-center px-6 pb-24 pt-32">
         <div
           className="pointer-events-none fixed inset-0 z-[-1]"
           style={{

@@ -7,12 +7,13 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { ThemeProvider } from "./components/theme-provider";
 import { HelmetProvider } from "react-helmet-async";
 import { LanguageProvider } from "./components/LanguageProvider";
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import StructuredData from "./components/StructuredData";
 import ScrollToTop from "./components/ScrollToTop";
 import PageProgressBar from "./components/PageProgressBar";
 import Breadcrumbs from "./components/Breadcrumbs";
 import SEOManager from "./components/SEOManager";
+import SkipLink from "./components/SkipLink";
 import Index from "./pages/Index";
 
 const NotFound = React.lazy(() => import("./pages/NotFound"));
@@ -37,6 +38,8 @@ const App = () => (
           <BrowserRouter>
             <ScrollToTop />
             <LanguageProvider>
+              <MotionConfig reducedMotion="user">
+              <SkipLink />
               <SEOManager />
               <PageProgressBar />
               <StructuredData />
@@ -84,6 +87,7 @@ const App = () => (
               </Suspense>
               <Toaster />
               <Sonner />
+              </MotionConfig>
             </LanguageProvider>
           </BrowserRouter>
         </TooltipProvider>

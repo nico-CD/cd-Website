@@ -34,7 +34,7 @@ const FAQPage = () => {
             />
             <Navbar />
             
-            <main className="pt-32 pb-24 px-6 max-w-4xl mx-auto w-full">
+            <main id="main" tabIndex={-1} className="pt-32 pb-24 px-6 max-w-4xl mx-auto w-full">
                 <motion.div {...revealProps} className="space-y-16">
                     <div className="space-y-4">
                         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-black uppercase tracking-tight leading-[0.9] text-foreground transition-all break-words text-balance">

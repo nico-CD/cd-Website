@@ -92,7 +92,7 @@ const ArticleDetail = () => {
       <div className="relative flex min-h-screen flex-col bg-background pt-20 lg:flex-row">
         <ArticleSidebar />
 
-        <main className="relative flex-1 overflow-x-hidden lg:ml-80">
+        <main id="main" tabIndex={-1} className="relative flex-1 overflow-x-hidden lg:ml-80">
           <div className="relative z-10 mx-auto max-w-6xl space-y-16 px-6 py-12 md:px-12 md:py-20">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -139,7 +139,7 @@ const ArticleDetail = () => {
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6 border-t border-[#27272A] pt-6 text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
+                <div className="flex flex-wrap items-center gap-6 border-t border-[#27272A] pt-6 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
                   <span className="inline-flex items-center gap-2">
                     <Calendar className="h-3.5 w-3.5 text-[#10b981]" />
                     {article.date}

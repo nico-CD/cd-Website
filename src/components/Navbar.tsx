@@ -18,7 +18,7 @@ const Navbar = () => {
         <div className="relative h-9 w-9 shrink-0 overflow-hidden sm:h-10 sm:w-10">
           <img
             src="/bull_PNGs/vect.bull.svg"
-            alt="Carrillo Dynamics Logo"
+            alt=""
             className="h-full w-full object-contain transition-transform group-hover:scale-105"
           />
         </div>
@@ -48,7 +48,8 @@ const Navbar = () => {
 
         <button
           type="button"
-          className="inline-flex h-9 items-center border border-zinc-800 px-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400 transition-all hover:border-[#10b981] hover:bg-zinc-900/50 hover:text-white sm:px-4"
+          aria-label={lang === "en" ? "Switch language to Spanish (ES)" : "Cambiar idioma a inglés (EN)"}
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-zinc-800 px-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400 transition-all hover:border-[#10b981] hover:bg-zinc-900/50 hover:text-white sm:px-4"
           onClick={() => setLanguage(lang === "en" ? "es" : "en")}
         >
           <span className="sm:hidden">{lang === "en" ? "ES" : "EN"}</span>

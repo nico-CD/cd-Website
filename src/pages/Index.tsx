@@ -32,6 +32,7 @@ const Index = () => {
             <SEOManager />
             <Navbar />
 
+            <main id="main" tabIndex={-1}>
             {/* SEGMENT 1: HERO */}
             <section className="border-b border-foreground/5">
                 <Hero />
@@ -43,6 +44,7 @@ const Index = () => {
                 <HowItWorks />
                 <VideoGate />
             </Suspense>
+            </main>
 
             <Footer />
         </div>

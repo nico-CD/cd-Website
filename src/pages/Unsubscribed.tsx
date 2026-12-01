@@ -17,7 +17,7 @@ const Unsubscribed = () => {
             />
             <Navbar />
             
-            <main className="flex-1 flex flex-col items-center justify-center px-6 py-24 relative z-10">
+            <main id="main" tabIndex={-1} className="flex-1 flex flex-col items-center justify-center px-6 py-24 relative z-10">
                 <motion.div 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

@@ -36,7 +36,7 @@ const ArticlesPage = () => {
         <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-[720px] w-[720px] object-contain" />
       </div>
 
-      <main className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-32">
+      <main id="main" tabIndex={-1} className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-32">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.22]"
           style={{
@@ -138,11 +138,11 @@ const ArticlesPage = () => {
                   </p>
                 </div>
                 <div className="mt-8 flex items-center justify-between border-t border-[#27272A] pt-5">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-500">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
                     <Clock className="h-3.5 w-3.5 text-[#10b981]/80" />
                     {article.readTime}
                   </span>
-                  <ArrowRight className="h-5 w-5 text-zinc-500 transition-all group-hover:translate-x-1 group-hover:text-[#10b981]" />
+                  <ArrowRight className="h-5 w-5 text-zinc-400 transition-all group-hover:translate-x-1 group-hover:text-[#10b981]" />
                 </div>
               </Link>
             ))}
