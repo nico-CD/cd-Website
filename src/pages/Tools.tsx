@@ -30,7 +30,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[10px] font-black uppercase tracking-widest text-zinc-400">
+      <label htmlFor={id} className="block text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400">
         {label}
       </label>
       <input
@@ -41,8 +41,19 @@ function Field({
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full rounded-md border border-white/15 bg-zinc-950 px-3 py-2.5 font-mono text-foreground outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+        className="mt-2 w-full border border-white/15 bg-zinc-950 px-3 py-3 font-mono text-base text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40"
       />
+    </div>
+  );
+}
+
+function Stat({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+  return (
+    <div className="border border-white/10 bg-background/80 p-4 md:p-5">
+      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500">{label}</p>
+      <p className={`mt-2 font-mono text-3xl font-bold tabular-nums ${accent ? "text-[#10b981]" : "text-foreground"}`}>
+        {value}
+      </p>
     </div>
   );
 }
@@ -101,25 +112,40 @@ const Tools = () => {
         }
       />
       <Navbar />
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-28 md:pt-32">
-        <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#10b981]">
-          {en ? "Owner tools" : "Herramientas"}
-        </p>
-        <h1 className="mt-3 font-display text-4xl font-black uppercase tracking-tight md:text-5xl">
-          {en ? "Run the numbers." : "Haga las cuentas."}
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg text-zinc-300">
-          {en
-            ? "Open calculators. No email wall. Bookmark them if the dollar figure hits."
-            : "Calculadoras abiertas. Sin pedir correo. Guárdelas si el número le pega."}
-        </p>
+      <main>
+        <section className="relative overflow-hidden border-b border-white/10 px-6 pb-14 pt-28 md:pb-16 md:pt-36">
+          <div
+            className="pointer-events-none absolute inset-0 opacity-[0.2]"
+            style={{
+              backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
+            }}
+            aria-hidden
+          />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(16,185,129,0.12),transparent_45%)]" aria-hidden />
+          <div className="relative mx-auto max-w-5xl">
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
+              {en ? "Owner tools" : "Herramientas"}
+            </p>
+            <h1 className="mt-4 font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
+              {en ? "Run the numbers." : "Haga las cuentas."}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg font-medium text-zinc-300">
+              {en
+                ? "Open calculators. No email wall. Bookmark them if the dollar figure hits."
+                : "Calculadoras abiertas. Sin pedir correo. Guárdelas si el número le pega."}
+            </p>
+          </div>
+        </section>
 
-        <div className="mt-14 space-y-16">
-          <section aria-labelledby="tool-capacity" className="border border-white/10 p-6 md:p-8">
-            <h2 id="tool-capacity" className="text-xl font-black uppercase md:text-2xl">
+        <div className="mx-auto max-w-5xl space-y-8 px-6 py-12 md:space-y-10 md:py-16">
+          <section
+            aria-labelledby="tool-capacity"
+            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          >
+            <h2 id="tool-capacity" className="text-xl font-black uppercase tracking-tight md:text-2xl">
               {en ? "Capacity ROI" : "ROI de capacidad"}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
                 ? "How much productive capacity you get back if manual work leaves the week."
                 : "Cuánta capacidad productiva recupera si el trabajo manual sale de la semana."}
@@ -134,29 +160,24 @@ const Tools = () => {
                 min={0}
               />
             </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2" aria-live="polite">
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">
-                  {en ? "Hours / year recovered" : "Horas / año recuperadas"}
-                </p>
-                <p className="mt-1 font-mono text-3xl font-bold text-[#10b981]">
-                  {capacity.hours.toLocaleString(en ? "en-US" : "es-US")}
-                </p>
-              </div>
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">
-                  {en ? "FTU equivalent" : "Equivalente FTU"}
-                </p>
-                <p className="mt-1 font-mono text-3xl font-bold text-[#10b981]">{capacity.ftu}</p>
-              </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2" aria-live="polite">
+              <Stat
+                label={en ? "Hours / year recovered" : "Horas / año recuperadas"}
+                value={capacity.hours.toLocaleString(en ? "en-US" : "es-US")}
+                accent
+              />
+              <Stat label={en ? "FTU equivalent" : "Equivalente FTU"} value={capacity.ftu} accent />
             </div>
           </section>
 
-          <section aria-labelledby="tool-missed" className="border border-white/10 p-6 md:p-8">
-            <h2 id="tool-missed" className="text-xl font-black uppercase md:text-2xl">
+          <section
+            aria-labelledby="tool-missed"
+            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          >
+            <h2 id="tool-missed" className="text-xl font-black uppercase tracking-tight md:text-2xl">
               {en ? "Missed-job cost" : "Costo de trabajos perdidos"}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
                 ? "Missed calls or web leads × close rate × average ticket. Money left on the table."
                 : "Llamadas o leads perdidos × tasa de cierre × ticket promedio. Dinero dejado en la mesa."}
@@ -166,23 +187,20 @@ const Tools = () => {
               <Field id="close" label={en ? "Close rate %" : "Tasa de cierre %"} value={closeRate} onChange={setCloseRate} />
               <Field id="ticket" label={en ? "Avg ticket $" : "Ticket promedio $"} value={ticket} onChange={setTicket} step={10} />
             </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-3" aria-live="polite">
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Per month" : "Al mes"}</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-[#10b981]">{formatMoney(missed$.monthly, lang)}</p>
-              </div>
-              <div className="bg-zinc-950/60 p-4 sm:col-span-2">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Per year" : "Al año"}</p>
-                <p className="mt-1 font-mono text-3xl font-bold text-[#10b981]">{formatMoney(missed$.yearly, lang)}</p>
-              </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2" aria-live="polite">
+              <Stat label={en ? "Per month" : "Al mes"} value={formatMoney(missed$.monthly, lang)} accent />
+              <Stat label={en ? "Per year" : "Al año"} value={formatMoney(missed$.yearly, lang)} accent />
             </div>
           </section>
 
-          <section aria-labelledby="tool-price" className="border border-white/10 p-6 md:p-8">
-            <h2 id="tool-price" className="text-xl font-black uppercase md:text-2xl">
+          <section
+            aria-labelledby="tool-price"
+            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          >
+            <h2 id="tool-price" className="text-xl font-black uppercase tracking-tight md:text-2xl">
               {en ? "True job price" : "Precio real del trabajo"}
             </h2>
-            <p className="mt-2 text-sm text-zinc-400">
+            <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
                 ? "Labor + materials + overhead + target margin. Shows price, profit, and markup so margin and markup stay distinct."
                 : "Mano de obra + materiales + overhead + margen meta. Muestra precio, ganancia y markup para no confundir margen con markup."}
@@ -195,50 +213,38 @@ const Tools = () => {
               <Field id="overhead" label={en ? "Overhead on job $" : "Overhead del trabajo $"} value={overhead} onChange={setOverhead} />
               <Field id="margin" label={en ? "Target margin %" : "Margen meta %"} value={margin} onChange={setMargin} />
             </div>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Total cost" : "Costo total"}</p>
-                <p className="mt-1 font-mono text-2xl font-bold">{formatMoney(priced.cost, lang)}</p>
-              </div>
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Price to charge" : "Precio a cobrar"}</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[#10b981]">{formatMoney(priced.price, lang)}</p>
-              </div>
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Profit" : "Ganancia"}</p>
-                <p className="mt-1 font-mono text-2xl font-bold">{formatMoney(priced.profit, lang)}</p>
-              </div>
-              <div className="bg-zinc-950/60 p-4">
-                <p className="text-[10px] font-black uppercase tracking-widest text-zinc-500">{en ? "Markup on cost" : "Markup sobre costo"}</p>
-                <p className="mt-1 font-mono text-2xl font-bold">{priced.markupPct.toFixed(1)}%</p>
-              </div>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-live="polite">
+              <Stat label={en ? "Total cost" : "Costo total"} value={formatMoney(priced.cost, lang)} />
+              <Stat label={en ? "Price to charge" : "Precio a cobrar"} value={formatMoney(priced.price, lang)} accent />
+              <Stat label={en ? "Profit" : "Ganancia"} value={formatMoney(priced.profit, lang)} />
+              <Stat label={en ? "Markup on cost" : "Markup sobre costo"} value={`${priced.markupPct.toFixed(1)}%`} />
             </div>
           </section>
-        </div>
 
-        <p className="mt-10 text-xs text-zinc-500">{disclaimer}</p>
+          <p className="text-xs text-zinc-500">{disclaimer}</p>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-10 sm:flex-row">
-          <Link
-            to="/book"
-            className="inline-flex items-center justify-center rounded-md bg-[#10b981] px-6 py-3.5 text-sm font-bold uppercase text-zinc-950 hover:bg-[#0ea672]"
-          >
-            {en ? "Book a call" : "Agende su llamada"}
-          </Link>
-          <a
-            href={DEMO_HUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-md border border-white/15 px-6 py-3.5 text-sm font-semibold uppercase text-zinc-200 hover:border-[#10b981]/50"
-          >
-            {en ? "Try a demo" : "Prueba un demo"}
-          </a>
-          <Link
-            to="/systems"
-            className="inline-flex items-center justify-center rounded-md border border-white/15 px-6 py-3.5 text-sm font-semibold uppercase text-zinc-200 hover:border-[#10b981]/50"
-          >
-            {en ? "What we build" : "Qué construimos"}
-          </Link>
+          <div className="flex flex-col gap-3 border-t border-white/10 pt-10 sm:flex-row sm:flex-wrap">
+            <Link
+              to="/book"
+              className="inline-flex items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
+            >
+              {en ? "Book a call" : "Agende su llamada"}
+            </Link>
+            <a
+              href={DEMO_HUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+            >
+              {en ? "Try a demo" : "Prueba un demo"}
+            </a>
+            <Link
+              to="/systems"
+              className="inline-flex items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+            >
+              {en ? "What we build" : "Qué construimos"}
+            </Link>
+          </div>
         </div>
       </main>
       <Footer />
