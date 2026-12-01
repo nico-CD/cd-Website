@@ -6,6 +6,7 @@ import SEOManager from "@/components/SEOManager";
 import { useLocation } from "react-router-dom";
 
 // Lazy load below-the-fold components
+const OfferSection = React.lazy(() => import("@/components/sections/OfferSection"));
 const HowItWorks = React.lazy(() => import("@/components/sections/HowItWorks"));
 const VideoGate = React.lazy(() => import("@/components/sections/VideoGate"));
 
@@ -38,6 +39,7 @@ const Index = () => {
 
             {/* SEGMENT 2 & 3: BELOW THE FOLD */}
             <Suspense fallback={<div className="min-h-screen bg-background" />}>
+                <OfferSection />
                 <HowItWorks />
                 <VideoGate />
             </Suspense>

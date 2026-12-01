@@ -28,7 +28,9 @@ const Navbar = () => {
             </Link>
 
             <div className="flex shrink-0 items-center gap-2 sm:gap-4 md:gap-6">
-                <nav className="hidden md:flex items-center gap-8 mr-8">
+                <nav className="hidden md:flex items-center gap-8 mr-8" aria-label="Primary">
+                    <Link to="/systems" className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 hover:text-[#10b981] transition-colors">{lang === "en" ? "Systems" : "Sistemas"}</Link>
+                    <Link to="/tools" className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 hover:text-[#10b981] transition-colors">{lang === "en" ? "Tools" : "Herramientas"}</Link>
                     <Link to="/resources" className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 hover:text-[#10b981] transition-colors">{t.nav.articles}</Link>
                     <Link to="/faq" className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400 hover:text-[#10b981] transition-colors">{t.nav.faq}</Link>
                 </nav>

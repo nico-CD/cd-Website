@@ -26,6 +26,8 @@ function generate() {
 
         const staticPages = [
             { path: '', freq: 'weekly', priority: '1.0' },
+            { path: 'systems', freq: 'weekly', priority: '0.95' },
+            { path: 'tools', freq: 'weekly', priority: '0.9' },
             { path: 'faq', freq: 'monthly', priority: '0.8' },
             { path: 'resources', freq: 'weekly', priority: '0.9' },
             { path: 'book', freq: 'weekly', priority: '0.9' },
