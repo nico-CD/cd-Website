@@ -139,7 +139,7 @@ export const i18nData: Record<Language, I18nContent> = {
             capacityImpact: "Capacity Impact",
             scaleMonitor: "Scalability Monitor",
             growthPotential: "Growth Potential",
-            summaryTemplate: "Reclaiming {ftu} FTU means winning back the actual capacity of over {wholeFtu} additional full-time operator(s). We don't just save time; we recover your team's productive capacity without adding a single dollar to your payroll.",
+            summaryTemplate: "Reclaiming about {ftu} full-time worker equivalents means winning back the capacity of over {wholeFtu} additional full-time operator(s). We don't just save time; we recover your team's productive capacity without adding a single dollar to your payroll.",
             bookStrategy: "15-min call",
             successTitle: "Analysis Complete.",
             successSub: "Your custom ROI breakdown has been engineered. Download the PDF and book your session below.",
@@ -149,19 +149,19 @@ export const i18nData: Record<Language, I18nContent> = {
             title: "Privacy Policy",
             titleMain: "Privacy",
             titleAccent: "Policy",
-            lastUpdated: "Last updated: September 25, 2026",
+            lastUpdated: "Last updated: December 1, 2026",
             sections: [
                 {
                     title: "01. Who we are",
-                    content: "Carrillo Dynamics LLC (\"Carrillo Dynamics,\" \"we,\" \"us\") builds systems and automations for local service businesses. We are based in Chicago, Illinois. Contact: engineering@carrillodynamics.com."
+                    content: "Carrillo Dynamics LLC (\"Carrillo Dynamics,\" \"we,\" \"us\") builds systems for local shops: intake, owner boards, and paid workflows. We are based in Chicago, Illinois. Contact: engineering@carrillodynamics.com."
                 },
                 {
                     title: "02. What we collect",
-                    content: "We collect information you choose to share: name, email, company details, and notes you send by email or through our booking calendar (Calendly). If you browse our sites, standard technical data such as IP address, browser type, and pages viewed may be collected by our hosting providers for security and performance."
+                    content: "We collect information you choose to share: name, email, phone, company details, and notes you send by email, website forms, or our booking calendar (Calendly). Calculator pages on /tools do not require an account; if you only run numbers and leave, we do not collect those inputs as a profile. If you browse our sites, standard technical data such as IP address, browser type, and pages viewed may be collected by our hosting providers for security and performance."
                 },
                 {
                     title: "03. How we use information",
-                    content: "We use your information to respond to inquiries, schedule 15-min calls, deliver project work, improve our sites, and meet legal obligations. We do not sell your personal information."
+                    content: "We use your information to respond to inquiries, schedule 15-minute calls, follow up on sales conversations, deliver project work, improve our sites, and meet legal obligations. We do not sell your personal information."
                 },
                 {
                     title: "04. Sharing",
@@ -169,30 +169,34 @@ export const i18nData: Record<Language, I18nContent> = {
                 },
                 {
                     title: "05. Demo and portfolio sites",
-                    content: "The trade sites hosted on subdomains such as hvac.carrillodynamics.com, plumbing.carrillodynamics.com, and related demo URLs are demonstration and portfolio demos built by Carrillo Dynamics. They are not live customer businesses. Phone numbers shown on those demos are fictional (for example 555 numbers). Booking links and engineering@carrillodynamics.com contact Carrillo Dynamics, not an independent trade company."
+                    content: "The trade sites hosted on subdomains such as hvac.carrillodynamics.com, plumbing.carrillodynamics.com, beauty, barber, and related demo URLs are demonstration and portfolio demos built by Carrillo Dynamics. They are not live customer businesses. Phone numbers shown on those demos may be fictional (for example 555 numbers). Booking links and engineering@carrillodynamics.com contact Carrillo Dynamics, not an independent trade company."
                 },
                 {
-                    title: "06. Cookies and analytics",
+                    title: "06. Owner tools and calculators",
+                    content: "Pages such as /tools provide planning calculators (capacity, missed-job cost, job pricing). Inputs you type there are for your own estimate on your device unless you separately send us information by form, email, or booking. Calculator results are not stored by us as advice or as a financial record."
+                },
+                {
+                    title: "07. Cookies and analytics",
                     content: "Our sites may use essential cookies to function. If we use analytics tools, they help us understand aggregate traffic. You can control cookies through your browser settings."
                 },
                 {
-                    title: "07. Retention and security",
-                    content: "We keep project and inquiry records as long as needed for the relationship and legal requirements, then delete or anonymize them when no longer needed. We take reasonable steps to protect data, but no online system is perfectly secure."
+                    title: "08. Retention and security",
+                    content: "We keep project and inquiry records as long as needed for the relationship, sales follow-up, and legal requirements, then delete or anonymize them when no longer needed. We take reasonable steps to protect data, but no online system is perfectly secure."
                 },
                 {
-                    title: "08. Your choices",
+                    title: "09. Your choices",
                     content: "Email engineering@carrillodynamics.com to request access, correction, or deletion of personal information we hold about you, subject to applicable law. If you booked a call through Calendly, you can also manage that booking in Calendly."
                 },
                 {
-                    title: "09. Children",
+                    title: "10. Children",
                     content: "Our services are directed to businesses and adults. We do not knowingly collect personal information from children under 13."
                 },
                 {
-                    title: "10. Changes",
+                    title: "11. Changes",
                     content: "We may update this policy from time to time. The \"Last updated\" date at the top will change when we do. Continued use of the sites after updates means you accept the revised policy."
                 },
                 {
-                    title: "11. Contact",
+                    title: "12. Contact",
                     content: "Questions about privacy: engineering@carrillodynamics.com. Carrillo Dynamics LLC, Chicago, IL, United States."
                 }
             ]
@@ -201,50 +205,54 @@ export const i18nData: Record<Language, I18nContent> = {
             title: "Terms of Service",
             titleMain: "Terms of",
             titleAccent: "Service",
-            lastUpdated: "Last updated: September 25, 2026",
+            lastUpdated: "Last updated: December 1, 2026",
             sections: [
                 {
                     title: "01. Agreement",
-                    content: "By using carrillodynamics.com, demo.carrillodynamics.com, related trade demo subdomains, or booking a call with us, you agree to these Terms. If you do not agree, do not use the sites or services."
+                    content: "By using carrillodynamics.com (including /systems and /tools), demo.carrillodynamics.com, related trade demo subdomains, or booking a call with us, you agree to these Terms. If you do not agree, do not use the sites or services."
                 },
                 {
                     title: "02. What we do",
-                    content: "Carrillo Dynamics LLC designs and builds systems and automations for service businesses. Project scope, fees, and timelines are set in a separate proposal or agreement for each engagement. A free 15-min call does not create a paid project until both parties agree in writing (including email)."
+                    content: "Carrillo Dynamics LLC designs and builds systems for local shops. Project scope, fees, and timelines are set in a separate proposal or agreement for each engagement. A free 15-minute call is informational only. It does not create a paid project, employment, partnership, or attorney-client or CPA relationship until both parties agree in writing (including email)."
                 },
                 {
                     title: "03. Demo and portfolio sites",
-                    content: "Trade demos (including but not limited to HVAC, plumbing, electrical, waste, roofing, towing, and landscaping subdomains under carrillodynamics.com) are samples of systems we can build. They are not live businesses of independent operating companies unless we expressly say otherwise. Fictional business names, reviews, addresses, and 555 phone numbers are for demonstration only. Do not rely on demo content as real service offerings, licensing, or insurance claims."
+                    content: "Trade demos (including HVAC, plumbing, electrical, waste, roofing, towing, landscaping, beauty, barber, and related subdomains under carrillodynamics.com) are samples of systems we can build. They are not live businesses of independent operating companies unless we expressly say otherwise. Fictional business names, reviews, addresses, and 555 phone numbers are for demonstration only. Do not rely on demo content as real service offerings, licensing, or insurance claims."
                 },
                 {
                     title: "04. No professional advice on demos",
                     content: "Demo forms, chat widgets, and booking UIs may simulate shop workflows. Submitting a demo form does not create a service contract with a trade company and does not guarantee a response from a field technician."
                 },
                 {
-                    title: "05. Intellectual property",
+                    title: "05. Owner tools and estimates",
+                    content: "Calculators and planning tools on /tools (and similar pages) produce estimates for discussion only. They are not financial, tax, legal, or investment advice. Figures depend on the numbers you enter. We do not guarantee savings, revenue, capacity gains, or project outcomes. Do not make business decisions based solely on these tools."
+                },
+                {
+                    title: "06. Intellectual property",
                     content: "Unless a signed project agreement says otherwise: (a) Carrillo Dynamics owns the demos, branding, and pre-existing tools we bring to a project; (b) after full payment for custom work delivered to you, you own the custom deliverables described in that agreement; (c) you may not copy, resell, or republish our demos or marketing site content without written permission."
                 },
                 {
-                    title: "06. Acceptable use",
+                    title: "07. Acceptable use",
                     content: "You may not misuse the sites (including attempts to break security, scrape at abusive scale, spam forms, or use the sites for unlawful purposes)."
                 },
                 {
-                    title: "07. Disclaimers",
-                    content: "Sites and demos are provided \"as is.\" We do not warrant uninterrupted or error-free operation. Results from automation projects vary by business and are not guaranteed."
+                    title: "08. Disclaimers",
+                    content: "Sites, demos, and tools are provided \"as is.\" We do not warrant uninterrupted or error-free operation. Results from systems and automation projects vary by business and are not guaranteed."
                 },
                 {
-                    title: "08. Limitation of liability",
-                    content: "To the maximum extent allowed by Illinois law, Carrillo Dynamics LLC is not liable for indirect, incidental, special, consequential, or lost-profit damages arising from use of the sites or services. Our total liability for any claim related to the sites is limited to one hundred U.S. dollars (USD $100), and for paid project work is limited to the fees you paid us for that project in the three months before the claim."
+                    title: "09. Limitation of liability",
+                    content: "To the maximum extent allowed by Illinois law, Carrillo Dynamics LLC is not liable for indirect, incidental, special, consequential, or lost-profit damages arising from use of the sites, demos, tools, or services. Our total liability for any claim related to the sites or tools is limited to one hundred U.S. dollars (USD $100), and for paid project work is limited to the fees you paid us for that project in the three months before the claim."
                 },
                 {
-                    title: "09. Indemnity",
+                    title: "10. Indemnity",
                     content: "You agree to indemnify and hold Carrillo Dynamics LLC harmless from claims arising out of your misuse of the sites or your breach of these Terms."
                 },
                 {
-                    title: "10. Governing law",
+                    title: "11. Governing law",
                     content: "These Terms are governed by the laws of the State of Illinois, without regard to conflict-of-law rules. Disputes will be resolved in state or federal courts located in Illinois, unless a project agreement specifies otherwise."
                 },
                 {
-                    title: "11. Changes and contact",
+                    title: "12. Changes and contact",
                     content: "We may update these Terms; the \"Last updated\" date will change when we do. Questions: engineering@carrillodynamics.com."
                 }
             ]
@@ -477,7 +485,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             capacityImpact: "Impacto de Capacidad",
             scaleMonitor: "Monitor de Escalabilidad",
             growthPotential: "Potencial de Crecimiento",
-            summaryTemplate: "Recuperar {ftu} FTU significa liberar la capacidad real de más de {wholeFtu} operador(es) adicional(es) a tiempo completo. No solo ahorramos tiempo; recuperamos la capacidad productiva de su equipo sin añadir un solo dólara su nómina.",
+            summaryTemplate: "Recuperar unos {ftu} equivalentes a tiempo completo significa liberar la capacidad de más de {wholeFtu} operador(es) adicional(es). No solo ahorramos tiempo; recuperamos la capacidad productiva de su equipo sin añadir un solo dólar a su nómina.",
             bookStrategy: "Llamada de 15 min",
             successTitle: "Análisis Completado.",
             successSub: "Su desglose de ROI personalizado ha sido diseñado. Descargue el PDF y reserve su sesión a continuación.",
@@ -487,19 +495,19 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             title: "Política de Privacidad",
             titleMain: "Política de",
             titleAccent: "Privacidad",
-            lastUpdated: "Última actualización: 25 de septiembre de 2026",
+            lastUpdated: "Última actualización: 1 de diciembre de 2026",
             sections: [
                 {
                     title: "01. Quiénes somos",
-                    content: "Carrillo Dynamics LLC (\"Carrillo Dynamics,\" \"nosotros\") construye sistemas y automatizaciones para negocios de servicios locales. Estamos en Chicago, Illinois. Contacto: engineering@carrillodynamics.com."
+                    content: "Carrillo Dynamics LLC (\"Carrillo Dynamics,\" \"nosotros\") construye sistemas para talleres locales: captación, tableros de dueño y flujos hasta el cobro. Estamos en Chicago, Illinois. Contacto: engineering@carrillodynamics.com."
                 },
                 {
                     title: "02. Qué recopilamos",
-                    content: "Recopilamos la información que usted elige compartir: nombre, correo, datos de empresa y notas que envía por email o al agendar en nuestro calendario (Calendly). Si navega nuestros sitios, nuestros proveedores de hosting pueden recopilar datos técnicos estándar (IP, navegador, páginas vistas) por seguridad y rendimiento."
+                    content: "Recopilamos la información que usted elige compartir: nombre, correo, teléfono, datos de empresa y notas por email, formularios del sitio o nuestro calendario (Calendly). Las calculadoras en /tools no requieren cuenta; si solo hace números y se va, no guardamos esos datos como perfil. Si navega nuestros sitios, el hosting puede recopilar datos técnicos estándar (IP, navegador, páginas vistas) por seguridad y rendimiento."
                 },
                 {
                     title: "03. Cómo usamos la información",
-                    content: "Usamos su información para responder consultas, agendar llamadas de 15 min, entregar proyectos, mejorar los sitios y cumplir obligaciones legales. No vendemos su información personal."
+                    content: "Usamos su información para responder consultas, agendar llamadas de 15 minutos, dar seguimiento comercial, entregar proyectos, mejorar los sitios y cumplir obligaciones legales. No vendemos su información personal."
                 },
                 {
                     title: "04. Compartir datos",
@@ -507,30 +515,34 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
                 },
                 {
                     title: "05. Sitios demo y de portafolio",
-                    content: "Los sitios de oficios en subdominios como hvac.carrillodynamics.com, plumbing.carrillodynamics.com y demos relacionados son demos de demostración y portafolio hechos por Carrillo Dynamics. No son negocios de clientes en operación. Los teléfonos en esos demos son ficticios (por ejemplo números 555). Los enlaces de reserva y engineering@carrillodynamics.com contactan a Carrillo Dynamics, no a una empresa de oficio independiente."
+                    content: "Los sitios de oficios en subdominios como hvac.carrillodynamics.com, plumbing.carrillodynamics.com, belleza, barbería y demos relacionados son demos de demostración y portafolio hechos por Carrillo Dynamics. No son negocios de clientes en operación. Los teléfonos en esos demos pueden ser ficticios (por ejemplo números 555). Los enlaces de reserva y engineering@carrillodynamics.com contactan a Carrillo Dynamics, no a una empresa de oficio independiente."
                 },
                 {
-                    title: "06. Cookies y analítica",
+                    title: "06. Herramientas y calculadoras",
+                    content: "Páginas como /tools ofrecen calculadoras de planificación (capacidad, costo de trabajos perdidos, precio del trabajo). Lo que usted escribe ahí es para su estimación en su dispositivo, salvo que luego nos envíe datos por formulario, correo o reserva. No guardamos esos resultados como consejo ni como registro financiero."
+                },
+                {
+                    title: "07. Cookies y analítica",
                     content: "Los sitios pueden usar cookies esenciales. Si usamos herramientas de analítica, sirven para entender tráfico agregado. Puede controlar cookies en su navegador."
                 },
                 {
-                    title: "07. Conservación y seguridad",
-                    content: "Conservamos registros de proyectos y consultas el tiempo necesario para la relación y requisitos legales; luego los eliminamos o anonimizamos. Tomamos medidas razonables de seguridad, pero ningún sistema en línea es perfecto."
+                    title: "08. Conservación y seguridad",
+                    content: "Conservamos registros de proyectos y consultas el tiempo necesario para la relación, el seguimiento comercial y requisitos legales; luego los eliminamos o anonimizamos. Tomamos medidas razonables de seguridad, pero ningún sistema en línea es perfecto."
                 },
                 {
-                    title: "08. Sus opciones",
+                    title: "09. Sus opciones",
                     content: "Escriba a engineering@carrillodynamics.com para solicitar acceso, corrección o eliminación de datos personales, según la ley aplicable. Si agendó por Calendly, también puede gestionar esa reserva allí."
                 },
                 {
-                    title: "09. Menores",
+                    title: "10. Menores",
                     content: "Nuestros servicios están dirigidos a negocios y adultos. No recopilamos a sabiendas información de menores de 13 años."
                 },
                 {
-                    title: "10. Cambios",
+                    title: "11. Cambios",
                     content: "Podemos actualizar esta política. La fecha de \"Última actualización\" cambiará cuando lo hagamos. Seguir usando los sitios implica aceptar la política revisada."
                 },
                 {
-                    title: "11. Contacto",
+                    title: "12. Contacto",
                     content: "Preguntas de privacidad: engineering@carrillodynamics.com. Carrillo Dynamics LLC, Chicago, IL, Estados Unidos."
                 }
             ]
@@ -539,51 +551,55 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             title: "Términos de Servicio",
             titleMain: "Términos de",
             titleAccent: "Servicio",
-            lastUpdated: "Última actualización: 25 de septiembre de 2026",
+            lastUpdated: "Última actualización: 1 de diciembre de 2026",
             sections: [
                 {
                     title: "01. Acuerdo",
-                    content: "Al usar carrillodynamics.com, demo.carrillodynamics.com, subdominios demo de oficios relacionados, o al agendar una llamada, usted acepta estos Términos. Si no está de acuerdo, no use los sitios ni los servicios."
+                    content: "Al usar carrillodynamics.com (incluyendo /systems y /tools), demo.carrillodynamics.com, subdominios demo de oficios relacionados, o al agendar una llamada, usted acepta estos Términos. Si no está de acuerdo, no use los sitios ni los servicios."
                 },
                 {
                     title: "02. Qué hacemos",
-                    content: "Carrillo Dynamics LLC diseña y construye sistemas y automatizaciones para negocios de servicios. El alcance, honorarios y plazos se definen en una propuesta o acuerdo por proyecto. Una llamada gratuita de 15 min no crea un proyecto de pago hasta que ambas partes acuerden por escrito (incluido el correo)."
+                    content: "Carrillo Dynamics LLC diseña y construye sistemas para talleres locales. El alcance, honorarios y plazos se definen en una propuesta o acuerdo por proyecto. Una llamada gratuita de 15 minutos es solo informativa. No crea un proyecto de pago, empleo, sociedad ni relación abogado-cliente o contador hasta que ambas partes acuerden por escrito (incluido el correo)."
                 },
                 {
                     title: "03. Sitios demo y de portafolio",
-                    content: "Los demos de oficios (incluyendo HVAC, plomería, eléctrico, residuos, techado, grúas y paisajismo bajo carrillodynamics.com) son ejemplos de sistemas que podemos construir. No son negocios en operación de empresas independientes, salvo que indiquemos lo contrario. Nombres, reseñas, direcciones y teléfonos 555 son solo para demostración. No confíe en ese contenido como oferta real de servicio, licencias o seguros."
+                    content: "Los demos de oficios (incluyendo HVAC, plomería, eléctrico, residuos, techado, grúas, paisajismo, belleza, barbería y demos relacionados bajo carrillodynamics.com) son ejemplos de sistemas que podemos construir. No son negocios en operación de empresas independientes, salvo que indiquemos lo contrario. Nombres, reseñas, direcciones y teléfonos 555 son solo para demostración. No confíe en ese contenido como oferta real de servicio, licencias o seguros."
                 },
                 {
                     title: "04. Sin servicio real en demos",
                     content: "Formularios, chats y reservas en demos pueden simular flujos de un taller. Enviar un formulario demo no crea un contrato con una empresa de oficio ni garantiza respuesta de un técnico de campo."
                 },
                 {
-                    title: "05. Propiedad intelectual",
+                    title: "05. Herramientas y estimaciones",
+                    content: "Las calculadoras y herramientas de planificación en /tools (y páginas similares) producen estimaciones solo para conversación. No son consejo financiero, fiscal, legal ni de inversión. Las cifras dependen de los números que usted ingresa. No garantizamos ahorros, ingresos, capacidad ni resultados de proyecto. No tome decisiones de negocio solo con estas herramientas."
+                },
+                {
+                    title: "06. Propiedad intelectual",
                     content: "Salvo que un acuerdo de proyecto firmado diga lo contrario: (a) Carrillo Dynamics es dueño de los demos, marca y herramientas previas; (b) tras el pago completo del trabajo a medida entregado, usted es dueño de los entregables descritos en ese acuerdo; (c) no puede copiar, revender ni republicar nuestros demos o contenido de marketing sin permiso escrito."
                 },
                 {
-                    title: "06. Uso aceptable",
+                    title: "07. Uso aceptable",
                     content: "No puede hacer mal uso de los sitios (seguridad, scraping abusivo, spam en formularios o fines ilegales)."
                 },
                 {
-                    title: "07. Descargos",
-                    content: "Los sitios y demos se ofrecen \"tal cual\". No garantizamos operación ininterrumpida ni sin errores. Los resultados de proyectos de automatización varían y no están garantizados."
+                    title: "08. Descargos",
+                    content: "Los sitios, demos y herramientas se ofrecen \"tal cual\". No garantizamos operación ininterrumpida ni sin errores. Los resultados de sistemas y automatización varían y no están garantizados."
                 },
                 {
-                    title: "08. Límite de responsabilidad",
-                    content: "En la máxima medida permitida por la ley de Illinois, Carrillo Dynamics LLC no responde por daños indirectos, incidentales, especiales, consecuentes o lucro cesante por el uso de los sitios o servicios. La responsabilidad total por reclamos relacionados con los sitios se limita a cien dólares estadounidenses (USD $100), y por trabajo de proyecto pagado a los honorarios que nos pagó por ese proyecto en los tres meses previos al reclamo."
+                    title: "09. Límite de responsabilidad",
+                    content: "En la máxima medida permitida por la ley de Illinois, Carrillo Dynamics LLC no responde por daños indirectos, incidentales, especiales, consecuentes o lucro cesante por el uso de los sitios, demos, herramientas o servicios. La responsabilidad total por reclamos relacionados con los sitios o herramientas se limita a cien dólares estadounidenses (USD $100), y por trabajo de proyecto pagado a los honorarios que nos pagó por ese proyecto en los tres meses previos al reclamo."
                 },
                 {
-                    title: "09. Indemnización",
+                    title: "10. Indemnización",
                     content: "Usted acepta indemnizar y mantener indemne a Carrillo Dynamics LLC frente a reclamos por mal uso de los sitios o incumplimiento de estos Términos."
                 },
                 {
-                    title: "10. Ley aplicable",
+                    title: "11. Ley aplicable",
                     content: "Estos Términos se rigen por las leyes del Estado de Illinois. Las disputas se resolverán en tribunales estatales o federales de Illinois, salvo que un acuerdo de proyecto diga otra cosa."
                 },
                 {
-                    title: "11. Cambios y contacto",
-                    content: "Podemos actualizar estos Términos; la fecha de \"Última actualización\" cambiará. Preguntas: engineering@carrillodynamics.com."
+                    title: "12. Cambios y contacto",
+                    content: "Podemos actualizar estos Términos; la fecha de \"Última actualización\" cambiará cuando lo hagamos. Preguntas: engineering@carrillodynamics.com."
                 }
             ]
         },

@@ -24,6 +24,9 @@ const Footer = () => {
               Carrillo Dynamics LLC
             </span>
           </div>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#10b981]/90">
+            {lang === "en" ? "Systems for local shops." : "Sistemas para talleres locales."}
+          </p>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
             {lang === "en" ? "Jobs secured. Less chaos." : "Trabajos asegurados. Menos caos."}
           </p>

@@ -47,13 +47,14 @@ function Field({
   );
 }
 
-function Stat({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+function Stat({ label, value, accent = false, hint }: { label: string; value: string; accent?: boolean; hint?: string }) {
   return (
     <div className="border border-white/10 bg-background/80 p-4 md:p-5">
       <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400">{label}</p>
       <p className={`mt-2 font-mono text-3xl font-bold tabular-nums ${accent ? "text-[#10b981]" : "text-foreground"}`}>
         {value}
       </p>
+      {hint ? <p className="mt-2 text-xs leading-relaxed text-zinc-500">{hint}</p> : null}
     </div>
   );
 }
@@ -76,7 +77,8 @@ const Tools = () => {
 
   const capacity = useMemo(() => {
     const hours = calculateAnnualReclaimedHours(people, hoursWk);
-    return { hours, ftu: calculateEngineeredLeverage(hours) };
+    const workersEq = calculateEngineeredLeverage(hours);
+    return { hours, workersEq };
   }, [people, hoursWk]);
 
   const missed$ = useMemo(
@@ -98,8 +100,8 @@ const Tools = () => {
   );
 
   const disclaimer = en
-    ? "Planning estimates only. Not financial, tax, or legal advice. Use your real numbers."
-    : "Solo estimaciones de planificación. No es consejo financiero, fiscal ni legal. Use sus números reales.";
+    ? "Planning estimates only. Not financial, tax, or legal advice. Results vary by shop. Use your real numbers, then book a call if the figure hits."
+    : "Solo estimaciones de planificación. No es consejo financiero, fiscal ni legal. Los resultados varían. Use sus números reales y agende una llamada si el número le pega.";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -107,8 +109,8 @@ const Tools = () => {
         title={en ? "Owner tools" : "Herramientas para dueños"}
         description={
           en
-            ? "Free calculators for shop owners: capacity ROI, missed-job cost, and true job pricing."
-            : "Calculadoras gratis para dueños: ROI de capacidad, costo de trabajos perdidos y precio real del trabajo."
+            ? "Systems for local shops. Free calculators: capacity back, missed-job cost, and true job pricing."
+            : "Sistemas para talleres locales. Calculadoras: capacidad recuperada, costo de trabajos perdidos y precio real."
         }
       />
       <Navbar />
@@ -121,18 +123,21 @@ const Tools = () => {
             }}
             aria-hidden
           />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(16,185,129,0.12),transparent_45%)]" aria-hidden />
+          <div
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(16,185,129,0.14),transparent_45%)]"
+            aria-hidden
+          />
           <div className="relative mx-auto max-w-5xl">
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-              {en ? "Owner tools" : "Herramientas"}
+              {en ? "Systems for local shops" : "Sistemas para talleres locales"}
             </p>
             <h1 className="mt-4 font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
-              {en ? "Run the numbers." : "Haga las cuentas."}
+              {en ? "See the money on the table." : "Vea el dinero en la mesa."}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg font-medium text-zinc-300">
+            <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300">
               {en
-                ? "Open calculators. No email wall. Bookmark them if the dollar figure hits."
-                : "Calculadoras abiertas. Sin pedir correo. Guárdelas si el número le pega."}
+                ? "Three open calculators. No email wall. Run your numbers before the call so you know what a tighter system is worth."
+                : "Tres calculadoras abiertas. Sin pedir correo. Haga las cuentas antes de la llamada y sepa cuánto vale un sistema más firme."}
             </p>
           </div>
         </section>
@@ -143,12 +148,12 @@ const Tools = () => {
             className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
           >
             <h2 id="tool-capacity" className="text-xl font-black uppercase tracking-tight md:text-2xl">
-              {en ? "Capacity ROI" : "ROI de capacidad"}
+              {en ? "Capacity back" : "Capacidad de vuelta"}
             </h2>
             <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
-                ? "How much productive capacity you get back if manual work leaves the week."
-                : "Cuánta capacidad productiva recupera si el trabajo manual sale de la semana."}
+                ? "What this tells you: how much productive time you get back if manual busywork leaves the week, measured as hours and as full-time worker equivalents (hours ÷ 2,000)."
+                : "Qué le dice: cuánto tiempo productivo recupera si el trabajo manual sale de la semana, en horas y en equivalentes de trabajador a tiempo completo (horas ÷ 2,000)."}
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <Field id="people" label={en ? "People on the team" : "Personas en el equipo"} value={people} onChange={setPeople} min={1} />
@@ -166,7 +171,16 @@ const Tools = () => {
                 value={capacity.hours.toLocaleString(en ? "en-US" : "es-US")}
                 accent
               />
-              <Stat label={en ? "FTU equivalent" : "Equivalente FTU"} value={capacity.ftu} accent />
+              <Stat
+                label={en ? "Full-time worker equivalent" : "Equivalente a tiempo completo"}
+                value={capacity.workersEq}
+                accent
+                hint={
+                  en
+                    ? `About ${capacity.workersEq} full-time workers of capacity back, without adding payroll.`
+                    : `Unos ${capacity.workersEq} trabajadores a tiempo completo de capacidad, sin sumar nómina.`
+                }
+              />
             </div>
           </section>
 
@@ -179,8 +193,8 @@ const Tools = () => {
             </h2>
             <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
-                ? "Missed calls or web leads × close rate × average ticket. Money left on the table."
-                : "Llamadas o leads perdidos × tasa de cierre × ticket promedio. Dinero dejado en la mesa."}
+                ? "What this tells you: missed calls or web leads × close rate × average ticket. Cash that never hit the board."
+                : "Qué le dice: llamadas o leads perdidos × tasa de cierre × ticket promedio. Efectivo que nunca llegó al tablero."}
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <Field id="missed" label={en ? "Missed / week" : "Perdidos / semana"} value={missed} onChange={setMissed} />
@@ -202,8 +216,8 @@ const Tools = () => {
             </h2>
             <p className="mt-2 text-sm text-zinc-400 md:text-base">
               {en
-                ? "Labor + materials + overhead + target margin. Shows price, profit, and markup so margin and markup stay distinct."
-                : "Mano de obra + materiales + overhead + margen meta. Muestra precio, ganancia y markup para no confundir margen con markup."}
+                ? "What this tells you: labor + materials + overhead + target margin. Price, profit, and markup stay distinct so you stop guessing."
+                : "Qué le dice: mano de obra + materiales + overhead + margen meta. Precio, ganancia y markup quedan claros para dejar de adivinar."}
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <Field id="workers" label={en ? "Workers" : "Trabajadores"} value={workers} onChange={setWorkers} min={1} />
@@ -221,12 +235,19 @@ const Tools = () => {
             </div>
           </section>
 
-          <p className="text-xs text-zinc-400">{disclaimer}</p>
+          <aside className="border border-[#10b981]/25 bg-[#10b981]/5 p-6 md:p-8">
+            <p className="text-sm font-semibold leading-relaxed text-zinc-200 md:text-base">
+              {en
+                ? "These are planning estimates. Next step: book 15 minutes, or open a live demo and watch a job hit the board."
+                : "Estas son estimaciones de planificación. Siguiente paso: agende 15 minutos, o abra un demo en vivo y vea un trabajo llegar al tablero."}
+            </p>
+            <p className="mt-3 text-xs text-zinc-500">{disclaimer}</p>
+          </aside>
 
           <div className="flex flex-col gap-3 border-t border-white/10 pt-10 sm:flex-row sm:flex-wrap">
             <Link
               to="/book"
-              className="inline-flex items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
+              className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
@@ -234,15 +255,15 @@ const Tools = () => {
               href={DEMO_HUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+              className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
             >
               {en ? "Try a demo" : "Prueba un demo"}
             </a>
             <Link
               to="/systems"
-              className="inline-flex items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+              className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
             >
-              {en ? "What we build" : "Qué construimos"}
+              {en ? "What you get" : "Qué obtiene"}
             </Link>
           </div>
         </div>
