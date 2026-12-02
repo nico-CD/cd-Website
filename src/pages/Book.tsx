@@ -61,7 +61,7 @@ const Book = () => {
 
   const bookLine = en
     ? "Fifteen minutes. One system for jobs paid. No pitch deck."
-    : "Quince minutos. Una sistema para trabajos pagados. Sin pitch deck.";
+    : "Quince minutos. Un sistema para trabajos pagados. Sin pitch deck.";
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">

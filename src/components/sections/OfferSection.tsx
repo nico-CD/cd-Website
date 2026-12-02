@@ -27,8 +27,8 @@ const OfferSection = () => {
               id="offer-heading"
               className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-6xl lg:text-7xl"
             >
-              <span className="block">{en ? "Your business." : "Su negocio."}</span>
-              <span className="block text-[#10b981]">{en ? "One system." : "Una sistema."}</span>
+              <span className="block">{en ? "Your shop." : "Su taller."}</span>
+              <span className="block text-[#10b981]">{en ? "One system." : "Un sistema."}</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
@@ -44,7 +44,7 @@ const OfferSection = () => {
                     "Jobs paid on the same screen",
                   ]
                 : [
-                    "Una sistema en vez de textos y capturas",
+                    "Un sistema en vez de textos y capturas",
                     "Cada trabajo abierto en una sola vista",
                     "Trabajos pagados en la misma pantalla",
                   ]

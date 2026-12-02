@@ -13,7 +13,7 @@ const HowItWorks = () => {
         {
           n: "1",
           title: "Try a demo",
-          description: "Open a live shop in your trade. See the system move jobs to paid.",
+          description: "Open a live demo for your shop. See the system move jobs to paid.",
         },
         {
           n: "2",
@@ -30,7 +30,7 @@ const HowItWorks = () => {
         {
           n: "1",
           title: "Pruebe un demo",
-          description: "Abra un taller en vivo de su oficio. Vea el sistema llevar trabajos a pagado.",
+          description: "Abra un demo en vivo para su taller. Vea el sistema llevar trabajos a pagado.",
         },
         {
           n: "2",

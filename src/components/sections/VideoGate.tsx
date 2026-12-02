@@ -26,13 +26,13 @@ const VideoGate = () => {
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-start lg:gap-14">
             <div>
               <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white md:text-5xl lg:text-6xl">
-                <span className="block">{en ? "Your trade." : "Su oficio."}</span>
+                <span className="block">{en ? "Your shop." : "Su taller."}</span>
                 <span className="block text-[#10b981]">{en ? "Your system." : "Su sistema."}</span>
               </h2>
               <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
                 {en
-                  ? "Open a live demo. See jobs paid. Book if it clicks."
-                  : "Abra un demo en vivo. Vea trabajos pagados. Agende si le conviene."}
+                  ? "See a live system for your shop. Watch jobs move to paid. Book when you're ready."
+                  : "Vea un sistema en vivo para su taller. Vea cómo los trabajos llegan a pagado. Agende cuando esté listo."}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <Link

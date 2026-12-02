@@ -97,8 +97,8 @@ const Systems = () => {
         title={en ? "Systems we build" : "Sistemas que construimos"}
         description={
           en
-            ? "Your business. One system. Online intake to owner board to paid. Money made. Time saved."
-            : "Su negocio. Una sistema. Captación online al tablero al cobro. Dinero ganado. Tiempo ahorrado."
+            ? "Your shop. One system. Online intake to owner board to paid. Time saved. Money made."
+            : "Su taller. Un sistema. Captación online al tablero al cobro. Tiempo ahorrado. Dinero ganado."
         }
       />
       <Navbar />
@@ -111,8 +111,8 @@ const Systems = () => {
           <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
             <div>
               <h1 className="max-w-3xl font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
-                <span className="block">{en ? "Your business." : "Su negocio."}</span>
-                <span className="block text-[#10b981]">{en ? "One system." : "Una sistema."}</span>
+                <span className="block">{en ? "Your shop." : "Su taller."}</span>
+                <span className="block text-[#10b981]">{en ? "One system." : "Un sistema."}</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
