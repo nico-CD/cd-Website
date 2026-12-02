@@ -1,4 +1,4 @@
-import { CircleDollarSign, LayoutDashboard, PhoneIncoming, Truck } from "lucide-react";
+import { ArrowRight, CircleDollarSign, LayoutDashboard, PhoneIncoming, Truck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
@@ -25,16 +25,40 @@ const Systems = () => {
         { n: "04", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
       ];
 
-  const outcomes = en
+  const deliverables = en
     ? [
-        { title: "Baseline", body: "Where jobs leak. What to fix first." },
-        { title: "Demo with your name", body: "Intake on a board under your shop." },
-        { title: "Path to live", body: "Capture, board, paid. Your brand." },
+        {
+          n: "01",
+          title: "A clear baseline",
+          body: "Where jobs leak today. What to fix first. Written down, not vague.",
+        },
+        {
+          n: "02",
+          title: "A demo under your name",
+          body: "Intake and owner board branded to your shop so you can click it yourself.",
+        },
+        {
+          n: "03",
+          title: "A path to go live",
+          body: "What we build, what you run, and the order we ship it.",
+        },
       ]
     : [
-        { title: "Baseline", body: "Dónde se pierden trabajos. Qué arreglar." },
-        { title: "Demo con su nombre", body: "Captación en un tablero con su taller." },
-        { title: "Camino a vivo", body: "Captación, tablero, pagado. Su marca." },
+        {
+          n: "01",
+          title: "Una línea base clara",
+          body: "Dónde se pierden trabajos hoy. Qué arreglar primero. Por escrito.",
+        },
+        {
+          n: "02",
+          title: "Un demo con su nombre",
+          body: "Captación y tablero con la marca de su taller para que lo pruebe usted.",
+        },
+        {
+          n: "03",
+          title: "Camino a producción",
+          body: "Qué construimos, qué corre usted, y el orden en que lo entregamos.",
+        },
       ];
 
   return (
@@ -64,7 +88,7 @@ const Systems = () => {
           <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
             <div>
               <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-                {en ? "Systems for local shops" : "Sistemas para talleres locales"}
+                {en ? "The system" : "El sistema"}
               </p>
               <h1 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
                 {en ? "Jobs paid." : "Trabajos pagados."}
@@ -81,39 +105,71 @@ const Systems = () => {
           </div>
         </section>
 
-        <section className="border-b border-white/10 px-6 py-16 md:py-20" aria-labelledby="path-heading">
+        <section className="border-b border-white/10 bg-zinc-950/60 px-6 py-16 md:py-20" aria-labelledby="path-heading">
           <div className="mx-auto max-w-6xl">
-            <h2 id="path-heading" className="font-display text-3xl font-black uppercase tracking-tight md:text-4xl">
-              {en ? "How the system works" : "Cómo corre el sistema"}
-            </h2>
-            <p className="mt-3 max-w-2xl text-zinc-400">
-              {en ? "Four steps. Same story in every trade." : "Cuatro pasos. La misma historia en cada oficio."}
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
+              {en ? "Inside the product" : "Dentro del producto"}
             </p>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {path.map(({ n, title, body, Icon }) => (
-                <li key={n} className="border border-white/10 bg-zinc-950/50 p-5 md:p-6">
-                  <div className="flex h-11 w-11 items-center justify-center border border-[#10b981]/35 bg-[#10b981]/10 text-[#10b981]">
-                    <Icon className="h-5 w-5" aria-hidden />
+            <h2 id="path-heading" className="mt-3 font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
+              {en ? "How a job moves" : "Cómo se mueve un trabajo"}
+            </h2>
+            <p className="mt-3 max-w-2xl text-zinc-400 md:text-lg">
+              {en
+                ? "Four beats from first contact to cash. Same story in every trade."
+                : "Cuatro tiempos del primer contacto al cobro. La misma historia en cada oficio."}
+            </p>
+
+            <ol className="mt-12 grid gap-0 md:grid-cols-4">
+              {path.map(({ n, title, body, Icon }, i) => (
+                <li
+                  key={n}
+                  className={`relative border border-white/10 bg-background/40 p-6 md:border-l-0 ${
+                    i === 0 ? "md:border-l" : ""
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex h-12 w-12 items-center justify-center bg-[#10b981]/15 text-[#10b981]">
+                      <Icon className="h-5 w-5" aria-hidden />
+                    </div>
+                    <span className="font-display text-3xl font-black tracking-tighter text-[#10b981]/50">{n}</span>
                   </div>
-                  <p className="mt-4 font-mono text-xs font-bold text-[#10b981]/80">{n}</p>
-                  <h3 className="mt-2 text-base font-black uppercase tracking-tight text-foreground">{title}</h3>
-                  <p className="mt-2 text-sm text-zinc-400">{body}</p>
+                  <h3 className="mt-5 text-lg font-black uppercase tracking-tight text-foreground">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400 md:text-base">{body}</p>
+                  {i < path.length - 1 ? (
+                    <ArrowRight
+                      className="absolute -right-3 top-1/2 z-10 hidden h-5 w-5 -translate-y-1/2 text-[#10b981]/70 md:block"
+                      aria-hidden
+                    />
+                  ) : null}
                 </li>
               ))}
             </ol>
           </div>
         </section>
 
-        <section className="px-6 py-16 md:py-20" aria-labelledby="outcomes-heading">
+        <section className="px-6 py-16 md:py-24" aria-labelledby="outcomes-heading">
           <div className="mx-auto max-w-6xl">
-            <h2 id="outcomes-heading" className="font-display text-3xl font-black uppercase tracking-tight md:text-4xl">
-              {en ? "What you walk away with" : "Con qué se va"}
+            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
+              {en ? "After one call" : "Después de una llamada"}
+            </p>
+            <h2 id="outcomes-heading" className="mt-3 font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
+              {en ? "What you leave with" : "Con qué se queda"}
             </h2>
-            <div className="mt-10 grid gap-4 md:grid-cols-3">
-              {outcomes.map((o) => (
-                <article key={o.title} className="border border-white/10 bg-zinc-950/40 p-6">
-                  <h3 className="text-lg font-black uppercase tracking-tight text-[#10b981]">{o.title}</h3>
-                  <p className="mt-2 text-sm text-zinc-400">{o.body}</p>
+            <p className="mt-3 max-w-2xl text-zinc-400 md:text-lg">
+              {en
+                ? "Concrete deliverables. Not a pitch deck."
+                : "Entregables concretos. No un pitch deck."}
+            </p>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {deliverables.map((d) => (
+                <article
+                  key={d.n}
+                  className="relative overflow-hidden border border-[#10b981]/25 bg-gradient-to-b from-[#10b981]/[0.12] to-transparent px-6 py-8"
+                >
+                  <span className="font-display text-5xl font-black tracking-tighter text-[#10b981]/80">{d.n}</span>
+                  <h3 className="mt-4 text-xl font-black uppercase tracking-tight text-foreground">{d.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-zinc-300">{d.body}</p>
                 </article>
               ))}
             </div>
@@ -131,7 +187,7 @@ const Systems = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
-                {en ? "Try a demo" : "Prueba un demo"}
+                {en ? "Try a demo first" : "Pruebe un demo primero"}
               </a>
             </div>
           </div>
