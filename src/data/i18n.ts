@@ -272,7 +272,7 @@ export const i18nData: Record<Language, I18nContent> = {
             },
             {
                 q: "Do you replace our CRM or existing tools?",
-                a: "Usually no. We connect and automate around what you already use so the tools finally match how your shop actually runs - not just a pretty website bolted on top."
+                a: "We can start by connecting what you already use so you see jobs move without a rip-and-replace. The real play is one system: intake to board to paid. When you're ready, we build that and retire the duct tape."
             },
             {
                 q: "How soon will we see results?",
@@ -618,7 +618,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Reemplazan nuestro CRM o herramientas actuales?",
-                a: "Por lo general no. Conectamos y automatizamos alrededor de lo que ya usa para que las herramientas coincidan con cómo opera su taller - no solo un sitio web bonito encima."
+                a: "Podemos empezar conectando lo que ya usa para que vea moverse los trabajos sin arrancar todo. El juego real es un sistema: captación al tablero al cobro. Cuando esté listo, lo construimos y retiramos el duct tape."
             },
             {
                 q: "¿Qué tan pronto veremos resultados?",

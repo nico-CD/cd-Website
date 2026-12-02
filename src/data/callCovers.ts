@@ -9,7 +9,7 @@ export const CALL_COVERS = {
     {
       n: "2",
       title: "Custom demo system",
-      body: "Live walkthrough of your shop's demo system.",
+      body: "Walkthrough of your shop demo system.",
     },
     {
       n: "3",
@@ -26,7 +26,7 @@ export const CALL_COVERS = {
     {
       n: "2",
       title: "Sistema demo a medida",
-      body: "Recorrido en vivo del sistema demo de su taller.",
+      body: "Recorrido del sistema demo de su taller.",
     },
     {
       n: "3",

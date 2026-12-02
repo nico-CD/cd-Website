@@ -304,21 +304,15 @@ const Tools = () => {
                 </div>
               }
               results={
-                <>
-                  <BigResult
-                    label={en ? "Hours recovered / year" : "Horas recuperadas / año"}
-                    value={capacity.hours.toLocaleString(en ? "en-US" : "es-US")}
-                    hint={
-                      en
-                        ? `About ${capacity.workersEq} full-time workers of capacity back.`
-                        : `Unos ${capacity.workersEq} trabajadores a tiempo completo.`
-                    }
-                  />
-                  <SideStat
-                    label={en ? "Full-time equivalent" : "Equivalente a tiempo completo"}
-                    value={capacity.workersEq}
-                  />
-                </>
+                <BigResult
+                  label={en ? "Hours recovered / year" : "Horas recuperadas / año"}
+                  value={capacity.hours.toLocaleString(en ? "en-US" : "es-US")}
+                  hint={
+                    en
+                      ? `About ${capacity.workersEq} full-time workers of capacity back.`
+                      : `Unos ${capacity.workersEq} trabajadores a tiempo completo.`
+                  }
+                />
               }
             />
           ) : null}
