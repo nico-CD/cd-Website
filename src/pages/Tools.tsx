@@ -33,7 +33,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-bold uppercase tracking-wide text-zinc-300">
+      <label htmlFor={id} className="block text-sm font-semibold text-zinc-300">
         {label}
       </label>
       <input
@@ -44,7 +44,7 @@ function Field({
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2.5 w-full border-2 border-white/20 bg-black px-4 py-4 font-mono text-2xl font-semibold tabular-nums text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40 md:text-3xl"
+        className="mt-2 w-full rounded-md border border-white/15 bg-zinc-950/80 px-4 py-3.5 text-2xl font-semibold tabular-nums text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/35 md:text-3xl"
       />
     </div>
   );
@@ -52,9 +52,9 @@ function Field({
 
 function BigResult({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="border-2 border-[#10b981]/50 bg-black p-5 md:p-7">
-      <p className="text-sm font-bold uppercase tracking-wide text-[#10b981]">{label}</p>
-      <p className="mt-3 font-mono text-5xl font-bold tabular-nums tracking-tight text-[#10b981] md:text-6xl">
+    <div className="rounded-md border border-[#10b981]/35 bg-[#10b981]/[0.08] p-5 md:p-6">
+      <p className="text-sm font-semibold text-[#10b981]">{label}</p>
+      <p className="mt-2 font-display text-4xl font-black tabular-nums tracking-normal text-[#10b981] md:text-5xl">
         {value}
       </p>
       {hint ? <p className="mt-3 text-base leading-relaxed text-zinc-300">{hint}</p> : null}
@@ -64,9 +64,9 @@ function BigResult({ label, value, hint }: { label: string; value: string; hint?
 
 function SideStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-2 border-white/15 bg-black p-4 md:p-5">
-      <p className="text-sm font-bold uppercase tracking-wide text-zinc-500">{label}</p>
-      <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground md:text-3xl">{value}</p>
+    <div className="rounded-md border border-white/10 bg-zinc-950/60 p-4 md:p-5">
+      <p className="text-sm font-semibold text-zinc-500">{label}</p>
+      <p className="mt-1.5 font-display text-2xl font-bold tabular-nums text-foreground md:text-3xl">{value}</p>
     </div>
   );
 }
@@ -87,22 +87,22 @@ function ToolShell({
   bookLabel: string;
 }) {
   return (
-    <div className="overflow-hidden border-2 border-[#10b981]/40 bg-zinc-950">
-      <p className="border-b border-[#10b981]/25 bg-[#10b981]/[0.08] px-5 py-4 text-base leading-relaxed text-zinc-100 md:px-6 md:text-lg">
+    <div className="overflow-hidden rounded-md border border-white/10 bg-zinc-950/40">
+      <p className="border-b border-white/10 bg-[#10b981]/[0.06] px-5 py-4 text-base leading-relaxed text-zinc-200 md:px-6 md:text-lg">
         {valueLine}
       </p>
       <div className="grid gap-0 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <div className="space-y-5 border-b border-white/10 bg-black/40 p-5 md:p-7 lg:border-b-0 lg:border-r">
-          <p className="text-sm font-bold uppercase tracking-wide text-zinc-400">{inputsLabel}</p>
+        <div className="space-y-5 border-b border-white/10 p-5 md:p-7 lg:border-b-0 lg:border-r lg:border-white/10">
+          <p className="text-sm font-semibold uppercase tracking-wide text-zinc-400">{inputsLabel}</p>
           {inputs}
         </div>
-        <div className="space-y-4 bg-gradient-to-br from-[#10b981]/[0.1] to-black/60 p-5 md:p-7" aria-live="polite">
-          <p className="text-sm font-bold uppercase tracking-wide text-zinc-400">{resultsLabel}</p>
+        <div className="space-y-4 bg-gradient-to-br from-[#10b981]/[0.07] to-transparent p-5 md:p-7" aria-live="polite">
+          <p className="text-sm font-semibold uppercase tracking-wide text-zinc-400">{resultsLabel}</p>
           {results}
           <div className="pt-2">
             <Link
               to="/book"
-              className="inline-flex min-h-14 w-full items-center justify-center bg-[#10b981] px-6 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center rounded-md bg-[#10b981] px-6 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] sm:w-auto"
             >
               {bookLabel}
             </Link>
@@ -202,9 +202,6 @@ const Tools = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
           </div>
-          <div className="pointer-events-none absolute -left-8 bottom-0 opacity-[0.06]" aria-hidden>
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-56 w-56 object-contain" decoding="async" />
-          </div>
           <div className="relative mx-auto max-w-5xl">
             <h1 className="font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
               {en ? (
@@ -242,7 +239,7 @@ const Tools = () => {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActive(id)}
-                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] ${
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] ${
                     selected
                       ? "bg-[#10b981] text-zinc-950"
                       : "border border-white/10 text-zinc-300 hover:border-[#10b981]/40 hover:text-foreground"
@@ -373,7 +370,7 @@ const Tools = () => {
           <div className="flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:gap-6">
             <Link
               to="/book"
-              className="inline-flex min-h-14 items-center justify-center bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>

@@ -26,34 +26,34 @@ const Book = () => {
   const covers = en
     ? [
         {
-          n: "01",
+          n: "1",
           title: "A clear baseline",
           body: "Where jobs leak. What to fix first.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Demo under your name",
           body: "Click through live. Your shop's name on the board.",
         },
         {
-          n: "03",
+          n: "3",
           title: "A path to go live",
           body: "What ships. What you run. In order.",
         },
       ]
     : [
         {
-          n: "01",
+          n: "1",
           title: "Línea base clara",
           body: "Dónde se pierden trabajos. Qué arreglar primero.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Demo con su nombre",
           body: "Recorra en vivo. El nombre de su taller en el tablero.",
         },
         {
-          n: "03",
+          n: "3",
           title: "Camino a vivo",
           body: "Qué se entrega. Qué corre usted. En orden.",
         },

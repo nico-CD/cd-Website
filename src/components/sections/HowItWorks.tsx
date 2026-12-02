@@ -11,34 +11,34 @@ const HowItWorks = () => {
   const steps = en
     ? [
         {
-          n: "01",
+          n: "1",
           title: "Try a demo",
           description: "Open a live shop in your trade. See the system move jobs to paid.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Book a call",
           description: "We map what your shop needs. No pitch deck, just the real gaps.",
         },
         {
-          n: "03",
+          n: "3",
           title: "We build your system",
           description: "Money made. Time saved. Jobs paid. You run the shop.",
         },
       ]
     : [
         {
-          n: "01",
+          n: "1",
           title: "Pruebe un demo",
           description: "Abra un taller en vivo de su oficio. Vea el sistema llevar trabajos a pagado.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Agende su llamada",
           description: "Mapeamos lo que su taller necesita. Sin pitch, solo las fallas reales.",
         },
         {
-          n: "03",
+          n: "3",
           title: "Construimos su sistema",
           description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted corre el taller.",
         },

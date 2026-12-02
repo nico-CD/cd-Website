@@ -111,26 +111,40 @@
 }
 
 @layer utilities {
-  /* Single-file carousel: bulls face right, travel left → right */
+  /* Two identical full-width sets of 4 bulls; -50% loop is seamless */
+  .bull-rush-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
   .bull-rush-track {
     display: flex;
-    width: max-content;
-    animation: bull-rush 36s linear infinite;
+    width: 200%;
+    animation: bull-rush 32s linear infinite;
+    will-change: transform;
+  }
+
+  .bull-rush-set {
+    display: flex;
+    width: 50%;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-evenly;
   }
 
   @keyframes bull-rush {
     from {
-      transform: translateX(-50%);
+      transform: translateX(0);
     }
     to {
-      transform: translateX(0);
+      transform: translateX(-50%);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .bull-rush-track {
       animation: none;
-      transform: translateX(-25%);
+      transform: translateX(0);
     }
   }
 }

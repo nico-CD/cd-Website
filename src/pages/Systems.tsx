@@ -8,26 +8,28 @@ import { Link } from "react-router-dom";
 import { DEMO_HUB_URL } from "@/data/trades";
 
 function BullRushLayer() {
-  /** One file of bulls facing right, carouseling left → right. */
-  const bulls = Array.from({ length: 8 }, (_, i) => i);
+  /** Four bulls (one per job step), even-spaced, seamless loop. */
+  const bulls = [0, 1, 2, 3];
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(16,185,129,0.1),transparent_60%)]" />
       <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 opacity-[0.16]">
-        <div className="bull-rush-track">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center gap-16 pr-16 md:gap-24 md:pr-24">
-              {bulls.map((i) => (
-                <img
-                  key={`${copy}-${i}`}
-                  src="/bull_PNGs/vect.bull.svg"
-                  alt=""
-                  className="h-28 w-28 shrink-0 object-contain md:h-36 md:w-36"
-                  decoding="async"
-                />
-              ))}
-            </div>
-          ))}
+        <div className="bull-rush-viewport">
+          <div className="bull-rush-track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="bull-rush-set">
+                {bulls.map((i) => (
+                  <img
+                    key={`${copy}-${i}`}
+                    src="/bull_PNGs/vect.bull.svg"
+                    alt=""
+                    className="h-28 w-28 shrink-0 object-contain md:h-36 md:w-36"
+                    decoding="async"
+                  />
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/50 via-transparent to-zinc-950/80" />
@@ -41,49 +43,49 @@ const Systems = () => {
 
   const path = en
     ? [
-        { n: "01", title: "Lead hits", body: "Day or night, your system is on.", Icon: FileInput },
-        { n: "02", title: "On your board", body: "One owner view. Clear next move.", Icon: LayoutDashboard },
-        { n: "03", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
-        { n: "04", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
+        { n: "1", title: "Lead hits", body: "Day or night, your system is on.", Icon: FileInput },
+        { n: "2", title: "On your board", body: "One owner view. Clear next move.", Icon: LayoutDashboard },
+        { n: "3", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
+        { n: "4", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
-        { n: "01", title: "Llega el lead", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
-        { n: "02", title: "En su tablero", body: "Una vista. Siguiente paso claro.", Icon: LayoutDashboard },
-        { n: "03", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
-        { n: "04", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
+        { n: "1", title: "Llega el lead", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
+        { n: "2", title: "En su tablero", body: "Una vista. Siguiente paso claro.", Icon: LayoutDashboard },
+        { n: "3", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
+        { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
       ];
 
   const deliverables = en
     ? [
         {
-          n: "01",
+          n: "1",
           title: "A clear baseline",
           body: "Where jobs leak. What to fix first.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Demo under your name",
           body: "Click through live. Your shop's name on the board.",
         },
         {
-          n: "03",
+          n: "3",
           title: "A path to go live",
           body: "What ships. What you run. In order.",
         },
       ]
     : [
         {
-          n: "01",
+          n: "1",
           title: "Línea base clara",
           body: "Dónde se pierden trabajos. Qué arreglar primero.",
         },
         {
-          n: "02",
+          n: "2",
           title: "Demo con su nombre",
           body: "Recorra en vivo. El nombre de su taller en el tablero.",
         },
         {
-          n: "03",
+          n: "3",
           title: "Camino a vivo",
           body: "Qué se entrega. Qué corre usted. En orden.",
         },
@@ -219,25 +221,6 @@ const Systems = () => {
                 {en ? "Try a demo" : "Prueba un demo"}
               </a>
             </div>
-            <p className="mt-4 text-sm text-zinc-500">
-              {en ? (
-                <>
-                  Optional: bring numbers from{" "}
-                  <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-                    Tools
-                  </Link>
-                  .
-                </>
-              ) : (
-                <>
-                  Opcional: lleve números de{" "}
-                  <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-                    Herramientas
-                  </Link>
-                  .
-                </>
-              )}
-            </p>
           </div>
         </section>
       </main>

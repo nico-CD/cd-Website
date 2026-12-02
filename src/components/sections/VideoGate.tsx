@@ -50,25 +50,6 @@ const VideoGate = () => {
                   {en ? "Try a demo" : "Prueba un demo"}
                 </a>
               </div>
-              <p className="mt-6 text-sm text-zinc-500">
-                {en ? (
-                  <>
-                    Bring numbers to the call on{" "}
-                    <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-                      Tools
-                    </Link>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Lleve números a la llamada en{" "}
-                    <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-                      Herramientas
-                    </Link>
-                    .
-                  </>
-                )}
-              </p>
             </div>
 
             <div>
