@@ -27,34 +27,34 @@ const Book = () => {
     ? [
         {
           n: "1",
-          title: "A clear baseline",
+          title: "Baseline Assessment",
           body: "Where jobs leak. What to fix first.",
         },
         {
           n: "2",
-          title: "Demo under your name",
+          title: "Custom demo system",
           body: "Click through live. Your shop's name on the board.",
         },
         {
           n: "3",
-          title: "A path to go live",
+          title: "Path to live system.",
           body: "What ships. What you run. In order.",
         },
       ]
     : [
         {
           n: "1",
-          title: "Línea base clara",
+          title: "Evaluación de línea base",
           body: "Dónde se pierden trabajos. Qué arreglar primero.",
         },
         {
           n: "2",
-          title: "Demo con su nombre",
+          title: "Sistema demo a medida",
           body: "Recorra en vivo. El nombre de su taller en el tablero.",
         },
         {
           n: "3",
-          title: "Camino a vivo",
+          title: "Camino al sistema en vivo.",
           body: "Qué se entrega. Qué corre usted. En orden.",
         },
       ];

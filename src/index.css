@@ -132,12 +132,13 @@
     justify-content: space-evenly;
   }
 
+  /* Content moves right → bulls travel left to right */
   @keyframes bull-rush {
     from {
-      transform: translateX(0);
+      transform: translateX(-50%);
     }
     to {
-      transform: translateX(-50%);
+      transform: translateX(0);
     }
   }
 
