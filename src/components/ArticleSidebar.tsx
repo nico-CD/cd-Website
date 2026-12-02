@@ -12,7 +12,7 @@ const ArticleSidebar = () => {
       <div className="space-y-8">
         <div>
           <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.14em] text-zinc-400">
-            {lang === "en" ? "Resources" : "Recursos"}
+            {lang === "en" ? "Guides" : "Guías"}
           </h3>
           <nav className="space-y-1">
             {t.articles.map((article) => (

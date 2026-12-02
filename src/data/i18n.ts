@@ -115,7 +115,7 @@ export const i18nData: Record<Language, I18nContent> = {
         },
         pageTitles: {
             faq: { main: "Frequently Asked", accent: "Questions" },
-            articles: { main: "Shop", accent: "Resources" }
+            articles: { main: "Shop", accent: "Guides" }
         },
         hero: {
             title: "Stop losing clients to",
@@ -439,7 +439,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             latencyValue: "LESS CHAOS",
             downloadPdf: "Print",
             shareEntry: "Share",
-            backToArchive: "Back to resources"
+            backToArchive: "Back to guides"
         }
     },
     es: {
@@ -461,7 +461,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
         },
         pageTitles: {
             faq: { main: "Operaciones", accent: "FAQ" },
-            articles: { main: "Recursos", accent: "del taller" }
+            articles: { main: "Guías", accent: "del taller" }
         },
         hero: {
             title: "Su negocio está perdiendo clientes por",
@@ -785,7 +785,7 @@ No estoy aquí para venderle un sitio bonito ni un pitch de moda. Estoy aquí pa
             latencyValue: "MENOS CAOS",
             downloadPdf: "Imprimir",
             shareEntry: "Compartir",
-            backToArchive: "Volver a recursos"
+            backToArchive: "Volver a guías"
         }
     }
 };

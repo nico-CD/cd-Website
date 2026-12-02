@@ -31,8 +31,8 @@ const OfferSection = () => {
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "Leads land here. Job status updated. Invoices paid. English and Spanish."
-                : "Aquí caen los leads. El estado del trabajo se actualiza. Facturas pagadas. Inglés y español."}
+                ? "Jobs land here. Work status updated. Invoices paid. English and Spanish."
+                : "Aquí caen los trabajos. El estado del trabajo se actualiza. Facturas pagadas. Inglés y español."}
             </p>
 
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-base">

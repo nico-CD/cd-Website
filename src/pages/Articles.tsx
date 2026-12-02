@@ -23,7 +23,7 @@ const ArticlesPage = () => {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-[#10b981]/10">
       <SEOManager
-        title={lang === "en" ? "Resources" : "Recursos"}
+        title={lang === "en" ? "Shop Guides" : "Guías del taller"}
         description={
           lang === "en"
             ? "Practical guides to keep more jobs, save time, and cut chaos in your shop."

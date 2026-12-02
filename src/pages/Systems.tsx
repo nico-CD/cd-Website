@@ -83,8 +83,8 @@ const Systems = () => {
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Leads land here. Job status updated. Invoices paid."
-                  : "Aquí caen los leads. El estado del trabajo se actualiza. Facturas pagadas."}
+                  ? "Jobs land here. Work status updated. Invoices paid."
+                  : "Aquí caen los trabajos. El estado del trabajo se actualiza. Facturas pagadas."}
               </p>
             </div>
             <div className="min-w-0">
