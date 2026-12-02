@@ -8,24 +8,21 @@ import { Link } from "react-router-dom";
 import { DEMO_HUB_URL } from "@/data/trades";
 
 function BullRushLayer() {
-  const bulls = Array.from({ length: 10 }, (_, i) => i);
+  /** One file of bulls facing right, carouseling left → right. */
+  const bulls = Array.from({ length: 8 }, (_, i) => i);
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_40%,rgba(16,185,129,0.12),transparent_55%)]" />
-      <div className="absolute top-[12%] left-0 opacity-[0.14]">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(16,185,129,0.1),transparent_60%)]" />
+      <div className="absolute top-1/2 left-0 w-full -translate-y-1/2 opacity-[0.16]">
         <div className="bull-rush-track">
           {[0, 1].map((copy) => (
-            <div key={`a-${copy}`} className="flex gap-10 pr-10">
+            <div key={copy} className="flex items-center gap-16 pr-16 md:gap-24 md:pr-24">
               {bulls.map((i) => (
                 <img
                   key={`${copy}-${i}`}
                   src="/bull_PNGs/vect.bull.svg"
                   alt=""
-                  className="h-24 w-24 shrink-0 object-contain md:h-32 md:w-32"
-                  style={{
-                    transform: `translateY(${(i % 3) * 10 - 10}px) scaleX(-1)`,
-                    opacity: 0.55 + (i % 4) * 0.1,
-                  }}
+                  className="h-28 w-28 shrink-0 object-contain md:h-36 md:w-36"
                   decoding="async"
                 />
               ))}
@@ -33,28 +30,7 @@ function BullRushLayer() {
           ))}
         </div>
       </div>
-      <div className="absolute bottom-[8%] left-0 opacity-[0.1]">
-        <div className="bull-rush-track bull-rush-track--slow">
-          {[0, 1].map((copy) => (
-            <div key={`b-${copy}`} className="flex gap-14 pr-14">
-              {bulls.map((i) => (
-                <img
-                  key={`${copy}-${i}`}
-                  src="/bull_PNGs/vect.bull.svg"
-                  alt=""
-                  className="h-16 w-16 shrink-0 object-contain md:h-24 md:w-24"
-                  style={{
-                    transform: `translateY(${(i % 2) * 14 - 6}px) scaleX(-1)`,
-                    opacity: 0.45 + (i % 3) * 0.12,
-                  }}
-                  decoding="async"
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/40 via-transparent to-zinc-950/70" />
+      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950/50 via-transparent to-zinc-950/80" />
     </div>
   );
 }
@@ -87,7 +63,7 @@ const Systems = () => {
         {
           n: "02",
           title: "Demo under your name",
-          body: "Clicked live. Your shop on the board.",
+          body: "Click through live. Your shop's name on the board.",
         },
         {
           n: "03",
@@ -104,7 +80,7 @@ const Systems = () => {
         {
           n: "02",
           title: "Demo con su nombre",
-          body: "Clic en vivo. Su taller en el tablero.",
+          body: "Recorra en vivo. El nombre de su taller en el tablero.",
         },
         {
           n: "03",
@@ -130,9 +106,6 @@ const Systems = () => {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(16,185,129,0.14),transparent_50%)]"
             aria-hidden
           />
-          <div className="pointer-events-none absolute -right-10 top-24 opacity-[0.07]" aria-hidden>
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-80 w-80 object-contain" decoding="async" />
-          </div>
           <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center">
             <div>
               <h1 className="max-w-3xl font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
@@ -198,9 +171,6 @@ const Systems = () => {
 
         <section className="relative overflow-hidden border-t border-white/10 px-6 py-16 md:py-24" aria-labelledby="outcomes-heading">
           <div className="pointer-events-none absolute inset-0 bg-[#10b981]/[0.04]" aria-hidden />
-          <div className="pointer-events-none absolute -left-20 top-10 opacity-[0.08]" aria-hidden>
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-[28rem] w-[28rem] object-contain" decoding="async" />
-          </div>
           <div className="relative mx-auto max-w-6xl">
             <div className="flex flex-col gap-4 border-l-4 border-[#10b981] pl-5 md:pl-6">
               <h2

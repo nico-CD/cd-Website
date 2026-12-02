@@ -111,31 +111,26 @@
 }
 
 @layer utilities {
+  /* Single-file carousel: bulls face right, travel left → right */
   .bull-rush-track {
     display: flex;
     width: max-content;
-    gap: 2.5rem;
-    animation: bull-rush 28s linear infinite;
-  }
-
-  .bull-rush-track--slow {
-    animation-duration: 42s;
-    animation-direction: reverse;
+    animation: bull-rush 36s linear infinite;
   }
 
   @keyframes bull-rush {
     from {
-      transform: translateX(0);
+      transform: translateX(-50%);
     }
     to {
-      transform: translateX(-50%);
+      transform: translateX(0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bull-rush-track,
-    .bull-rush-track--slow {
+    .bull-rush-track {
       animation: none;
+      transform: translateX(-25%);
     }
   }
 }
