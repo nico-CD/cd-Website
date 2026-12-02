@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "@/components/LanguageProvider";
 
 const STEPS_EN = ["Queued", "Out", "On site", "Paid"] as const;
@@ -31,30 +31,6 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
   const jobs = en ? JOBS_EN : JOBS_ES;
   const [step, setStep] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
-
-  const jobsTitle = useMemo(() => {
-    const d = new Date();
-    if (en) {
-      const month = d.toLocaleDateString("en-US", { month: "short" });
-      const day = d.getDate();
-      const year = d.getFullYear();
-      const suffix =
-        day % 10 === 1 && day !== 11
-          ? "st"
-          : day % 10 === 2 && day !== 12
-            ? "nd"
-            : day % 10 === 3 && day !== 13
-              ? "rd"
-              : "th";
-      return `${month} ${day}${suffix}, ${year} Jobs`;
-    }
-    const date = d.toLocaleDateString("es-US", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    });
-    return `Trabajos · ${date}`;
-  }, [en]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -89,7 +65,7 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className={`font-display font-black uppercase tracking-normal text-foreground ${compact ? "text-lg" : "text-xl md:text-2xl"}`}>
-            {jobsTitle}
+            {en ? "Today's jobs" : "Trabajos de hoy"}
           </p>
         </div>
         <span

@@ -111,6 +111,36 @@
 }
 
 @layer utilities {
+  .bull-rush-track {
+    display: flex;
+    width: max-content;
+    gap: 2.5rem;
+    animation: bull-rush 28s linear infinite;
+  }
+
+  .bull-rush-track--slow {
+    animation-duration: 42s;
+    animation-direction: reverse;
+  }
+
+  @keyframes bull-rush {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bull-rush-track,
+    .bull-rush-track--slow {
+      animation: none;
+    }
+  }
+}
+
+@layer utilities {
   .industrial-border {
     @apply border border-border;
   }

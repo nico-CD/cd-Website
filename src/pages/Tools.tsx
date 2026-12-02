@@ -32,7 +32,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-xs font-semibold uppercase tracking-wide text-zinc-400">
+      <label htmlFor={id} className="block text-sm font-bold uppercase tracking-wide text-zinc-300">
         {label}
       </label>
       <input
@@ -43,7 +43,7 @@ function Field({
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full border border-white/15 bg-zinc-950 px-3 py-3.5 font-mono text-lg text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40"
+        className="mt-2.5 w-full border-2 border-white/20 bg-black px-4 py-4 font-mono text-2xl font-semibold tabular-nums text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40 md:text-3xl"
       />
     </div>
   );
@@ -51,21 +51,21 @@ function Field({
 
 function BigResult({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="border border-[#10b981]/40 bg-[#10b981]/10 p-5 md:p-6">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[#10b981]">{label}</p>
-      <p className="mt-3 font-mono text-4xl font-bold tabular-nums tracking-tight text-[#10b981] md:text-5xl">
+    <div className="border-2 border-[#10b981]/50 bg-black p-5 md:p-7">
+      <p className="text-sm font-bold uppercase tracking-wide text-[#10b981]">{label}</p>
+      <p className="mt-3 font-mono text-5xl font-bold tabular-nums tracking-tight text-[#10b981] md:text-6xl">
         {value}
       </p>
-      {hint ? <p className="mt-3 text-sm leading-relaxed text-zinc-300">{hint}</p> : null}
+      {hint ? <p className="mt-3 text-base leading-relaxed text-zinc-300">{hint}</p> : null}
     </div>
   );
 }
 
 function SideStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-white/10 bg-zinc-950/70 p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{label}</p>
-      <p className="mt-1.5 font-mono text-xl font-bold tabular-nums text-foreground">{value}</p>
+    <div className="border-2 border-white/15 bg-black p-4 md:p-5">
+      <p className="text-sm font-bold uppercase tracking-wide text-zinc-500">{label}</p>
+      <p className="mt-2 font-mono text-2xl font-bold tabular-nums text-foreground md:text-3xl">{value}</p>
     </div>
   );
 }
@@ -86,22 +86,22 @@ function ToolShell({
   bookLabel: string;
 }) {
   return (
-    <div className="overflow-hidden border border-[#10b981]/30 bg-zinc-950/80">
-      <p className="border-b border-[#10b981]/20 bg-[#10b981]/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-200 md:px-6">
+    <div className="overflow-hidden border-2 border-[#10b981]/40 bg-zinc-950">
+      <p className="border-b border-[#10b981]/25 bg-[#10b981]/[0.08] px-5 py-4 text-base leading-relaxed text-zinc-100 md:px-6 md:text-lg">
         {valueLine}
       </p>
       <div className="grid gap-0 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <div className="space-y-4 border-b border-white/10 p-5 md:p-6 lg:border-b-0 lg:border-r">
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{inputsLabel}</p>
+        <div className="space-y-5 border-b border-white/10 bg-black/40 p-5 md:p-7 lg:border-b-0 lg:border-r">
+          <p className="text-sm font-bold uppercase tracking-wide text-zinc-400">{inputsLabel}</p>
           {inputs}
         </div>
-        <div className="space-y-3 bg-gradient-to-br from-[#10b981]/[0.07] to-transparent p-5 md:p-6" aria-live="polite">
-          <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{resultsLabel}</p>
+        <div className="space-y-4 bg-gradient-to-br from-[#10b981]/[0.1] to-black/60 p-5 md:p-7" aria-live="polite">
+          <p className="text-sm font-bold uppercase tracking-wide text-zinc-400">{resultsLabel}</p>
           {results}
           <div className="pt-2">
             <Link
               to="/book"
-              className="inline-flex min-h-11 w-full items-center justify-center bg-[#10b981] px-5 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] sm:w-auto"
+              className="inline-flex min-h-14 w-full items-center justify-center bg-[#10b981] px-6 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981] sm:w-auto"
             >
               {bookLabel}
             </Link>
@@ -267,7 +267,7 @@ const Tools = () => {
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <Field id="missed" label={en ? "Missed / week" : "Perdidos / semana"} value={missed} onChange={setMissed} />
+                  <Field id="missed" label={en ? "Missed calls / week" : "Llamadas perdidas / semana"} value={missed} onChange={setMissed} />
                   <Field id="close" label={en ? "Close rate %" : "Tasa de cierre %"} value={closeRate} onChange={setCloseRate} />
                   <Field id="ticket" label={en ? "Avg ticket $" : "Ticket promedio $"} value={ticket} onChange={setTicket} step={10} />
                 </div>
@@ -372,13 +372,13 @@ const Tools = () => {
           <div className="flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:gap-6">
             <Link
               to="/book"
-              className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+              className="inline-flex min-h-14 items-center justify-center bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
             <Link
               to="/systems"
-              className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+              className="inline-flex min-h-14 items-center px-2 text-base font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
               {en ? "See the system" : "Vea el sistema"}
             </Link>
