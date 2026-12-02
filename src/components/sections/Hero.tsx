@@ -25,17 +25,17 @@ const Hero = (_props: HeroProps) => {
         >
           <h1 className="font-display uppercase leading-[0.92]">
             <span className="block text-6xl font-black tracking-normal text-white sm:text-7xl lg:text-8xl">
-              {en ? "Your shop." : "Su taller."}
+              {en ? "Losing jobs?" : "¿Perdiendo trabajos?"}
             </span>
-            <span className="mt-2 block text-6xl font-black tracking-normal text-[#10b981] sm:text-7xl lg:text-8xl">
-              {en ? "Jobs paid." : "Trabajos pagados."}
+            <span className="mt-2 block text-5xl font-black tracking-normal text-[#10b981] sm:text-6xl lg:text-7xl">
+              {en ? "We got your back." : "Cuenta con nosotros."}
             </span>
           </h1>
 
           <p className="mt-6 max-w-lg text-xl font-medium leading-snug text-zinc-200 md:mt-7 md:text-2xl">
             {en
-              ? "We engineer systems for local shops. Time saved. Money made."
-              : "Ingeniamos sistemas para talleres locales. Tiempo ahorrado. Dinero ganado."}
+              ? "We engineer systems for local shops. Jobs secured. Money made. Time saved."
+              : "Ingeniamos sistemas para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:max-w-none">

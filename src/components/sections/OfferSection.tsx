@@ -36,7 +36,7 @@ const OfferSection = () => {
                 : "Aquí caen los leads. El estado del trabajo se actualiza. Trabajos pagados. Inglés y español."}
             </p>
 
-            <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-400 md:text-base">
+            <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-base">
               {(en
                 ? [
                     "One system instead of texts and screenshots",

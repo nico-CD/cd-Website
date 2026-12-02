@@ -104,7 +104,7 @@ const HowItWorks = () => {
 
         <div className="mt-20 text-center md:mt-28">
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
-            {en ? "Ready for jobs paid?" : "¿Listo para trabajos pagados?"}
+            {en ? "Ready to lock your system?" : "¿Listo para fijar su sistema?"}
           </p>
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
             <Link
