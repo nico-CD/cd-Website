@@ -218,8 +218,8 @@ const Tools = () => {
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300">
               {en
-                ? "Ammo for the call. See what jobs unpaid are costing you — then book."
-                : "Munición para la llamada. Vea cuánto cuestan los trabajos sin pagar — luego agende."}
+                ? "See what missed jobs, wasted hours, and thin pricing are costing you. Then book with a real number."
+                : "Vea cuánto le cuestan los trabajos perdidos, las horas tiradas y el precio flojo. Luego agende con un número real."}
             </p>
           </div>
         </section>

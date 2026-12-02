@@ -132,8 +132,8 @@ const Book = () => {
             </p>
             <p className="mt-4 text-base leading-relaxed text-zinc-400 md:text-lg">
               {en
-                ? "Run the numbers on Tools. Walk a trade demo. Then lock the baseline for your system — jobs paid."
-                : "Haga las cuentas en Herramientas. Recorra un demo. Luego fije el baseline de su sistema — trabajos pagados."}
+                ? "See what the leak costs on Tools. Walk a trade demo. Then lock the baseline for your system. Jobs paid."
+                : "Vea cuánto cuesta la fuga en Herramientas. Recorra un demo. Luego fije la línea base de su sistema. Trabajos pagados."}
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
               <Link
