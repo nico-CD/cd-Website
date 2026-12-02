@@ -44,13 +44,13 @@ const Systems = () => {
   const path = en
     ? [
         { n: "1", title: "Lead hits", body: "Day or night, your system is on.", Icon: FileInput },
-        { n: "2", title: "On your board", body: "One owner view. Clear next move.", Icon: LayoutDashboard },
+        { n: "2", title: "On your board", body: "One view and clear next move.", Icon: LayoutDashboard },
         { n: "3", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
         { n: "4", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
         { n: "1", title: "Llega el lead", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
-        { n: "2", title: "En su tablero", body: "Una vista. Siguiente paso claro.", Icon: LayoutDashboard },
+        { n: "2", title: "En su tablero", body: "Una vista y el siguiente paso claro.", Icon: LayoutDashboard },
         { n: "3", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
         { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
       ];
@@ -65,7 +65,7 @@ const Systems = () => {
         {
           n: "2",
           title: "Custom demo system",
-          body: "Click through live. Your shop's name on the board.",
+          body: "Live walkthrough of your shop's demo system.",
         },
         {
           n: "3",
@@ -82,7 +82,7 @@ const Systems = () => {
         {
           n: "2",
           title: "Sistema demo a medida",
-          body: "Recorra en vivo. El nombre de su taller en el tablero.",
+          body: "Recorrido en vivo del sistema demo de su taller.",
         },
         {
           n: "3",
@@ -116,8 +116,8 @@ const Systems = () => {
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Leads land here. Job status updated. Jobs paid."
-                  : "Aquí caen los leads. El estado del trabajo se actualiza. Trabajos pagados."}
+                  ? "Leads land here. Job status updated. Invoices paid."
+                  : "Aquí caen los leads. El estado del trabajo se actualiza. Facturas pagadas."}
               </p>
             </div>
             <div className="min-w-0">

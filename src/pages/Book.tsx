@@ -33,7 +33,7 @@ const Book = () => {
         {
           n: "2",
           title: "Custom demo system",
-          body: "Click through live. Your shop's name on the board.",
+          body: "Live walkthrough of your shop's demo system.",
         },
         {
           n: "3",
@@ -50,7 +50,7 @@ const Book = () => {
         {
           n: "2",
           title: "Sistema demo a medida",
-          body: "Recorra en vivo. El nombre de su taller en el tablero.",
+          body: "Recorrido en vivo del sistema demo de su taller.",
         },
         {
           n: "3",

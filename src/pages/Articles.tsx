@@ -32,30 +32,34 @@ const ArticlesPage = () => {
       />
       <Navbar />
 
-      <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center opacity-[0.04]">
+      <div className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center opacity-[0.04]" aria-hidden>
         <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-[720px] w-[720px] object-contain" />
       </div>
+      <div
+        className="pointer-events-none fixed inset-0 z-0 opacity-[0.08]"
+        aria-hidden
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
+        }}
+      />
 
-      <main id="main" tabIndex={-1} className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-24 pt-32">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.22]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
-          }}
-        />
-
+      <main
+        id="main"
+        tabIndex={-1}
+        className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-24 pt-28 sm:px-6 md:px-8 md:pt-32"
+      >
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55 }}
-          className="relative space-y-12"
+          className="relative space-y-10"
         >
           <div className="max-w-3xl space-y-4">
             <h1 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tighter text-foreground sm:text-6xl md:text-7xl">
               {t.pageTitles.articles.main}{" "}
               <span className="text-[#10b981]">{t.pageTitles.articles.accent}.</span>
             </h1>
-            <p className="max-w-2xl text-lg font-medium leading-relaxed text-zinc-400 md:text-xl">
+            <p className="max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
               {lang === "en"
                 ? "Money made. Time saved. Jobs paid. Practical reads for shop owners."
                 : "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Lecturas prácticas para dueños de taller."}
@@ -91,12 +95,12 @@ const ArticlesPage = () => {
                   <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white transition-colors group-hover:text-[#34d399] md:text-4xl">
                     {featured.title}
                   </h2>
-                  <p className="text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
+                  <p className="text-base font-medium leading-relaxed text-zinc-300 md:text-lg">
                     {featured.description}
                   </p>
                 </div>
                 <div className="flex items-center justify-between border-t border-white/10 pt-6">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300">
                     <Clock className="h-3.5 w-3.5 text-[#10b981]" />
                     {featured.readTime}
                   </span>
@@ -106,7 +110,7 @@ const ArticlesPage = () => {
             </Link>
           )}
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
             {rest.map((article) => (
               <Link
                 key={article.id}
@@ -133,12 +137,12 @@ const ArticlesPage = () => {
                   <h2 className="font-display text-2xl font-black uppercase tracking-tight text-foreground transition-colors group-hover:text-[#10b981] md:text-3xl">
                     {article.title}
                   </h2>
-                  <p className="line-clamp-3 text-base font-medium leading-relaxed text-zinc-400">
+                  <p className="line-clamp-3 text-base font-medium leading-relaxed text-zinc-300">
                     {article.description}
                   </p>
                 </div>
                 <div className="mt-8 flex items-center justify-between border-t border-[#27272A] pt-5">
-                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-400">
+                  <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-zinc-300">
                     <Clock className="h-3.5 w-3.5 text-[#10b981]/80" />
                     {article.readTime}
                   </span>

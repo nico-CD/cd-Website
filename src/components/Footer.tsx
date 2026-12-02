@@ -59,11 +59,11 @@ const Footer = () => {
           <Link to="/tools" className="transition-colors hover:text-foreground">
             {lang === "en" ? "Tools" : "Herramientas"}
           </Link>
-          <Link to="/faq" className="transition-colors hover:text-foreground">
-            FAQ
-          </Link>
           <Link to="/resources" className="transition-colors hover:text-foreground">
             {t.nav.articles}
+          </Link>
+          <Link to="/faq" className="transition-colors hover:text-foreground">
+            FAQ
           </Link>
           <Link to="/terms" className="transition-colors hover:text-foreground">
             {t.nav.terms}
