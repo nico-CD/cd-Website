@@ -12,6 +12,7 @@ import {
   jobPriceFromMargin,
   missedJobCost,
 } from "@/utils/toolsMath";
+import { DEMO_HUB_URL } from "@/data/trades";
 
 type ToolId = "capacity" | "missed" | "price";
 
@@ -220,8 +221,8 @@ const Tools = () => {
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300">
               {en
-                ? "Pick a calculator. Change a number. Read the result. Bring it to the call."
-                : "Elija una calculadora. Cambie un número. Lea el resultado. Llévelo a la llamada."}
+                ? "Ammo for the call. See what jobs unpaid are costing you — then book."
+                : "Munición para la llamada. Vea cuánto cuestan los trabajos sin pagar — luego agende."}
             </p>
           </div>
         </section>
@@ -376,12 +377,14 @@ const Tools = () => {
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
-            <Link
-              to="/systems"
+            <a
+              href={DEMO_HUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex min-h-14 items-center px-2 text-base font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
-              {en ? "See the system" : "Vea el sistema"}
-            </Link>
+              {en ? "Try a demo" : "Prueba un demo"}
+            </a>
           </div>
         </div>
       </main>

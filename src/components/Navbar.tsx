@@ -30,7 +30,10 @@ const Navbar = () => {
       <div className="flex shrink-0 items-center gap-2 sm:gap-4 md:gap-6">
         <nav className="mr-2 hidden items-center gap-6 md:flex md:gap-8" aria-label="Primary">
           <Link to="/systems" className={navLinkClass}>
-            {lang === "en" ? "Systems" : "Sistemas"}
+            {lang === "en" ? "System" : "Sistema"}
+          </Link>
+          <Link to="/book" className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981] transition-colors hover:text-[#0ea672]">
+            {lang === "en" ? "Book" : "Agendar"}
           </Link>
           <Link to="/tools" className={navLinkClass}>
             {lang === "en" ? "Tools" : "Herramientas"}
@@ -40,9 +43,6 @@ const Navbar = () => {
           </Link>
           <Link to="/faq" className={navLinkClass}>
             {t.nav.faq}
-          </Link>
-          <Link to="/book" className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981] transition-colors hover:text-[#0ea672]">
-            {lang === "en" ? "Book" : "Agendar"}
           </Link>
         </nav>
 

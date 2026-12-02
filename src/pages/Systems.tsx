@@ -114,8 +114,8 @@ const Systems = () => {
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Leads land here. Job status updated. Invoice gets paid."
-                  : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra."}
+                  ? "Leads land here. Job status updated. Jobs paid."
+                  : "Aquí caen los leads. El estado del trabajo se actualiza. Trabajos pagados."}
               </p>
             </div>
             <div className="min-w-0">
@@ -216,9 +216,28 @@ const Systems = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-14 items-center px-2 text-base font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
-                {en ? "Try a demo first" : "Pruebe un demo primero"}
+                {en ? "Try a demo" : "Prueba un demo"}
               </a>
             </div>
+            <p className="mt-4 text-sm text-zinc-500">
+              {en ? (
+                <>
+                  Optional: bring numbers from{" "}
+                  <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
+                    Tools
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  Opcional: lleve números de{" "}
+                  <Link to="/tools" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
+                    Herramientas
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </div>
         </section>
       </main>

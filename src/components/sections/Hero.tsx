@@ -2,24 +2,18 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
 import { BullArc } from "@/components/sections/BullArc";
+import { DEMO_HUB_URL } from "@/data/trades";
 
 interface HeroProps {
   onContactClick?: () => void;
 }
 
-const DEMO_HUB = "https://demo.carrillodynamics.com";
-
 const Hero = (_props: HeroProps) => {
-  const { lang, t } = useTranslation();
+  const { lang } = useTranslation();
+  const en = lang === "en";
 
   return (
     <section className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden bg-background px-6 pb-16 pt-32 transition-colors duration-300 md:pb-24 md:pt-36">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.28]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.5'/%3E%3C/svg%3E")`,
-        }}
-      />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_25%,rgba(16,185,129,0.12),transparent_50%),radial-gradient(ellipse_at_90%_60%,rgba(16,185,129,0.07),transparent_45%),linear-gradient(to_bottom,transparent_45%,hsl(240_5.9%_3.5%)_100%)]" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
@@ -29,33 +23,35 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.65 }}
           className="flex flex-col items-center text-center lg:items-start lg:text-left"
         >
-          <h1 className="font-display uppercase leading-[0.88]">
-            <span className="block text-6xl font-black tracking-tighter text-white sm:text-7xl lg:text-8xl">
-              {lang === "en" ? "Losing jobs?" : "¿Perdiendo trabajos?"}
+          <h1 className="font-display uppercase leading-[0.92]">
+            <span className="block text-6xl font-black tracking-normal text-white sm:text-7xl lg:text-8xl">
+              {en ? "Losing jobs?" : "¿Perdiendo trabajos?"}
             </span>
-            <span className="mt-2 block text-6xl font-black tracking-tighter text-[#10b981] sm:text-7xl lg:text-8xl">
-              {lang === "en" ? "We got your back." : "Cuenta con nosotros."}
+            <span className="mt-2 block text-6xl font-black tracking-normal text-[#10b981] sm:text-7xl lg:text-8xl">
+              {en ? "Jobs paid." : "Trabajos pagados."}
             </span>
           </h1>
 
-          <p className="mt-6 max-w-lg text-xl font-bold leading-snug text-zinc-100 md:mt-7 md:text-2xl">
-            {t.hero.subtitle}
+          <p className="mt-6 max-w-lg text-xl font-medium leading-snug text-zinc-200 md:mt-7 md:text-2xl">
+            {en
+              ? "One system for local shops. Money made. Time saved."
+              : "Una sistema para talleres locales. Dinero ganado. Tiempo ahorrado."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:max-w-none">
             <Link
               to="/book"
-              className="inline-flex items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
+              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
             >
-              {lang === "en" ? "Book a call" : "Agende su llamada"}
+              {en ? "Book a call" : "Agende su llamada"}
             </Link>
             <a
-              href={DEMO_HUB}
+              href={DEMO_HUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md border border-white/15 bg-white/[0.03] px-6 py-4 text-sm font-semibold uppercase tracking-wide text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-white"
+              className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] px-6 py-4 text-base font-semibold text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-white"
             >
-              {lang === "en" ? "Try a demo" : "Prueba un demo"}
+              {en ? "Try a demo" : "Prueba un demo"}
             </a>
           </div>
         </motion.div>

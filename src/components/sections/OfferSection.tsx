@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
+import { DEMO_HUB_URL } from "@/data/trades";
 
 /**
- * Product proof on the homepage.
- * Job: show the system. How we work (next) owns the engagement path.
+ * Product proof: the system. Jobs paid is the outcome.
  */
 const OfferSection = () => {
   const { lang } = useTranslation();
@@ -19,9 +19,6 @@ const OfferSection = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,rgba(16,185,129,0.12),transparent_55%)]"
         aria-hidden
       />
-      <div className="pointer-events-none absolute -right-16 bottom-0 opacity-[0.06]" aria-hidden>
-        <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-72 w-72 object-contain" decoding="async" />
-      </div>
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
@@ -35,21 +32,21 @@ const OfferSection = () => {
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "Leads land here. Job status updated. Invoice gets paid. English and Spanish."
-                : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra. Inglés y español."}
+                ? "Leads land here. Job status updated. Jobs paid. English and Spanish."
+                : "Aquí caen los leads. El estado del trabajo se actualiza. Trabajos pagados. Inglés y español."}
             </p>
 
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-400 md:text-base">
               {(en
                 ? [
-                    "No more hunting texts and screenshots",
-                    "Owner view for every open job",
-                    "Cash closes on the same screen",
+                    "One system instead of texts and screenshots",
+                    "Every open job in one owner view",
+                    "Jobs paid on the same screen",
                   ]
                 : [
-                    "Sin cazar textos ni capturas",
-                    "Vista de dueño para cada trabajo abierto",
-                    "El cobro cierra en la misma pantalla",
+                    "Una sistema en vez de textos y capturas",
+                    "Cada trabajo abierto en una sola vista",
+                    "Trabajos pagados en la misma pantalla",
                   ]
               ).map((line) => (
                 <li key={line} className="flex gap-3">
@@ -62,16 +59,18 @@ const OfferSection = () => {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
               <Link
                 to="/book"
-                className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+                className="inline-flex min-h-14 items-center justify-center bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
                 {en ? "Book a call" : "Agende su llamada"}
               </Link>
-              <Link
-                to="/systems"
-                className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+              <a
+                href={DEMO_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-14 items-center text-base font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
-                {en ? "See the full system" : "Vea el sistema completo"}
-              </Link>
+                {en ? "Try a demo" : "Prueba un demo"}
+              </a>
             </div>
           </div>
 

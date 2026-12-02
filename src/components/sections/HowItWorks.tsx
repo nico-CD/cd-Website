@@ -2,52 +2,47 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
+import { DEMO_HUB_URL } from "@/data/trades";
 
 const HowItWorks = () => {
   const { lang } = useTranslation();
+  const en = lang === "en";
 
-  const steps =
-    lang === "en"
-      ? [
-          {
-            n: "01",
-            title: "Try a demo",
-            description:
-              "Open a live shop in your trade. Click the online intake and owner board yourself.",
-          },
-          {
-            n: "02",
-            title: "Book a call",
-            description:
-              "We map what your shop wants and needs. No pitch deck, just the real gaps.",
-          },
-          {
-            n: "03",
-            title: "We build your system",
-            description:
-              "Money made. Time saved. You run the business; we handle the busywork.",
-          },
-        ]
-      : [
-          {
-            n: "01",
-            title: "Pruebe un demo",
-            description:
-              "Abra un taller en vivo de su oficio. Pruebe la captación online y el tablero usted mismo.",
-          },
-          {
-            n: "02",
-            title: "Agende su llamada",
-            description:
-              "Mapeamos lo que su taller quiere y necesita. Sin pitch, solo las fallas reales.",
-          },
-          {
-            n: "03",
-            title: "Construimos su sistema",
-            description:
-              "Dinero ganado. Tiempo ahorrado. Usted corre el negocio; nosotros lo repetitivo.",
-          },
-        ];
+  const steps = en
+    ? [
+        {
+          n: "01",
+          title: "Try a demo",
+          description: "Open a live shop in your trade. See the system move jobs to paid.",
+        },
+        {
+          n: "02",
+          title: "Book a call",
+          description: "We map what your shop needs. No pitch deck, just the real gaps.",
+        },
+        {
+          n: "03",
+          title: "We build your system",
+          description: "Money made. Time saved. Jobs paid. You run the shop.",
+        },
+      ]
+    : [
+        {
+          n: "01",
+          title: "Pruebe un demo",
+          description: "Abra un taller en vivo de su oficio. Vea el sistema llevar trabajos a pagado.",
+        },
+        {
+          n: "02",
+          title: "Agende su llamada",
+          description: "Mapeamos lo que su taller necesita. Sin pitch, solo las fallas reales.",
+        },
+        {
+          n: "03",
+          title: "Construimos su sistema",
+          description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted corre el taller.",
+        },
+      ];
 
   return (
     <section className="relative overflow-hidden border-b border-border bg-background py-28 md:py-36">
@@ -64,10 +59,10 @@ const HowItWorks = () => {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mb-16 text-center md:mb-20">
           <h2 className="font-display text-4xl font-black uppercase leading-[1.08] tracking-normal text-foreground md:text-6xl lg:text-7xl">
-            {lang === "en" ? "How we work" : "Cómo trabajamos"}
+            {en ? "How we work" : "Cómo trabajamos"}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
-            {lang === "en"
+            {en
               ? "Three steps to get your system built. No bull."
               : "Tres pasos para construir su sistema. Sin bull."}
           </p>
@@ -109,14 +104,24 @@ const HowItWorks = () => {
 
         <div className="mt-20 text-center md:mt-28">
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
-            {lang === "en" ? "Ready for a custom build?" : "¿Listo para un build a medida?"}
+            {en ? "Ready for jobs paid?" : "¿Listo para trabajos pagados?"}
           </p>
-          <Link
-            to="/book"
-            className="inline-flex items-center gap-2 rounded-md bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672] md:text-base"
-          >
-            {lang === "en" ? "Book a call →" : "Agende su llamada →"}
-          </Link>
+          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+            <Link
+              to="/book"
+              className="inline-flex min-h-14 items-center gap-2 rounded-md bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672] md:text-base"
+            >
+              {en ? "Book a call" : "Agende su llamada"}
+            </Link>
+            <a
+              href={DEMO_HUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-14 items-center text-base font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline"
+            >
+              {en ? "Try a demo first" : "Pruebe un demo primero"}
+            </a>
+          </div>
         </div>
       </div>
     </section>
