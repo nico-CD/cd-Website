@@ -87,6 +87,9 @@ function ToolShell({
 }) {
   return (
     <div className="overflow-hidden border border-[#10b981]/30 bg-zinc-950/80">
+      <p className="border-b border-[#10b981]/20 bg-[#10b981]/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-200 md:px-6">
+        {valueLine}
+      </p>
       <div className="grid gap-0 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div className="space-y-4 border-b border-white/10 p-5 md:p-6 lg:border-b-0 lg:border-r">
           <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">{inputsLabel}</p>
@@ -105,9 +108,6 @@ function ToolShell({
           </div>
         </div>
       </div>
-      <p className="border-t border-[#10b981]/20 bg-[#10b981]/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-300 md:px-6">
-        {valueLine}
-      </p>
     </div>
   );
 }

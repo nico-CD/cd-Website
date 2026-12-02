@@ -13,13 +13,13 @@ const Systems = () => {
 
   const path = en
     ? [
-        { n: "01", title: "Lead hits", body: "Online form. Day or night.", Icon: FileInput },
+        { n: "01", title: "Lead hits", body: "Day or night, your system is on.", Icon: FileInput },
         { n: "02", title: "On your board", body: "One owner view. Clear next move.", Icon: LayoutDashboard },
         { n: "03", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
         { n: "04", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
-        { n: "01", title: "Llega el lead", body: "Formulario online. Día o noche.", Icon: FileInput },
+        { n: "01", title: "Llega el lead", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
         { n: "02", title: "En su tablero", body: "Una vista. Siguiente paso claro.", Icon: LayoutDashboard },
         { n: "03", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
         { n: "04", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
@@ -35,7 +35,7 @@ const Systems = () => {
         {
           n: "02",
           title: "A demo under your name",
-          body: "Online intake and owner board branded to your shop so you can click it yourself.",
+          body: "Same branded trade demo as outreach — walked live on the call so you can click it yourself.",
         },
         {
           n: "03",
@@ -52,7 +52,7 @@ const Systems = () => {
         {
           n: "02",
           title: "Un demo con su nombre",
-          body: "Captación online y tablero con la marca de su taller para que lo pruebe usted.",
+          body: "El mismo demo de oficio con su marca — recorrido en vivo en la llamada para que lo pruebe usted.",
         },
         {
           n: "03",
@@ -89,8 +89,8 @@ const Systems = () => {
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Leads land here. Job status updated. Invoice gets paid. Under your name."
-                  : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra. Con su nombre."}
+                  ? "Leads land here. Job status updated. Invoice gets paid."
+                  : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra."}
               </p>
             </div>
             <div className="min-w-0">
@@ -99,15 +99,15 @@ const Systems = () => {
           </div>
         </section>
 
-        <section className="relative border-b border-white/10 overflow-hidden px-6 py-16 md:py-20" aria-labelledby="path-heading">
-          <div className="pointer-events-none absolute inset-0">
+        <section className="relative border-b border-white/10 bg-zinc-950 px-6 py-16 md:py-20" aria-labelledby="path-heading">
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[42%] lg:block" aria-hidden>
             <img
               src="/images/collage-source/plumbing.jpg"
               alt=""
-              className="h-full w-full object-cover opacity-[0.08]"
+              className="h-full w-full object-cover opacity-45"
               decoding="async"
             />
-            <div className="absolute inset-0 bg-zinc-950/85" />
+            <div className="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/70 to-transparent" />
           </div>
           <div className="relative mx-auto max-w-6xl">
             <h2
@@ -126,7 +126,7 @@ const Systems = () => {
               {path.map(({ n, title, body, Icon }, i) => (
                 <li
                   key={n}
-                  className={`relative border border-white/10 bg-background/60 p-6 md:border-l-0 ${
+                  className={`relative border border-white/10 bg-background/80 p-6 backdrop-blur-sm md:border-l-0 ${
                     i === 0 ? "md:border-l" : ""
                   }`}
                 >
@@ -152,34 +152,20 @@ const Systems = () => {
           </div>
         </section>
 
-        <section className="relative px-6 py-16 md:py-24" aria-labelledby="outcomes-heading">
-          <div className="pointer-events-none absolute bottom-0 right-0 opacity-[0.05]" aria-hidden>
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-64 w-64 object-contain" decoding="async" />
-          </div>
+        <section className="relative border-t border-white/10 px-6 py-16 md:py-24" aria-labelledby="outcomes-heading">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(16,185,129,0.1),transparent_55%)]" aria-hidden />
           <div className="relative mx-auto max-w-6xl">
-            <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-end">
-              <div>
-                <h2
-                  id="outcomes-heading"
-                  className="font-display text-3xl font-black uppercase leading-snug tracking-normal md:text-5xl"
-                >
-                  {en ? "What the call covers" : "Qué cubre la llamada"}
-                </h2>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
-                  {en
-                    ? "Concrete deliverables from the first call. Not a pitch deck."
-                    : "Entregables concretos de la primera llamada. No un pitch deck."}
-                </p>
-              </div>
-              <div className="hidden overflow-hidden border border-white/10 lg:block">
-                <img
-                  src="/images/demo-hub-preview.png"
-                  alt=""
-                  className="h-40 w-full object-cover object-top opacity-80"
-                  decoding="async"
-                />
-              </div>
-            </div>
+            <h2
+              id="outcomes-heading"
+              className="font-display text-3xl font-black uppercase leading-snug tracking-normal md:text-5xl"
+            >
+              {en ? "What the call covers" : "Qué cubre la llamada"}
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
+              {en
+                ? "Concrete deliverables from the first call. Not a pitch deck."
+                : "Entregables concretos de la primera llamada. No un pitch deck."}
+            </p>
 
             <div className="mt-12 grid gap-6 md:grid-cols-3">
               {deliverables.map((d) => (

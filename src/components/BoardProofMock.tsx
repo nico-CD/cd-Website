@@ -33,11 +33,27 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
   const [reduceMotion, setReduceMotion] = useState(false);
 
   const jobsTitle = useMemo(() => {
-    const date = new Date().toLocaleDateString(en ? "en-US" : "es-US", {
-      month: "short",
+    const d = new Date();
+    if (en) {
+      const month = d.toLocaleDateString("en-US", { month: "short" });
+      const day = d.getDate();
+      const year = d.getFullYear();
+      const suffix =
+        day % 10 === 1 && day !== 11
+          ? "st"
+          : day % 10 === 2 && day !== 12
+            ? "nd"
+            : day % 10 === 3 && day !== 13
+              ? "rd"
+              : "th";
+      return `${month} ${day}${suffix}, ${year} Jobs`;
+    }
+    const date = d.toLocaleDateString("es-US", {
       day: "numeric",
+      month: "short",
+      year: "numeric",
     });
-    return en ? `${date} Jobs` : `Trabajos · ${date}`;
+    return `Trabajos · ${date}`;
   }, [en]);
 
   useEffect(() => {

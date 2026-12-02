@@ -28,10 +28,10 @@ const OfferSection = () => {
           <div>
             <h2
               id="offer-heading"
-              className="font-display text-3xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-5xl"
+              className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-6xl lg:text-7xl"
             >
               <span className="block">{en ? "Your business." : "Su negocio."}</span>
-              <span className="block">{en ? "One system." : "Una sistema."}</span>
+              <span className="block text-[#10b981]">{en ? "One system." : "Una sistema."}</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
