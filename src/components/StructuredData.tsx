@@ -60,7 +60,7 @@ const StructuredData = () => {
         "brand": {
             "@type": "Brand",
             "name": "Carrillo Dynamics",
-            "slogan": lang === "en" ? "Jobs secured. Less chaos." : "Trabajos asegurados. Menos caos.",
+            "slogan": lang === "en" ? "Systems for local shops." : "Sistemas para talleres locales.",
         },
         "sameAs": [
             "https://demo.carrillodynamics.com",
