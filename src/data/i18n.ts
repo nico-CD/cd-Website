@@ -104,7 +104,7 @@ export const i18nData: Record<Language, I18nContent> = {
             blueprint: "GET STARTED",
             privacy: "Privacy",
             terms: "Terms",
-            strategy: "Book a 15-min call"
+            strategy: "Book a call"
         },
         success: {
             title: "Request ",
@@ -450,7 +450,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             blueprint: "EMPIEZA AHORA",
             privacy: "Privacidad",
             terms: "Términos",
-            strategy: "Llamada de 15 min"
+            strategy: "Agende su llamada"
         },
         success: {
             title: "Solicitud ",

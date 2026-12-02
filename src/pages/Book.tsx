@@ -1,10 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
 import { useTranslation } from "@/components/LanguageProvider";
-import { BoardProofMock } from "@/components/BoardProofMock";
 import { motion } from "framer-motion";
 import { InlineWidget } from "react-calendly";
 import { DEMO_HUB_URL } from "@/data/trades";
@@ -60,8 +58,8 @@ const Book = () => {
       ];
 
   const bookLine = en
-    ? "Fifteen minutes. One system for jobs paid. No pitch deck."
-    : "Quince minutos. Un sistema para trabajos pagados. Sin pitch deck.";
+    ? "Fifteen minutes. One system for your shop. No pitch deck."
+    : "Quince minutos. Un sistema para su taller. Sin pitch deck.";
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">
@@ -84,7 +82,7 @@ const Book = () => {
             {en ? "Book your" : "Agende su"}{" "}
             <span className="text-[#10b981]">{en ? "15-min call" : "llamada de 15 min"}</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-zinc-400 md:text-xl">
+          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
             {bookLine}
           </p>
         </motion.div>
@@ -99,7 +97,7 @@ const Book = () => {
             <h2 className="font-display text-3xl font-black uppercase leading-snug tracking-normal md:text-4xl">
               {en ? "What the call covers" : "Qué cubre la llamada"}
             </h2>
-            <p className="text-base text-zinc-400 md:text-lg">
+            <p className="text-base text-zinc-300 md:text-lg">
               {en ? "Three things. Then we build your system." : "Tres cosas. Luego construimos su sistema."}
             </p>
           </div>
@@ -114,43 +112,6 @@ const Book = () => {
                 <p className="mt-3 text-base leading-relaxed text-zinc-300">{d.body}</p>
               </article>
             ))}
-          </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative z-10 mb-14 grid w-full max-w-5xl gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center"
-        >
-          <div className="min-w-0">
-            <BoardProofMock />
-          </div>
-          <div className="border border-white/10 bg-zinc-950/80 p-6 md:p-8">
-            <p className="font-display text-2xl font-black uppercase tracking-normal text-foreground md:text-3xl">
-              {en ? "Bring proof to the call." : "Lleve prueba a la llamada."}
-            </p>
-            <p className="mt-4 text-base leading-relaxed text-zinc-400 md:text-lg">
-              {en
-                ? "See what the leak costs on Tools. Walk a trade demo. Then lock the baseline for your system. Jobs paid."
-                : "Vea cuánto cuesta la fuga en Herramientas. Recorra un demo. Luego fije la línea base de su sistema. Trabajos pagados."}
-            </p>
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-              <Link
-                to="/tools"
-                className="inline-flex min-h-12 items-center text-base font-semibold text-[#10b981] underline-offset-4 hover:underline"
-              >
-                {en ? "See the money on Tools" : "Vea el dinero en Herramientas"}
-              </Link>
-              <a
-                href={DEMO_HUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center text-base font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline"
-              >
-                {en ? "Try a demo" : "Prueba un demo"}
-              </a>
-            </div>
           </div>
         </motion.div>
 

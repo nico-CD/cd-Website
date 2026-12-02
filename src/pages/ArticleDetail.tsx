@@ -89,29 +89,29 @@ const ArticleDetail = () => {
       <SEOManager title={article.title} description={article.description} type="article" />
       <Navbar />
 
-      <div className="relative flex min-h-screen flex-col bg-background pt-20 lg:flex-row">
+      <div className="relative flex min-h-screen flex-col bg-background pt-20 print:pt-0 lg:flex-row">
         <ArticleSidebar />
 
-        <main id="main" tabIndex={-1} className="relative flex-1 overflow-x-hidden lg:ml-80">
-          <div className="relative z-10 mx-auto max-w-6xl space-y-16 px-6 py-12 md:px-12 md:py-20">
+        <main id="main" tabIndex={-1} className="relative flex-1 overflow-x-hidden lg:ml-80 print:ml-0">
+          <div className="relative z-10 mx-auto max-w-6xl space-y-16 px-6 py-12 md:px-12 md:py-20 print:max-w-none print:space-y-3 print:px-0 print:py-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-14"
+              className="space-y-14 print:space-y-3"
             >
-              <div className="print-brand mb-3 hidden items-center justify-between border-b-2 border-[#10b981] pb-1.5 print:flex">
+              <div className="print-brand mb-1 hidden items-center justify-between border-b-2 border-[#10b981] pb-1 print:flex">
                 <div className="flex items-center gap-1.5">
-                  <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-5 w-5" />
-                  <p className="font-display text-xs font-black uppercase tracking-tight text-[#067a4f]">
+                  <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-4 w-4" />
+                  <p className="font-display text-[10px] font-black uppercase tracking-tight text-[#067a4f]">
                     Carrillo <span className="text-[#10b981]">Dynamics</span>
                   </p>
                 </div>
-                <p className="font-mono text-[8px] font-bold uppercase tracking-[0.14em] text-[#067a4f]">
+                <p className="font-mono text-[7px] font-bold uppercase tracking-[0.12em] text-[#067a4f]">
                   carrillodynamics.com/resources
                 </p>
               </div>
 
-              <div className="space-y-6 border-l-4 border-[#10b981] pl-6 md:pl-8">
+              <div className="space-y-6 border-l-4 border-[#10b981] pl-6 md:pl-8 print:space-y-2 print:pl-3">
                 <Link
                   to="/resources"
                   className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#10b981] transition-colors hover:text-foreground print:hidden"
