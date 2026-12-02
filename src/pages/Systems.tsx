@@ -67,36 +67,26 @@ const Systems = () => {
         title={en ? "Systems we build" : "Sistemas que construimos"}
         description={
           en
-            ? "Systems for local shops. Intake to owner board to paid. Money made. Time saved. Jobs paid."
-            : "Sistemas para talleres locales. De la captación al tablero al cobro. Dinero ganado. Tiempo ahorrado. Trabajos pagados."
+            ? "Your business. One system. Intake to owner board to paid. Money made. Time saved."
+            : "Su negocio. Una sistema. De la captación al tablero al cobro. Dinero ganado. Tiempo ahorrado."
         }
       />
       <Navbar />
       <main id="main" tabIndex={-1}>
         <section className="relative overflow-hidden border-b border-white/10 px-6 pb-16 pt-28 md:pb-20 md:pt-36">
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.2]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
-            }}
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(16,185,129,0.16),transparent_50%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_20%_0%,rgba(16,185,129,0.14),transparent_50%)]"
             aria-hidden
           />
           <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
             <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-                {en ? "The system" : "El sistema"}
-              </p>
-              <h1 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
-                {en ? "Jobs paid." : "Trabajos pagados."}
+              <h1 className="max-w-3xl font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
+                {en ? "Your business. One system." : "Su negocio. Una sistema."}
               </h1>
               <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Lead hits the shop. Lands on your board. Shows paid. Under your name."
-                  : "El lead llega. Cae en su tablero. Se ve pagado. Con su nombre."}
+                  ? "Leads land here. Job status updated. Invoice gets paid. Under your name."
+                  : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra. Con su nombre."}
               </p>
             </div>
             <div className="min-w-0">
@@ -107,16 +97,13 @@ const Systems = () => {
 
         <section className="border-b border-white/10 bg-zinc-950/60 px-6 py-16 md:py-20" aria-labelledby="path-heading">
           <div className="mx-auto max-w-6xl">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-              {en ? "Inside the product" : "Dentro del producto"}
-            </p>
-            <h2 id="path-heading" className="mt-3 font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
+            <h2 id="path-heading" className="font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
               {en ? "How a job moves" : "Cómo se mueve un trabajo"}
             </h2>
             <p className="mt-3 max-w-2xl text-zinc-400 md:text-lg">
               {en
-                ? "Four beats from first contact to cash. Same story in every trade."
-                : "Cuatro tiempos del primer contacto al cobro. La misma historia en cada oficio."}
+                ? "Four steps from first contact to cash. Same story in every trade."
+                : "Cuatro pasos del primer contacto al cobro. La misma historia en cada oficio."}
             </p>
 
             <ol className="mt-12 grid gap-0 md:grid-cols-4">
@@ -149,10 +136,7 @@ const Systems = () => {
 
         <section className="px-6 py-16 md:py-24" aria-labelledby="outcomes-heading">
           <div className="mx-auto max-w-6xl">
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-              {en ? "After one call" : "Después de una llamada"}
-            </p>
-            <h2 id="outcomes-heading" className="mt-3 font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
+            <h2 id="outcomes-heading" className="font-display text-3xl font-black uppercase tracking-tight md:text-5xl">
               {en ? "What you leave with" : "Con qué se queda"}
             </h2>
             <p className="mt-3 max-w-2xl text-zinc-400 md:text-lg">

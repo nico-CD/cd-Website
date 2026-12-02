@@ -4,7 +4,7 @@ import { useTranslation } from "@/components/LanguageProvider";
 
 /**
  * Product proof on the homepage.
- * Job: show the board. How we work (next) owns the engagement path.
+ * Job: show the system. How we work (next) owns the engagement path.
  */
 const OfferSection = () => {
   const { lang } = useTranslation();
@@ -16,33 +16,23 @@ const OfferSection = () => {
       aria-labelledby="offer-heading"
     >
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.18]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
-        }}
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,rgba(16,185,129,0.16),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,rgba(16,185,129,0.12),transparent_55%)]"
         aria-hidden
       />
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
           <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-              {en ? "The product" : "El producto"}
-            </p>
             <h2
               id="offer-heading"
-              className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-foreground md:text-5xl"
+              className="font-display text-3xl font-black uppercase tracking-tight text-foreground md:text-5xl"
             >
-              {en ? "Your jobs. One board." : "Sus trabajos. Un tablero."}
+              {en ? "Your business. One system." : "Su negocio. Una sistema."}
             </h2>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "Leads land here. Crew status lives here. Paid shows here. English and Spanish."
-                : "Aquí caen los leads. Aquí vive el estado de la cuadrilla. Aquí se ve pagado. Inglés y español."}
+                ? "Leads land here. Job status updated. Invoice gets paid. English and Spanish."
+                : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra. Inglés y español."}
             </p>
 
             <ul className="mt-8 space-y-3 text-sm text-zinc-400 md:text-base">
@@ -82,7 +72,7 @@ const OfferSection = () => {
           </div>
 
           <div className="min-w-0">
-            <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-500">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-zinc-500">
               {en ? "Live sample · owner board" : "Muestra en vivo · tablero de dueño"}
             </p>
             <BoardProofMock compact />

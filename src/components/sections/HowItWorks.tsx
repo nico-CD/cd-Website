@@ -63,10 +63,7 @@ const HowItWorks = () => {
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <div className="mb-14 text-center md:mb-20">
-          <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-            {lang === "en" ? "The path" : "El camino"}
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl lg:text-7xl">
+          <h2 className="font-display text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl lg:text-7xl">
             {lang === "en" ? "How we work" : "Cómo trabajamos"}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base font-medium text-zinc-400 md:text-lg">

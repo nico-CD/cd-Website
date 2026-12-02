@@ -1,24 +1,20 @@
 import { Mail, MapPin } from "lucide-react";
 import { useTranslation } from "./LanguageProvider";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { DEMO_HUB_URL } from "@/data/trades";
 
 const Footer = () => {
   const { lang, t } = useTranslation();
-  const navigate = useNavigate();
 
   return (
     <footer className="relative z-10 border-t border-border bg-background px-6 py-10 md:py-12 transition-colors duration-300">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:gap-12 md:items-start">
         <div className="space-y-4">
-          <div
-            className="group flex cursor-pointer items-center gap-3"
-            onClick={() => navigate("/")}
-          >
+          <div className="flex items-center gap-3">
             <img
               src="/bull_PNGs/vect.bull.svg"
               alt=""
-              className="h-8 w-8 object-contain transition-transform group-hover:scale-105"
+              className="h-8 w-8 object-contain"
             />
             <span className="text-sm font-black uppercase tracking-[0.2em] text-foreground">
               Carrillo Dynamics LLC
