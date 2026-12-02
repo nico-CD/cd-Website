@@ -23,11 +23,11 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.65 }}
           className="flex flex-col items-center text-center lg:items-start lg:text-left"
         >
-          <h1 className="font-display uppercase leading-[0.92]">
-            <span className="block text-6xl font-black tracking-normal text-white sm:text-7xl lg:text-8xl">
+          <h1 className="w-full max-w-full break-words font-display uppercase leading-[0.95] [overflow-wrap:anywhere]">
+            <span className="block text-[clamp(2.25rem,9.2vw,5.5rem)] font-black tracking-normal text-white sm:text-6xl lg:text-8xl">
               {en ? "Losing jobs?" : "¿Perdiendo trabajos?"}
             </span>
-            <span className="mt-2 block text-5xl font-black tracking-normal text-[#10b981] sm:text-6xl lg:text-7xl">
+            <span className="mt-2 block text-[clamp(1.9rem,8vw,4.5rem)] font-black tracking-normal text-[#10b981] sm:text-5xl lg:text-7xl">
               {en ? "We got your back." : "Cuenta con nosotros."}
             </span>
           </h1>

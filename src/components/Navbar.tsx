@@ -30,10 +30,10 @@ const Navbar = () => {
       <div className="flex shrink-0 items-center gap-2 sm:gap-3 md:gap-4">
         <nav className="mr-1 hidden items-center gap-5 md:flex md:gap-6" aria-label="Primary">
           <Link to="/systems" className={navLinkClass}>
-            {lang === "en" ? "System" : "Sistema"}
+            {lang === "en" ? "What you get" : "Qué obtiene"}
           </Link>
           <Link to="/tools" className={navLinkClass}>
-            {lang === "en" ? "Tools" : "Herramientas"}
+            {lang === "en" ? "Numbers" : "Números"}
           </Link>
           <Link to="/resources" className={navLinkClass}>
             {t.nav.articles}

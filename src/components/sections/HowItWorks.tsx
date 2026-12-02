@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
-import { DEMO_HUB_URL } from "@/data/trades";
 
 const HowItWorks = () => {
   const { lang } = useTranslation();
@@ -106,21 +105,13 @@ const HowItWorks = () => {
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
             {en ? "Ready to lock your system?" : "¿Listo para fijar su sistema?"}
           </p>
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-6">
+          <div className="flex justify-center">
             <Link
               to="/book"
               className="inline-flex min-h-14 items-center gap-2 rounded-md bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672] md:text-base"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
-            <a
-              href={DEMO_HUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center text-base font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline"
-            >
-              {en ? "Try a demo first" : "Pruebe un demo primero"}
-            </a>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
-import { DEMO_HUB_URL, TRADE_LINKS, hubTradeUrl } from "@/data/trades";
+import { TRADE_LINKS, hubTradeUrl } from "@/data/trades";
 
 /** Trade strip: pick your trade → demo. Book stays the hard CTA. */
 const VideoGate = () => {
@@ -34,21 +34,13 @@ const VideoGate = () => {
                   ? "See a live system for your shop. Watch jobs move to paid. Book when you're ready."
                   : "Vea un sistema en vivo para su taller. Vea cómo los trabajos llegan a pagado. Agende cuando esté listo."}
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <div className="mt-8">
                 <Link
                   to="/book"
                   className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
                 >
                   {en ? "Book a call" : "Agende su llamada"}
                 </Link>
-                <a
-                  href={DEMO_HUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-14 items-center text-base font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline"
-                >
-                  {en ? "Try a demo" : "Prueba un demo"}
-                </a>
               </div>
             </div>
 
