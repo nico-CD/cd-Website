@@ -1,3 +1,4 @@
+import { CircleDollarSign, LayoutDashboard, PhoneIncoming, Truck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
@@ -12,46 +13,28 @@ const Systems = () => {
 
   const path = en
     ? [
-        { n: "01", title: "Lead hits the shop", body: "Web form, phone, or after-hours message. It does not die in a text thread." },
-        { n: "02", title: "Lands on your board", body: "One owner view: who called, what they need, and who owns the next move." },
-        { n: "03", title: "Crew moves", body: "Status you can trust: queued, out, on site, done. No guessing." },
-        { n: "04", title: "Shows paid", body: "Money closes on the same board. That is the point of the system." },
+        { n: "01", title: "Lead hits", body: "Form, phone, or after-hours.", Icon: PhoneIncoming },
+        { n: "02", title: "On your board", body: "One owner view. Clear next move.", Icon: LayoutDashboard },
+        { n: "03", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
+        { n: "04", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
-        { n: "01", title: "El lead llega al taller", body: "Formulario, teléfono o mensaje fuera de horario. No se pierde en un chat." },
-        { n: "02", title: "Cae en su tablero", body: "Una vista de dueño: quién llamó, qué necesita y quién sigue." },
-        { n: "03", title: "La cuadrilla avanza", body: "Estado claro: en cola, en ruta, en sitio, listo. Sin adivinar." },
-        { n: "04", title: "Se ve pagado", body: "El cobro cierra en el mismo tablero. Ese es el punto del sistema." },
+        { n: "01", title: "Llega el lead", body: "Formulario, teléfono o fuera de horario.", Icon: PhoneIncoming },
+        { n: "02", title: "En su tablero", body: "Una vista. Siguiente paso claro.", Icon: LayoutDashboard },
+        { n: "03", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
+        { n: "04", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
       ];
 
   const outcomes = en
     ? [
-        {
-          title: "A clear baseline",
-          body: "We map where jobs leak today: missed calls, paper dispatch, invoices that lag. You leave knowing what to fix first.",
-        },
-        {
-          title: "A demo under your name",
-          body: "See intake hit a board with your shop on it. English and Spanish. Built around how you actually run, not a generic login.",
-        },
-        {
-          title: "A path to go live",
-          body: "When you hire us, we engineer the system: capture, board, paid. Your brand on the door. Money you can see.",
-        },
+        { title: "Baseline", body: "Where jobs leak. What to fix first." },
+        { title: "Demo with your name", body: "Intake on a board under your shop." },
+        { title: "Path to live", body: "Capture, board, paid. Your brand." },
       ]
     : [
-        {
-          title: "Un baseline claro",
-          body: "Mapeamos dónde se pierden trabajos hoy: llamadas perdidas, despacho en papel, facturas atrasadas. Sale sabiendo qué arreglar primero.",
-        },
-        {
-          title: "Un demo con su nombre",
-          body: "Vea la captación caer en un tablero con su taller. Inglés y español. Hecho a cómo corre de verdad, no un login genérico.",
-        },
-        {
-          title: "Un camino a salir en vivo",
-          body: "Cuando nos contrata, diseñamos el sistema: captación, tablero, pagado. Su marca en la puerta. Dinero que se ve.",
-        },
+        { title: "Baseline", body: "Dónde se pierden trabajos. Qué arreglar." },
+        { title: "Demo con su nombre", body: "Captación en un tablero con su taller." },
+        { title: "Camino a vivo", body: "Captación, tablero, pagado. Su marca." },
       ];
 
   return (
@@ -86,10 +69,10 @@ const Systems = () => {
               <h1 className="mt-4 max-w-3xl font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
                 {en ? "Jobs paid." : "Trabajos pagados."}
               </h1>
-              <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
+              <p className="mt-6 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "When you hire us, this is what you get: the path from a lead hitting your shop to money in the account, with your name on the board."
-                  : "Cuando nos contrata, esto es lo que obtiene: el camino desde que un lead llega a su taller hasta el dinero en la cuenta, con su nombre en el tablero."}
+                  ? "Lead hits the shop. Lands on your board. Shows paid. Under your name."
+                  : "El lead llega. Cae en su tablero. Se ve pagado. Con su nombre."}
               </p>
             </div>
             <div className="min-w-0">
@@ -104,18 +87,17 @@ const Systems = () => {
               {en ? "How the system works" : "Cómo corre el sistema"}
             </h2>
             <p className="mt-3 max-w-2xl text-zinc-400">
-              {en
-                ? "Four beats. Same story in every trade we touch."
-                : "Cuatro pasos. La misma historia en cada oficio."}
+              {en ? "Four steps. Same story in every trade." : "Cuatro pasos. La misma historia en cada oficio."}
             </p>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {path.map((p) => (
-                <li key={p.n} className="border border-white/10 bg-zinc-950/50 p-5 md:p-6">
-                  <p className="font-mono text-sm font-bold text-[#10b981]/80">{p.n}</p>
-                  <h3 className="mt-3 text-base font-black uppercase tracking-tight text-foreground">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{p.body}</p>
+              {path.map(({ n, title, body, Icon }) => (
+                <li key={n} className="border border-white/10 bg-zinc-950/50 p-5 md:p-6">
+                  <div className="flex h-11 w-11 items-center justify-center border border-[#10b981]/35 bg-[#10b981]/10 text-[#10b981]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </div>
+                  <p className="mt-4 font-mono text-xs font-bold text-[#10b981]/80">{n}</p>
+                  <h3 className="mt-2 text-base font-black uppercase tracking-tight text-foreground">{title}</h3>
+                  <p className="mt-2 text-sm text-zinc-400">{body}</p>
                 </li>
               ))}
             </ol>
@@ -127,24 +109,19 @@ const Systems = () => {
             <h2 id="outcomes-heading" className="font-display text-3xl font-black uppercase tracking-tight md:text-4xl">
               {en ? "What you walk away with" : "Con qué se va"}
             </h2>
-            <p className="mt-3 max-w-2xl text-zinc-400">
-              {en
-                ? "From the first 15-minute call through a live system under your brand."
-                : "Desde la primera llamada de 15 minutos hasta un sistema en vivo con su marca."}
-            </p>
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {outcomes.map((o) => (
-                <article key={o.title} className="border border-white/10 bg-zinc-950/40 p-6 md:p-8">
+                <article key={o.title} className="border border-white/10 bg-zinc-950/40 p-6">
                   <h3 className="text-lg font-black uppercase tracking-tight text-[#10b981]">{o.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400 md:text-base">{o.body}</p>
+                  <p className="mt-2 text-sm text-zinc-400">{o.body}</p>
                 </article>
               ))}
             </div>
 
-            <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-10 sm:flex-row sm:flex-wrap">
+            <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:gap-6">
               <Link
                 to="/book"
-                className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
+                className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
                 {en ? "Book a call" : "Agende su llamada"}
               </Link>
@@ -152,16 +129,10 @@ const Systems = () => {
                 href={DEMO_HUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
                 {en ? "Try a demo" : "Prueba un demo"}
               </a>
-              <Link
-                to="/tools"
-                className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
-              >
-                {en ? "Run the numbers" : "Haga las cuentas"}
-              </Link>
             </div>
           </div>
         </section>

@@ -5,15 +5,15 @@ const STEPS_EN = ["Queued", "Out", "On site", "Paid"] as const;
 const STEPS_ES = ["En cola", "En ruta", "En sitio", "Pagado"] as const;
 
 const JOBS_EN = [
-  { id: "A-104", label: "After-hours HVAC call", amount: "$420" },
-  { id: "A-105", label: "Dumpster drop, 20 yd", amount: "$380" },
-  { id: "A-106", label: "Leak triage, unit 4B", amount: "$265" },
+  { key: "hvac", label: "After-hours HVAC call", amount: "$420" },
+  { key: "waste", label: "Dumpster drop, 20 yd", amount: "$380" },
+  { key: "plumb", label: "Leak triage, unit 4B", amount: "$265" },
 ] as const;
 
 const JOBS_ES = [
-  { id: "A-104", label: "Llamada HVAC fuera de horario", amount: "$420" },
-  { id: "A-105", label: "Contenedor 20 yd", amount: "$380" },
-  { id: "A-106", label: "Fuga, unidad 4B", amount: "$265" },
+  { key: "hvac", label: "Llamada HVAC fuera de horario", amount: "$420" },
+  { key: "waste", label: "Contenedor 20 yd", amount: "$380" },
+  { key: "plumb", label: "Fuga, unidad 4B", amount: "$265" },
 ] as const;
 
 const STEP_MS = 2200;
@@ -105,14 +105,13 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
           const active = i === Math.min(step, jobs.length - 1) && !paid;
           return (
             <li
-              key={job.id}
+              key={job.key}
               className={`flex min-w-0 items-center gap-3 border px-3 py-2.5 ${
                 active
                   ? "border-[#10b981]/45 bg-[#10b981]/10"
                   : "border-white/10 bg-background/60"
               }`}
             >
-              <span className="shrink-0 font-mono text-[11px] text-zinc-500">{job.id}</span>
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-zinc-200">
                 {job.label}
               </span>

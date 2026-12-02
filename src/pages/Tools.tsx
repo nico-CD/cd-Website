@@ -1,10 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
 import { useTranslation } from "@/components/LanguageProvider";
-import { DEMO_HUB_URL } from "@/data/trades";
 import {
   calculateAnnualReclaimedHours,
   calculateEngineeredLeverage,
@@ -30,7 +29,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400">
+      <label htmlFor={id} className="block text-[11px] font-black uppercase tracking-[0.2em] text-zinc-300">
         {label}
       </label>
       <input
@@ -41,7 +40,7 @@ function Field({
         step={step}
         value={Number.isFinite(value) ? value : 0}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full border border-white/15 bg-zinc-950 px-3 py-3 font-mono text-base text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40"
+        className="mt-2 w-full border border-[#10b981]/25 bg-zinc-950 px-3 py-3 font-mono text-base text-foreground outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/40"
       />
     </div>
   );
@@ -49,13 +48,48 @@ function Field({
 
 function Stat({ label, value, accent = false, hint }: { label: string; value: string; accent?: boolean; hint?: string }) {
   return (
-    <div className="border border-white/10 bg-background/80 p-4 md:p-5">
-      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400">{label}</p>
+    <div className="border border-[#10b981]/20 bg-[#10b981]/5 p-4 md:p-5">
+      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-zinc-300">{label}</p>
       <p className={`mt-2 font-mono text-3xl font-bold tabular-nums ${accent ? "text-[#10b981]" : "text-foreground"}`}>
         {value}
       </p>
-      {hint ? <p className="mt-2 text-xs leading-relaxed text-zinc-500">{hint}</p> : null}
+      {hint ? <p className="mt-2 text-xs leading-relaxed text-zinc-400">{hint}</p> : null}
     </div>
+  );
+}
+
+function ToolPanel({
+  id,
+  title,
+  blurb,
+  children,
+  bookLabel,
+}: {
+  id: string;
+  title: string;
+  blurb: string;
+  children: ReactNode;
+  bookLabel: string;
+}) {
+  return (
+    <section
+      aria-labelledby={id}
+      className="border border-[#10b981]/30 bg-gradient-to-br from-[#10b981]/10 via-zinc-950/60 to-zinc-950/80 p-6 md:p-8"
+    >
+      <h2 id={id} className="text-xl font-black uppercase tracking-tight text-foreground md:text-2xl">
+        {title}
+      </h2>
+      <p className="mt-2 text-sm text-zinc-300 md:text-base">{blurb}</p>
+      {children}
+      <div className="mt-6">
+        <Link
+          to="/book"
+          className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-5 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+        >
+          {bookLabel}
+        </Link>
+      </div>
+    </section>
   );
 }
 
@@ -99,9 +133,10 @@ const Tools = () => {
     [workers, jobHours, pay, materials, overhead, margin],
   );
 
+  const bookLabel = en ? "Use this on the call" : "Úselo en la llamada";
   const disclaimer = en
-    ? "Planning estimates only. Not financial, tax, or legal advice. Results vary by shop. Use your real numbers, then book a call if the figure hits."
-    : "Solo estimaciones de planificación. No es consejo financiero, fiscal ni legal. Los resultados varían. Use sus números reales y agende una llamada si el número le pega.";
+    ? "Planning estimates only. Not financial, tax, or legal advice."
+    : "Solo estimaciones. No es consejo financiero, fiscal ni legal.";
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -135,26 +170,22 @@ const Tools = () => {
               {en ? "See the money on the table." : "Vea el dinero en la mesa."}
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300">
-              {en
-                ? "Three open calculators. No email wall. Run your numbers before the call so you know what a tighter system is worth."
-                : "Tres calculadoras abiertas. Sin pedir correo. Haga las cuentas antes de la llamada y sepa cuánto vale un sistema más firme."}
+              {en ? "Run your numbers before the call." : "Haga las cuentas antes de la llamada."}
             </p>
           </div>
         </section>
 
         <div className="mx-auto max-w-5xl space-y-8 px-6 py-12 md:space-y-10 md:py-16">
-          <section
-            aria-labelledby="tool-capacity"
-            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          <ToolPanel
+            id="tool-capacity"
+            title={en ? "Capacity back" : "Capacidad de vuelta"}
+            blurb={
+              en
+                ? "Hours and full-time worker equivalents you get back if busywork leaves the week."
+                : "Horas y equivalentes a tiempo completo si el trabajo manual sale de la semana."
+            }
+            bookLabel={bookLabel}
           >
-            <h2 id="tool-capacity" className="text-xl font-black uppercase tracking-tight md:text-2xl">
-              {en ? "Capacity back" : "Capacidad de vuelta"}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 md:text-base">
-              {en
-                ? "What this tells you: how much productive time you get back if manual busywork leaves the week, measured as hours and as full-time worker equivalents (hours ÷ 2,000)."
-                : "Qué le dice: cuánto tiempo productivo recupera si el trabajo manual sale de la semana, en horas y en equivalentes de trabajador a tiempo completo (horas ÷ 2,000)."}
-            </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <Field id="people" label={en ? "People on the team" : "Personas en el equipo"} value={people} onChange={setPeople} min={1} />
               <Field
@@ -177,25 +208,19 @@ const Tools = () => {
                 accent
                 hint={
                   en
-                    ? `About ${capacity.workersEq} full-time workers of capacity back, without adding payroll.`
-                    : `Unos ${capacity.workersEq} trabajadores a tiempo completo de capacidad, sin sumar nómina.`
+                    ? `About ${capacity.workersEq} full-time workers of capacity back.`
+                    : `Unos ${capacity.workersEq} trabajadores a tiempo completo.`
                 }
               />
             </div>
-          </section>
+          </ToolPanel>
 
-          <section
-            aria-labelledby="tool-missed"
-            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          <ToolPanel
+            id="tool-missed"
+            title={en ? "Missed-job cost" : "Costo de trabajos perdidos"}
+            blurb={en ? "Missed leads × close rate × ticket. Cash that never hit the board." : "Leads perdidos × cierre × ticket. Efectivo que no llegó."}
+            bookLabel={bookLabel}
           >
-            <h2 id="tool-missed" className="text-xl font-black uppercase tracking-tight md:text-2xl">
-              {en ? "Missed-job cost" : "Costo de trabajos perdidos"}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 md:text-base">
-              {en
-                ? "What this tells you: missed calls or web leads × close rate × average ticket. Cash that never hit the board."
-                : "Qué le dice: llamadas o leads perdidos × tasa de cierre × ticket promedio. Efectivo que nunca llegó al tablero."}
-            </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               <Field id="missed" label={en ? "Missed / week" : "Perdidos / semana"} value={missed} onChange={setMissed} />
               <Field id="close" label={en ? "Close rate %" : "Tasa de cierre %"} value={closeRate} onChange={setCloseRate} />
@@ -205,20 +230,14 @@ const Tools = () => {
               <Stat label={en ? "Per month" : "Al mes"} value={formatMoney(missed$.monthly, lang)} accent />
               <Stat label={en ? "Per year" : "Al año"} value={formatMoney(missed$.yearly, lang)} accent />
             </div>
-          </section>
+          </ToolPanel>
 
-          <section
-            aria-labelledby="tool-price"
-            className="border border-white/10 bg-zinc-950/40 p-6 md:p-8"
+          <ToolPanel
+            id="tool-price"
+            title={en ? "True job price" : "Precio real del trabajo"}
+            blurb={en ? "Labor + materials + overhead + margin. Price and profit, clear." : "Mano de obra + materiales + overhead + margen. Precio y ganancia claros."}
+            bookLabel={bookLabel}
           >
-            <h2 id="tool-price" className="text-xl font-black uppercase tracking-tight md:text-2xl">
-              {en ? "True job price" : "Precio real del trabajo"}
-            </h2>
-            <p className="mt-2 text-sm text-zinc-400 md:text-base">
-              {en
-                ? "What this tells you: labor + materials + overhead + target margin. Price, profit, and markup stay distinct so you stop guessing."
-                : "Qué le dice: mano de obra + materiales + overhead + margen meta. Precio, ganancia y markup quedan claros para dejar de adivinar."}
-            </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               <Field id="workers" label={en ? "Workers" : "Trabajadores"} value={workers} onChange={setWorkers} min={1} />
               <Field id="jobHours" label={en ? "Hours on job" : "Horas en el trabajo"} value={jobHours} onChange={setJobHours} min={0.5} step={0.5} />
@@ -233,35 +252,20 @@ const Tools = () => {
               <Stat label={en ? "Profit" : "Ganancia"} value={formatMoney(priced.profit, lang)} />
               <Stat label={en ? "Markup on cost" : "Markup sobre costo"} value={`${priced.markupPct.toFixed(1)}%`} />
             </div>
-          </section>
+          </ToolPanel>
 
-          <aside className="border border-[#10b981]/25 bg-[#10b981]/5 p-6 md:p-8">
-            <p className="text-sm font-semibold leading-relaxed text-zinc-200 md:text-base">
-              {en
-                ? "These are planning estimates. Next step: book 15 minutes, or open a live demo and watch a job hit the board."
-                : "Estas son estimaciones de planificación. Siguiente paso: agende 15 minutos, o abra un demo en vivo y vea un trabajo llegar al tablero."}
-            </p>
-            <p className="mt-3 text-xs text-zinc-500">{disclaimer}</p>
-          </aside>
+          <p className="text-xs text-zinc-400">{disclaimer}</p>
 
-          <div className="flex flex-col gap-3 border-t border-white/10 pt-10 sm:flex-row sm:flex-wrap">
+          <div className="flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:gap-6">
             <Link
               to="/book"
-              className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
+              className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
-            <a
-              href={DEMO_HUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
-            >
-              {en ? "Try a demo" : "Prueba un demo"}
-            </a>
             <Link
               to="/systems"
-              className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
             >
               {en ? "What you get" : "Qué obtiene"}
             </Link>

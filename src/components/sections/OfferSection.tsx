@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
-import { DEMO_HUB_URL } from "@/data/trades";
 
 const OfferSection = () => {
   const { lang } = useTranslation();
@@ -9,32 +8,14 @@ const OfferSection = () => {
 
   const points = en
     ? [
-        {
-          title: "Capture the job",
-          body: "Web and phone intake that lands on a board, not a sticky note or a lost text.",
-        },
-        {
-          title: "Run the day",
-          body: "Owner board with status you can trust: queued, out, on site, done.",
-        },
-        {
-          title: "See it paid",
-          body: "Money made. Time saved. Jobs paid. The point of the system is cash, not screenshots.",
-        },
+        { title: "Capture", body: "Intake lands on a board, not a lost text." },
+        { title: "Run", body: "Queued, out, on site, done." },
+        { title: "Paid", body: "Cash on the board. Not screenshots." },
       ]
     : [
-        {
-          title: "Capture el trabajo",
-          body: "Captación web y telefónica que cae en un tablero, no en un post-it o un texto perdido.",
-        },
-        {
-          title: "Corra el día",
-          body: "Tablero de dueño con estado en el que puede confiar: en cola, en ruta, en sitio, listo.",
-        },
-        {
-          title: "Véalo pagado",
-          body: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. El sistema es por el efectivo, no por capturas.",
-        },
+        { title: "Captación", body: "Cae en un tablero, no en un texto perdido." },
+        { title: "Operación", body: "En cola, en ruta, en sitio, listo." },
+        { title: "Pagado", body: "Efectivo en el tablero. No capturas." },
       ];
 
   return (
@@ -66,10 +47,8 @@ const OfferSection = () => {
             >
               {en ? "What we actually build" : "Qué construimos de verdad"}
             </h2>
-            <p className="mt-4 max-w-2xl text-base text-zinc-400 md:text-lg">
-              {en
-                ? "Intake to board to paid. English and Spanish. Built around how your shop runs."
-                : "De la captación al tablero al cobro. Inglés y español. Hecho a cómo corre su taller."}
+            <p className="mt-4 max-w-xl text-base text-zinc-400 md:text-lg">
+              {en ? "Intake to board to paid. English and Spanish." : "Captación, tablero, cobro. Inglés y español."}
             </p>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
@@ -83,26 +62,18 @@ const OfferSection = () => {
               ))}
             </div>
 
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <Link
+                to="/book"
+                className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
+              >
+                {en ? "Book a call" : "Agende su llamada"}
+              </Link>
               <Link
                 to="/systems"
-                className="inline-flex min-h-11 items-center justify-center bg-[#10b981] px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-950 hover:bg-[#0ea672]"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
                 {en ? "See what you get" : "Vea qué obtiene"}
-              </Link>
-              <a
-                href={DEMO_HUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
-              >
-                {en ? "Try a demo" : "Prueba un demo"}
-              </a>
-              <Link
-                to="/tools"
-                className="inline-flex min-h-11 items-center justify-center border border-white/15 px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 hover:border-[#10b981]/50"
-              >
-                {en ? "Run the numbers" : "Haga las cuentas"}
               </Link>
             </div>
           </div>
