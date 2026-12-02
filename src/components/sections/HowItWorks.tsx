@@ -13,7 +13,7 @@ const HowItWorks = () => {
             n: "01",
             title: "Try a demo",
             description:
-              "Try a live shop in your trade to see the intake and owner board for yourself.",
+              "Open a live shop in your trade. Click the online intake and owner board yourself.",
           },
           {
             n: "02",
@@ -33,7 +33,7 @@ const HowItWorks = () => {
             n: "01",
             title: "Pruebe un demo",
             description:
-              "Pruebe un taller en vivo de su oficio para ver la captación y el tablero de dueño.",
+              "Abra un taller en vivo de su oficio. Pruebe la captación online y el tablero usted mismo.",
           },
           {
             n: "02",
@@ -62,18 +62,18 @@ const HowItWorks = () => {
       <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-[#10b981]/12 blur-[100px]" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        <div className="mb-14 text-center md:mb-20">
-          <h2 className="font-display text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl lg:text-7xl">
+        <div className="mb-16 text-center md:mb-20">
+          <h2 className="font-display text-4xl font-black uppercase leading-[1.08] tracking-normal text-foreground md:text-6xl lg:text-7xl">
             {lang === "en" ? "How we work" : "Cómo trabajamos"}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base font-medium text-zinc-400 md:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
             {lang === "en"
-              ? "Not the product. The steps to get yours built."
-              : "No es el producto. Los pasos para construir el suyo."}
+              ? "Three steps to get your system built. No bull."
+              : "Tres pasos para construir su sistema. Sin bull."}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-4 lg:gap-6">
+        <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-5 lg:gap-8">
           {steps.map((step, index) => (
             <div key={step.n} className="contents">
               <motion.article
@@ -81,15 +81,15 @@ const HowItWorks = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.12, duration: 0.45 }}
-                className="relative flex flex-col border border-[#27272A] bg-gradient-to-b from-[#10b981]/[0.07] to-transparent px-7 py-9 text-center md:px-8 md:py-10"
+                className="relative flex flex-col border border-[#27272A] bg-gradient-to-b from-[#10b981]/[0.07] to-transparent px-7 py-10 text-center md:px-8 md:py-12"
               >
-                <span className="mb-5 font-display text-4xl font-black tracking-tighter text-[#10b981]/90 md:text-5xl">
+                <span className="mb-6 font-display text-4xl font-black tracking-normal text-[#10b981]/90 md:text-5xl">
                   {step.n}
                 </span>
-                <h3 className="font-display text-xl font-black uppercase tracking-tight text-zinc-100 md:text-2xl">
+                <h3 className="font-display text-xl font-black uppercase leading-snug tracking-normal text-zinc-100 md:text-2xl">
                   {step.title}
                 </h3>
-                <p className="mt-4 text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
+                <p className="mt-5 text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
                   {step.description}
                 </p>
               </motion.article>
@@ -99,7 +99,7 @@ const HowItWorks = () => {
                   className="hidden items-center justify-center self-center text-[#10b981]/80 md:flex"
                   aria-hidden
                 >
-                  <span className="h-px w-5 bg-[#10b981]/35 lg:w-8" />
+                  <span className="h-px w-6 bg-[#10b981]/35 lg:w-10" />
                   <ArrowRight className="h-5 w-5 shrink-0" />
                 </div>
               )}
@@ -108,7 +108,7 @@ const HowItWorks = () => {
         </div>
 
         <div className="mt-20 text-center md:mt-28">
-          <p className="mb-6 font-display text-2xl font-black tracking-tight text-foreground md:text-4xl">
+          <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
             {lang === "en" ? "Ready for a custom build?" : "¿Listo para un build a medida?"}
           </p>
           <Link

@@ -73,12 +73,14 @@ function SideStat({ label, value }: { label: string; value: string }) {
 function ToolShell({
   inputsLabel,
   resultsLabel,
+  valueLine,
   inputs,
   results,
   bookLabel,
 }: {
   inputsLabel: string;
   resultsLabel: string;
+  valueLine: string;
   inputs: ReactNode;
   results: ReactNode;
   bookLabel: string;
@@ -103,6 +105,9 @@ function ToolShell({
           </div>
         </div>
       </div>
+      <p className="border-t border-[#10b981]/20 bg-[#10b981]/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-300 md:px-6">
+        {valueLine}
+      </p>
     </div>
   );
 }
@@ -187,9 +192,31 @@ const Tools = () => {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_0%,rgba(16,185,129,0.12),transparent_45%)]"
             aria-hidden
           />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-[0.12]" aria-hidden>
+            <img
+              src="/images/collage-source/custom.jpg"
+              alt=""
+              className="h-full w-full object-cover"
+              decoding="async"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
+          </div>
+          <div className="pointer-events-none absolute -left-8 bottom-0 opacity-[0.06]" aria-hidden>
+            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-56 w-56 object-contain" decoding="async" />
+          </div>
           <div className="relative mx-auto max-w-5xl">
-            <h1 className="font-display text-5xl font-black uppercase leading-[0.95] tracking-tight md:text-7xl">
-              {en ? "See the money on the table." : "Vea el dinero en la mesa."}
+            <h1 className="font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
+              {en ? (
+                <>
+                  <span className="block">See the money</span>
+                  <span className="block text-[#10b981]">on the table.</span>
+                </>
+              ) : (
+                <>
+                  <span className="block">Vea el dinero</span>
+                  <span className="block text-[#10b981]">en la mesa.</span>
+                </>
+              )}
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300">
               {en
@@ -233,6 +260,11 @@ const Tools = () => {
             <ToolShell
               {...shellLabels}
               bookLabel={bookLabel}
+              valueLine={
+                en
+                  ? "Shows what unanswered online leads are costing you before you sit on the call."
+                  : "Muestra cuánto le cuestan los leads online sin respuesta antes de la llamada."
+              }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <Field id="missed" label={en ? "Missed / week" : "Perdidos / semana"} value={missed} onChange={setMissed} />
@@ -258,6 +290,11 @@ const Tools = () => {
             <ToolShell
               {...shellLabels}
               bookLabel={bookLabel}
+              valueLine={
+                en
+                  ? "Turns busywork hours into a clear headcount you could put back on jobs."
+                  : "Convierte horas de trabajo manual en gente que podría volver a los trabajos."
+              }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field id="people" label={en ? "People on the team" : "Personas en el equipo"} value={people} onChange={setPeople} min={1} />
@@ -294,6 +331,11 @@ const Tools = () => {
             <ToolShell
               {...shellLabels}
               bookLabel={bookLabel}
+              valueLine={
+                en
+                  ? "Gives you a real charge number so margin is planned, not guessed."
+                  : "Le da un precio real para cobrar con margen planeado, no adivinado."
+              }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Field id="workers" label={en ? "Workers" : "Trabajadores"} value={workers} onChange={setWorkers} min={1} />

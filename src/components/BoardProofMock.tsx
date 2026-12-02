@@ -1,17 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "@/components/LanguageProvider";
 
 const STEPS_EN = ["Queued", "Out", "On site", "Paid"] as const;
 const STEPS_ES = ["En cola", "En ruta", "En sitio", "Pagado"] as const;
 
 const JOBS_EN = [
-  { key: "hvac", label: "After-hours HVAC call", amount: "$420" },
+  { key: "hvac", label: "After-hours HVAC request", amount: "$420" },
   { key: "waste", label: "Dumpster drop, 20 yd", amount: "$380" },
   { key: "plumb", label: "Leak triage, unit 4B", amount: "$265" },
 ] as const;
 
 const JOBS_ES = [
-  { key: "hvac", label: "Llamada HVAC fuera de horario", amount: "$420" },
+  { key: "hvac", label: "Solicitud HVAC fuera de horario", amount: "$420" },
   { key: "waste", label: "Contenedor 20 yd", amount: "$380" },
   { key: "plumb", label: "Fuga, unidad 4B", amount: "$265" },
 ] as const;
@@ -31,6 +31,14 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
   const jobs = en ? JOBS_EN : JOBS_ES;
   const [step, setStep] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
+
+  const jobsTitle = useMemo(() => {
+    const date = new Date().toLocaleDateString(en ? "en-US" : "es-US", {
+      month: "short",
+      day: "numeric",
+    });
+    return en ? `${date} Jobs` : `Trabajos · ${date}`;
+  }, [en]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,15 +68,12 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      aria-label={en ? "Sample owner board" : "Tablero de dueño de muestra"}
+      aria-label={en ? "Owner board sample" : "Muestra de tablero de dueño"}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#10b981]">
-            {en ? "Sample owner board" : "Tablero de dueño"}
-          </p>
-          <p className={`mt-1 font-display font-black uppercase tracking-tight text-foreground ${compact ? "text-lg" : "text-xl md:text-2xl"}`}>
-            {en ? "Today's jobs" : "Trabajos de hoy"}
+          <p className={`font-display font-black uppercase tracking-normal text-foreground ${compact ? "text-lg" : "text-xl md:text-2xl"}`}>
+            {jobsTitle}
           </p>
         </div>
         <span
@@ -133,7 +138,7 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
       </ul>
 
       {!compact ? (
-        <p className="mt-4 border-t border-white/10 pt-3 text-xs text-zinc-500">
+        <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-500">
           {paid
             ? en
               ? "On the board. Moved. Paid. Under your shop name."

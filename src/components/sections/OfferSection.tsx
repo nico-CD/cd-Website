@@ -19,23 +19,27 @@ const OfferSection = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_30%,rgba(16,185,129,0.12),transparent_55%)]"
         aria-hidden
       />
+      <div className="pointer-events-none absolute -right-16 bottom-0 opacity-[0.06]" aria-hidden>
+        <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-72 w-72 object-contain" decoding="async" />
+      </div>
 
       <div className="relative mx-auto max-w-6xl">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center">
           <div>
             <h2
               id="offer-heading"
-              className="font-display text-3xl font-black uppercase tracking-tight text-foreground md:text-5xl"
+              className="font-display text-3xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-5xl"
             >
-              {en ? "Your business. One system." : "Su negocio. Una sistema."}
+              <span className="block">{en ? "Your business." : "Su negocio."}</span>
+              <span className="block">{en ? "One system." : "Una sistema."}</span>
             </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
                 ? "Leads land here. Job status updated. Invoice gets paid. English and Spanish."
                 : "Aquí caen los leads. El estado del trabajo se actualiza. La factura se cobra. Inglés y español."}
             </p>
 
-            <ul className="mt-8 space-y-3 text-sm text-zinc-400 md:text-base">
+            <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-400 md:text-base">
               {(en
                 ? [
                     "No more hunting texts and screenshots",
@@ -72,9 +76,6 @@ const OfferSection = () => {
           </div>
 
           <div className="min-w-0">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-zinc-500">
-              {en ? "Live sample · owner board" : "Muestra en vivo · tablero de dueño"}
-            </p>
             <BoardProofMock compact />
           </div>
         </div>
