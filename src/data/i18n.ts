@@ -100,7 +100,7 @@ export const i18nData: Record<Language, I18nContent> = {
         nav: {
             home: "Home",
             faq: "FAQ",
-            articles: "Resources",
+            articles: "Guides",
             blueprint: "GET STARTED",
             privacy: "Privacy",
             terms: "Terms",
@@ -446,7 +446,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
         nav: {
             home: "Inicio",
             faq: "FAQ",
-            articles: "Recursos",
+            articles: "Guías",
             blueprint: "EMPIEZA AHORA",
             privacy: "Privacidad",
             terms: "Términos",

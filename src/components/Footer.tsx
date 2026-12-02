@@ -57,7 +57,7 @@ const Footer = () => {
             {lang === "en" ? "Try a demo" : "Prueba un demo"}
           </a>
           <Link to="/tools" className="transition-colors hover:text-foreground">
-            {lang === "en" ? "Numbers" : "Números"}
+            {lang === "en" ? "Calculators" : "Calculadoras"}
           </Link>
           <Link to="/resources" className="transition-colors hover:text-foreground">
             {t.nav.articles}

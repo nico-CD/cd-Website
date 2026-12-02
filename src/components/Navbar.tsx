@@ -33,7 +33,7 @@ const Navbar = () => {
             {lang === "en" ? "What you get" : "Qué obtiene"}
           </Link>
           <Link to="/tools" className={navLinkClass}>
-            {lang === "en" ? "Numbers" : "Números"}
+            {lang === "en" ? "Calculators" : "Calculadoras"}
           </Link>
           <Link to="/resources" className={navLinkClass}>
             {t.nav.articles}
