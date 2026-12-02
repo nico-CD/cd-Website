@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
@@ -6,11 +7,14 @@ import { useTranslation } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import { InlineWidget } from "react-calendly";
 import { DEMO_HUB_URL } from "@/data/trades";
+import { CALL_COVERS } from "@/data/callCovers";
 
+/** Close page only: short promise → calendly. Full call covers live on /systems. */
 const Book = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
   const [calendlyHeight, setCalendlyHeight] = useState(700);
+  const covers = CALL_COVERS[en ? "en" : "es"];
 
   useEffect(() => {
     const syncHeight = () => {
@@ -20,42 +24,6 @@ const Book = () => {
     window.addEventListener("resize", syncHeight);
     return () => window.removeEventListener("resize", syncHeight);
   }, []);
-
-  const covers = en
-    ? [
-        {
-          n: "1",
-          title: "Baseline Assessment",
-          body: "Where jobs leak. What to fix first.",
-        },
-        {
-          n: "2",
-          title: "Custom demo system",
-          body: "Live walkthrough of your shop's demo system.",
-        },
-        {
-          n: "3",
-          title: "Path to live system.",
-          body: "What ships. What you run. In order.",
-        },
-      ]
-    : [
-        {
-          n: "1",
-          title: "Evaluación de línea base",
-          body: "Dónde se pierden trabajos. Qué arreglar primero.",
-        },
-        {
-          n: "2",
-          title: "Sistema demo a medida",
-          body: "Recorrido en vivo del sistema demo de su taller.",
-        },
-        {
-          n: "3",
-          title: "Camino al sistema en vivo.",
-          body: "Qué se entrega. Qué corre usted. En orden.",
-        },
-      ];
 
   const bookLine = en
     ? "Fifteen minutes. One system for your shop. No pitch deck."
@@ -69,14 +37,18 @@ const Book = () => {
       />
       <Navbar />
 
-      <main id="main" tabIndex={-1} className="relative flex min-h-screen flex-col items-center overflow-hidden bg-background px-4 pb-24 pt-28 sm:px-6">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="relative flex min-h-screen flex-col items-center overflow-hidden bg-background px-4 pb-24 pt-28 sm:px-6"
+      >
         <div className="pointer-events-none absolute left-1/2 top-24 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-[#10b981]/12 blur-[100px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="relative z-10 mx-auto mb-10 w-full max-w-5xl px-2 text-center"
+          className="relative z-10 mx-auto mb-8 w-full max-w-4xl px-2 text-center"
         >
           <h1 className="font-display text-5xl font-black uppercase leading-[1.05] tracking-normal text-foreground sm:text-6xl md:text-7xl">
             {en ? "Book your" : "Agende su"}{" "}
@@ -85,34 +57,15 @@ const Book = () => {
           <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
             {bookLine}
           </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative z-10 mb-14 w-full max-w-5xl"
-        >
-          <div className="flex flex-col gap-3 border-l-4 border-[#10b981] pl-5 md:pl-6">
-            <h2 className="font-display text-3xl font-black uppercase leading-snug tracking-normal md:text-4xl">
-              {en ? "What the call covers" : "Qué cubre la llamada"}
-            </h2>
-            <p className="text-base text-zinc-300 md:text-lg">
-              {en ? "Three things. Then we build your system." : "Tres cosas. Luego construimos su sistema."}
-            </p>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {covers.map((d) => (
-              <article
-                key={d.n}
-                className="border border-[#10b981]/30 bg-gradient-to-b from-[#10b981]/[0.12] to-transparent px-5 py-7"
-              >
-                <span className="font-display text-4xl font-black text-[#10b981]/80">{d.n}</span>
-                <h3 className="mt-4 text-lg font-black uppercase tracking-normal text-foreground">{d.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-zinc-300">{d.body}</p>
-              </article>
-            ))}
-          </div>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base">
+            {en ? "On the call we cover:" : "En la llamada cubrimos:"}{" "}
+            {covers.map((c) => c.title.replace(/\.$/, "")).join(" · ")}.
+          </p>
+          <p className="mt-2 text-sm text-zinc-500">
+            <Link to="/systems" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
+              {en ? "See the full system" : "Vea el sistema completo"}
+            </Link>
+          </p>
         </motion.div>
 
         <motion.div

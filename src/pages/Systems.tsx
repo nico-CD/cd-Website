@@ -6,6 +6,7 @@ import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
 import { Link } from "react-router-dom";
 import { DEMO_HUB_URL } from "@/data/trades";
+import { CALL_COVERS } from "@/data/callCovers";
 
 function BullRushLayer() {
   /** Four bulls (one per job step), even-spaced, seamless loop. */
@@ -55,41 +56,7 @@ const Systems = () => {
         { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
       ];
 
-  const deliverables = en
-    ? [
-        {
-          n: "1",
-          title: "Baseline Assessment",
-          body: "Where jobs leak. What to fix first.",
-        },
-        {
-          n: "2",
-          title: "Custom demo system",
-          body: "Live walkthrough of your shop's demo system.",
-        },
-        {
-          n: "3",
-          title: "Path to live system.",
-          body: "What ships. What you run. In order.",
-        },
-      ]
-    : [
-        {
-          n: "1",
-          title: "Evaluación de línea base",
-          body: "Dónde se pierden trabajos. Qué arreglar primero.",
-        },
-        {
-          n: "2",
-          title: "Sistema demo a medida",
-          body: "Recorrido en vivo del sistema demo de su taller.",
-        },
-        {
-          n: "3",
-          title: "Camino al sistema en vivo.",
-          body: "Qué se entrega. Qué corre usted. En orden.",
-        },
-      ];
+  const deliverables = CALL_COVERS[en ? "en" : "es"];
 
   return (
     <div className="min-h-screen bg-background text-foreground">

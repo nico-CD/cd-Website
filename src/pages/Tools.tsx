@@ -12,8 +12,6 @@ import {
   jobPriceFromMargin,
   missedJobCost,
 } from "@/utils/toolsMath";
-import { DEMO_HUB_URL } from "@/data/trades";
-
 type ToolId = "capacity" | "missed" | "price";
 
 function Field({
@@ -366,23 +364,6 @@ const Tools = () => {
           ) : null}
 
           <p className="text-sm text-zinc-300">{disclaimer}</p>
-
-          <div className="flex flex-col gap-4 border-t border-white/10 pt-10 sm:flex-row sm:items-center sm:gap-6">
-            <Link
-              to="/book"
-              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
-            >
-              {en ? "Book a call" : "Agende su llamada"}
-            </Link>
-            <a
-              href={DEMO_HUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center px-2 text-base font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
-            >
-              {en ? "Try a demo" : "Prueba un demo"}
-            </a>
-          </div>
         </div>
       </main>
       <Footer />
