@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
 import { BullArc } from "@/components/sections/BullArc";
-import { DEMO_HUB_URL } from "@/data/trades";
 
 interface HeroProps {
   onContactClick?: () => void;
@@ -38,21 +37,13 @@ const Hero = (_props: HeroProps) => {
               : "Ingeniamos sistemas para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
           </p>
 
-          <div className="mt-8 flex w-full max-w-md flex-col items-stretch gap-3 sm:flex-row sm:items-center lg:max-w-none">
+          <div className="mt-8 flex w-full max-w-md flex-col items-stretch lg:max-w-none">
             <Link
               to="/book"
               className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
-            <a
-              href={DEMO_HUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-14 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] px-6 py-4 text-base font-semibold text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-white"
-            >
-              {en ? "Try a demo" : "Prueba un demo"}
-            </a>
           </div>
         </motion.div>
 
