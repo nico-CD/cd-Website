@@ -310,7 +310,7 @@ const ArticleDetail = () => {
                   <p className="text-lg font-medium text-zinc-400">
                     {lang === "en"
                       ? "Book a call and we map a system and owner board for your shop."
-                      : "Agende una llamada y mapeamos un sistema y tablero de dueño para su taller."}
+                      : "Agende una llamada y armamos un sistema y tablero de dueño para su taller."}
                   </p>
                   <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                     <Button
@@ -326,7 +326,7 @@ const ArticleDetail = () => {
                       rel="noopener noreferrer"
                       className="inline-flex h-14 items-center justify-center rounded-md border border-white/15 px-6 text-sm font-semibold uppercase tracking-wide text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-white"
                     >
-                      {lang === "en" ? "Try a demo" : "Prueba un demo"}
+                      {lang === "en" ? "Try a demo" : "Pruebe un demo"}
                     </a>
                   </div>
                 </div>

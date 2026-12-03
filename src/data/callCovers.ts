@@ -20,7 +20,7 @@ export const CALL_COVERS = {
   es: [
     {
       n: "1",
-      title: "Evaluación de línea base",
+      title: "Revisión de su taller",
       body: "Dónde se pierden trabajos. Qué arreglar primero.",
     },
     {
@@ -31,7 +31,7 @@ export const CALL_COVERS = {
     {
       n: "3",
       title: "Camino al sistema en vivo.",
-      body: "Qué se entrega. Qué corre usted. En orden.",
+      body: "Qué se entrega. Qué opera usted. En orden.",
     },
   ],
 } as const;

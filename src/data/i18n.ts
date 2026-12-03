@@ -460,7 +460,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             cta: "Volver al Inicio"
         },
         pageTitles: {
-            faq: { main: "Operaciones", accent: "FAQ" },
+            faq: { main: "Preguntas", accent: "frecuentes" },
             articles: { main: "Guías", accent: "del taller" }
         },
         hero: {
@@ -468,28 +468,28 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             subtitle: "Dinero ganado. Tiempo ahorrado. Trabajos pagados.",
             cta: "Agende su llamada",
             audit: "Agende su llamada",
-            badge1: "INGENIERÍA BASADA EN CHICAGO",
-            badge2: "SIN RETRASOS DE CARGA",
-            badge3: "OPTIMIZADO PARA MÓVILES"
+            badge1: "DE CONFIANZA LOCAL",
+            badge2: "RÁPIDO Y CONFIABLE",
+            badge3: "FÁCIL EN EL CELULAR"
         },
         calculator: {
             title: "Recupere ",
             titleItalic: "Cada Hora.",
-            subtitle: "Automatizar sus tareas manuales tiene un impacto directo en sus resultados. Calculamos su ROI potencial antes de escribir una sola línea de código.",
-            efficiencyInput: "Entrada de Eficiencia",
-            totalPeople: "Personas Totales",
-            manualHours: "Horas Manuales / Sem",
-            projectedGain: "Ganancia Proyectada",
-            manualRecovery: "Recuperación Manual",
-            totalHoursRecovered: "Total de Horas Recuperadas",
-            capacityImpact: "Impacto de Capacidad",
-            scaleMonitor: "Monitor de Escalabilidad",
-            growthPotential: "Potencial de Crecimiento",
-            summaryTemplate: "Recuperar unos {ftu} equivalentes a tiempo completo significa liberar la capacidad de más de {wholeFtu} operador(es) adicional(es). No solo ahorramos tiempo; recuperamos la capacidad productiva de su equipo sin añadir un solo dólar a su nómina.",
+            subtitle: "Automatizar lo manual le deja más dinero en el bolsillo. Calculamos cuánto puede recuperar antes de escribir una sola línea de código.",
+            efficiencyInput: "Datos de eficiencia",
+            totalPeople: "Personas en total",
+            manualHours: "Horas manuales / sem",
+            projectedGain: "Ganancia proyectada",
+            manualRecovery: "Recuperación manual",
+            totalHoursRecovered: "Horas recuperadas",
+            capacityImpact: "Impacto en capacidad",
+            scaleMonitor: "Cómo escala",
+            growthPotential: "Potencial de crecimiento",
+            summaryTemplate: "Recuperar unos {ftu} equivalentes a tiempo completo libera la capacidad de más de {wholeFtu} persona(s) más. No solo ahorramos tiempo; recuperamos capacidad de su equipo sin sumar un dólar a la nómina.",
             bookStrategy: "Llamada de 15 min",
-            successTitle: "Análisis Completado.",
-            successSub: "Su desglose de ROI personalizado ha sido diseñado. Descargue el PDF y reserve su sesión a continuación.",
-            operationalStress: "Estrés Operativo"
+            successTitle: "Análisis listo.",
+            successSub: "Su desglose personalizado está listo. Descargue el PDF y reserve su sesión abajo.",
+            operationalStress: "Estrés operativo"
         },
         privacyPolicy: {
             title: "Política de Privacidad",
@@ -605,32 +605,32 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
         },
         faqs: [
             {
-                q: "¿Cuál es el costo real de perder leads?",
-                a: "Para talleres ocupados, incluso una fuga pequeña (llamadas fuera de horario, seguimiento lento, trabajos que nunca se agendan) puede costar decenas de miles al año. Construimos sistemas y tableros de dueño que atrapan esos trabajos antes de que se vayan con la competencia."
+                q: "¿Cuánto cuesta de verdad perder trabajos?",
+                a: "Para talleres ocupados, hasta una fuga chica (llamadas fuera de horario, seguimiento lento, trabajos que nunca se agendan) puede costar decenas de miles al año. Armamos sistemas y tableros de dueño que atrapan esos trabajos antes de que se vayan con la competencia."
             },
             {
-                q: "¿Cómo impacta la \"Regla de los 60 Segundos\" en el ROI?",
-                a: "Un lead contactado en menos de 60 segundos tiene muchas más probabilidades de agendar. Configuramos respuestas automáticas para que su taller suela ser el primero en devolver la llamada - de día o de noche - sin que alguien viva pegado al teléfono."
+                q: "¿Cómo ayuda la \"Regla de los 60 Segundos\"?",
+                a: "Un cliente contactado en menos de 60 segundos agenda mucho más. Armamos respuestas automáticas para que su taller suela ser el primero en devolver la llamada — de día o de noche — sin que alguien viva pegado al teléfono."
             },
             {
                 q: "¿Podemos tomar más trabajos sin contratar más personal de oficina?",
-                a: "Sí. Cuando el intake, el despacho y el seguimiento dejan de vivir en notas adhesivas y mensajes de texto, su equipo actual puede manejar más volumen con menos caos."
+                a: "Sí. Cuando la captación, el despacho y el seguimiento dejan de vivir en notas adhesivas y mensajes de texto, su equipo actual puede manejar más volumen con menos caos."
             },
             {
                 q: "¿Reemplazan nuestro CRM o herramientas actuales?",
-                a: "Podemos empezar conectando lo que ya usa para que vea moverse los trabajos sin arrancar todo. El juego real es un sistema: captación al tablero al cobro. Cuando esté listo, lo construimos y retiramos el duct tape."
+                a: "Podemos empezar conectando lo que ya usa para que vea moverse los trabajos sin tirar todo a la basura. El juego real es un sistema: captación al tablero al cobro. Cuando esté listo, lo construimos y quitamos los remiendos."
             },
             {
                 q: "¿Qué tan pronto veremos resultados?",
-                a: "Las primeras victorias suelen verse en un par de semanas. Empezamos por los puntos de mayor fricción - llamadas perdidas, intake lento, seguimientos que mueren - para que sienta la diferencia rápido."
+                a: "Las primeras victorias suelen verse en un par de semanas. Empezamos por lo que más duele — llamadas perdidas, captación lenta, seguimientos que mueren — para que sienta la diferencia rápido."
             },
             {
                 q: "¿Qué hace realmente Carrillo Dynamics?",
-                a: "Somos ingenieros de operaciones y automatización. Diseñamos y entregamos sistemas para negocios de servicios locales: de la captación al tablero de dueño, no presentaciones. Reserve 15 minutos y mapeamos el baseline de su oficio."
+                a: "Somos ingenieros de operaciones y automatización. Diseñamos y entregamos sistemas para negocios de servicios locales: de la captación al tablero de dueño, no presentaciones. Reserve 15 minutos y armamos el punto de partida de su oficio."
             },
             {
                 q: "¿Trabajan en inglés y español?",
-                a: "Sí. Sistemas, flujos y conversaciones pueden ir en inglés, español o ambos - una ventaja real en muchos mercados de oficios locales."
+                a: "Sí. Sistemas, flujos y conversaciones pueden ir en inglés, español o ambos — una ventaja real en muchos mercados de oficios locales."
             }
         ],
         articles: [
@@ -649,7 +649,7 @@ El hueco suele ser aburrido: alguien tiene que notar el pedido, abrir una pantal
 ### Qué hacer esta semana
 
 Mida cuánto tarda desde la primera llamada o formulario hasta una respuesta humana real. Si pasa del minuto con frecuencia, arregle primero la captación. Automatice el traspaso para que su equipo reciba los datos al instante y pueda contestar mientras el cliente aún decide.`,
-                takeaway: "Mida sus próximos 10 leads desde el primer contacto hasta una respuesta humana. Si la mayoría pasa de 60 segundos, arregle primero el traspaso de captación.",
+                takeaway: "Mida sus próximos 10 pedidos desde el primer contacto hasta una respuesta humana. Si la mayoría pasa de 60 segundos, arregle primero el traspaso de captación.",
                 date: "2026-04-01",
                 readTime: "1 min"
             },
@@ -676,7 +676,7 @@ Automatice lo repetitivo: captación, recordatorios, estados y traspasos al camp
                 id: "stop-losing-leads",
                 title: "Deje de Perder Trabajos",
                 description: "La mayoría ya paga por la demanda. La fuga está en lo que pasa después de la primera llamada.",
-                content: `### Pagó por el lead. ¿Guardó el trabajo?
+                content: `### Pagó por atraer el trabajo. ¿Lo guardó?
 
 Se culpa al marketing cuando bajan los ingresos. A menudo el problema es más silencioso: entró la llamada y no pasó nada sólido. Sin ventana agendada. Sin seguimiento. Sin visibilidad del dueño.
 
@@ -687,7 +687,7 @@ Recorra un trabajo desde el primer contacto hasta la factura pagada. Anote cada 
 ### Cierre el hueco
 
 Ajuste la captación para que cada pedido sea un trabajo rastreado. Haga los seguimientos automáticos. Tenga un tablero de dueño para ver qué está abierto, qué está atorado y qué está listo para facturar. Conserve los trabajos que ya pagó por atraer.`,
-                takeaway: "Revise los leads nuevos de la semana pasada. Cuente cuántos nunca tuvieron ventana agendada. Arme una regla de seguimiento el mismo día.",
+                takeaway: "Revise los pedidos nuevos de la semana pasada. Cuente cuántos nunca tuvieron ventana agendada. Arme una regla de seguimiento el mismo día.",
                 date: "2026-04-07",
                 readTime: "1 min"
             },
@@ -766,10 +766,10 @@ Empecé Carrillo Dynamics para construir lo aburrido que mantiene a los talleres
 
 ### El punto
 
-No estoy aquí para venderle un sitio bonito ni un pitch de moda. Estoy aquí para ayudarle a ganar más dinero, ahorrar tiempo y operar con menos caos, para que se enfoque en el trabajo que sí paga.
+No estoy aquí para venderle un sitio bonito ni una moda. Estoy aquí para ayudarle a ganar más dinero, ahorrar tiempo y operar con menos caos, para que se enfoque en el trabajo que sí paga.
 
- - Nico Carrillo, Owner`,
-                takeaway: "Si esta historia encaja con su taller, agende una llamada. Traiga una fuga que quiera sellar y mapeamos el baseline.",
+ - Nico Carrillo, Dueño`,
+                takeaway: "Si esta historia encaja con su taller, agende una llamada. Traiga una fuga que quiera sellar y armamos el punto de partida.",
                 date: "2026-04-24",
                 readTime: "1 min"
             }

@@ -34,7 +34,7 @@ const Hero = (_props: HeroProps) => {
           <p className="mt-6 max-w-lg text-xl font-medium leading-snug text-zinc-200 md:mt-7 md:text-2xl">
             {en
               ? "We engineer systems for local shops. Jobs secured. Money made. Time saved."
-              : "Ingeniamos sistemas para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
+              : "Armamos sistemas para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch lg:max-w-none">

@@ -27,7 +27,7 @@ const FAQPage = () => {
             />
 
             <SEOManager 
-                title={lang === 'en' ? 'Support & Intelligence FAQ' : 'FAQ de Soporte e Inteligencia'}
+                title={lang === 'en' ? 'Support & Intelligence FAQ' : 'Preguntas sobre sistemas y cómo trabajamos'}
                 description={lang === 'en' 
                     ? 'Everything you need to know about systems, automations, and working with Carrillo Dynamics.'
                     : 'Todo lo que necesita saber sobre sistemas, automatizaciones y trabajar con Carrillo Dynamics.'}

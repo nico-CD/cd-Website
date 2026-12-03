@@ -137,7 +137,7 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
               : "En el sistema. Avanzó. Trabajos pagados."
             : en
               ? "Lead hits the system. Status moves. Jobs paid."
-              : "El lead llega al sistema. El estado avanza. Trabajos pagados."}
+              : "El pedido llega al sistema. El estado avanza. Trabajos pagados."}
         </p>
       ) : null}
     </aside>

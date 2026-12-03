@@ -9,10 +9,10 @@ const BEATS = {
     { before: "Chaos rising...", after: "Under control." },
   ],
   es: [
-    { before: "Dinero se fuga...", after: "Dinero ganado." },
+    { before: "El dinero se fuga...", after: "Dinero ganado." },
     { before: "Perdiendo tiempo...", after: "Tiempo ahorrado." },
     { before: "Perdiendo trabajos...", after: "Trabajos asegurados." },
-    { before: "Caos crece...", after: "Bajo control." },
+    { before: "El caos crece...", after: "Bajo control." },
   ],
 } as const;
 

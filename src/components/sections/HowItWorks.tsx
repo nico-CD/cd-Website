@@ -34,12 +34,12 @@ const HowItWorks = () => {
         {
           n: "2",
           title: "Agende su llamada",
-          description: "Mapeamos lo que su taller necesita. Sin pitch, solo las fallas reales.",
+          description: "Vemos qué le falta a su taller. Sin presentación de ventas, solo los huecos reales.",
         },
         {
           n: "3",
           title: "Construimos su sistema",
-          description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted corre el taller.",
+          description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted lleva el taller.",
         },
       ];
 
@@ -63,7 +63,7 @@ const HowItWorks = () => {
           <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
             {en
               ? "Three steps to get your system built. No bull."
-              : "Tres pasos para construir su sistema. Sin bull."}
+              : "Tres pasos para construir su sistema. Sin rodeos."}
           </p>
         </div>
 

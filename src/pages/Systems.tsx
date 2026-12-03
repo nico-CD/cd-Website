@@ -50,7 +50,7 @@ const Systems = () => {
         { n: "4", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
-        { n: "1", title: "Llega el lead", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
+        { n: "1", title: "Llega el pedido", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
         { n: "2", title: "En su tablero", body: "Una vista y el siguiente paso claro.", Icon: LayoutDashboard },
         { n: "3", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
         { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
@@ -149,7 +149,7 @@ const Systems = () => {
                 {en ? "What the call covers" : "Qué cubre la llamada"}
               </h2>
               <p className="max-w-2xl text-base leading-relaxed text-zinc-300 md:text-lg">
-                {en ? "Three things. No pitch deck." : "Tres cosas. Sin pitch deck."}
+                {en ? "Three things. No pitch deck." : "Tres cosas. Sin presentación de ventas."}
               </p>
             </div>
 
@@ -185,7 +185,7 @@ const Systems = () => {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-14 items-center px-2 text-base font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
               >
-                {en ? "Try a demo" : "Prueba un demo"}
+                {en ? "Try a demo" : "Pruebe un demo"}
               </a>
             </div>
           </div>

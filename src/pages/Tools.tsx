@@ -259,7 +259,7 @@ const Tools = () => {
               valueLine={
                 en
                   ? "Shows what unanswered online leads are costing you before you sit on the call."
-                  : "Muestra cuánto le cuestan los leads online sin respuesta antes de la llamada."
+                  : "Muestra cuánto le cuestan los pedidos online sin respuesta antes de la llamada."
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -270,7 +270,7 @@ const Tools = () => {
               }
               results={
                 <BigResult
-                  label={en ? "Cash left on the table / month" : "Dinero en la mesa / mes"}
+                  label={en ? "Cash left on the table / month" : "Dinero que deja en la mesa / mes"}
                   value={formatMoney(missed$.monthly, lang)}
                   hint={
                     en
@@ -332,7 +332,7 @@ const Tools = () => {
                   <Field id="jobHours" label={en ? "Hours on job" : "Horas en el trabajo"} value={jobHours} onChange={setJobHours} min={0.5} step={0.5} />
                   <Field id="pay" label={en ? "Loaded pay $/hr" : "Pago cargado $/hr"} value={pay} onChange={setPay} />
                   <Field id="materials" label={en ? "Materials $" : "Materiales $"} value={materials} onChange={setMaterials} />
-                  <Field id="overhead" label={en ? "Overhead on job $" : "Overhead del trabajo $"} value={overhead} onChange={setOverhead} />
+                  <Field id="overhead" label={en ? "Overhead on job $" : "Gastos fijos del trabajo $"} value={overhead} onChange={setOverhead} />
                   <Field id="margin" label={en ? "Target margin %" : "Margen meta %"} value={margin} onChange={setMargin} />
                 </div>
               }
@@ -350,7 +350,7 @@ const Tools = () => {
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <SideStat label={en ? "Total cost" : "Costo total"} value={formatMoney(priced.cost, lang)} />
                     <SideStat label={en ? "Profit" : "Ganancia"} value={formatMoney(priced.profit, lang)} />
-                    <SideStat label={en ? "Markup" : "Markup"} value={`${priced.markupPct.toFixed(1)}%`} />
+                    <SideStat label={en ? "Markup" : "Margen"} value={`${priced.markupPct.toFixed(1)}%`} />
                   </div>
                 </>
               }

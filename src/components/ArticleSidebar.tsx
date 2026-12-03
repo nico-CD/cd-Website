@@ -49,7 +49,7 @@ const ArticleSidebar = () => {
               rel="noopener noreferrer"
               className="block px-4 text-xs font-black uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-[#10b981]"
             >
-              {lang === "en" ? "Try a demo" : "Prueba un demo"}
+              {lang === "en" ? "Try a demo" : "Pruebe un demo"}
             </a>
             <Link
               to="/faq"

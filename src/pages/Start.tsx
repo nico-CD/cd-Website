@@ -65,11 +65,11 @@ const Start = () => {
           bookPrimary: "Agende su llamada",
           demosEyebrow: "¿Prefiere probarlo en vivo?",
           demosBody: "Once talleres en vivo. Elija su oficio, mire alrededor y agende si le conviene.",
-          openHub: "Prueba un demo",
+          openHub: "Pruebe un demo",
           bookTitleLead: "Agende su",
           bookTitleAccent: "llamada de 15 min",
           bookBody:
-            "Mapearemos los cuellos de botella y fijaremos el baseline del sistema para su oficio: de la captación al tablero de dueño al dinero en el bolsillo.",
+            "Vemos los cuellos de botella y fijamos el punto de partida del sistema para su oficio: de la captación al tablero de dueño al dinero en el bolsillo.",
           langToggle: "EN",
         };
 
