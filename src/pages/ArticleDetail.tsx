@@ -305,7 +305,7 @@ const ArticleDetail = () => {
                   <h2 className="font-display text-3xl font-black uppercase tracking-tighter text-foreground md:text-5xl">
                     {lang === "en"
                       ? "Losing jobs? We got your back."
-                      : "¿Perdiendo trabajos? Cuenta con nosotros."}
+                      : "¿Trabajos perdidos? Cuente con nosotros."}
                   </h2>
                   <p className="text-lg font-medium text-zinc-400">
                     {lang === "en"
