@@ -12,7 +12,7 @@ const HowItWorks = () => {
         {
           n: "1",
           title: "Try a demo",
-          description: "Open a live demo for your shop. See the system move jobs to paid.",
+          description: "Open a live shop app for your trade. Watch jobs move to paid.",
         },
         {
           n: "2",
@@ -21,7 +21,7 @@ const HowItWorks = () => {
         },
         {
           n: "3",
-          title: "We build your system",
+          title: "We build your app",
           description: "Money made. Time saved. Jobs paid. You run the shop.",
         },
       ]
@@ -29,7 +29,7 @@ const HowItWorks = () => {
         {
           n: "1",
           title: "Pruebe un demo",
-          description: "Abra un demo en vivo para su taller. Vea el sistema llevar trabajos a pagado.",
+          description: "Abra una app de taller en vivo. Vea los trabajos llegar a pagado.",
         },
         {
           n: "2",
@@ -38,7 +38,7 @@ const HowItWorks = () => {
         },
         {
           n: "3",
-          title: "Construimos su sistema",
+          title: "Construimos su app",
           description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted lleva el taller.",
         },
       ];
@@ -62,8 +62,8 @@ const HowItWorks = () => {
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
             {en
-              ? "Three steps to get your system built. No bull."
-              : "Tres pasos para construir su sistema. Sin rodeos."}
+              ? "Three steps to get your shop app live. No bull."
+              : "Tres pasos para tener su app de taller en vivo. Sin rodeos."}
           </p>
         </div>
 
@@ -103,7 +103,7 @@ const HowItWorks = () => {
 
         <div className="mt-20 text-center md:mt-28">
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
-            {en ? "Ready to lock your system?" : "¿Listo para fijar su sistema?"}
+            {en ? "Ready to lock your shop app?" : "¿Listo para fijar su app de taller?"}
           </p>
           <div className="flex justify-center">
             <Link

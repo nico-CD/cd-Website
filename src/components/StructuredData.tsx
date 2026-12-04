@@ -52,15 +52,15 @@ const StructuredData = () => {
         ],
         "knowsAbout": [
             "Service business automation",
-            "Trade operations systems",
+            "Trade shop apps",
             "Lead intake and dispatch",
-            "Bilingual English Spanish business systems",
+            "Bilingual English Spanish shop apps",
             "HVAC plumbing electrical workflow automation",
         ],
         "brand": {
             "@type": "Brand",
             "name": "Carrillo Dynamics",
-            "slogan": lang === "en" ? "Systems for local shops." : "Sistemas para talleres locales.",
+            "slogan": lang === "en" ? "Shop apps for local shops." : "Apps de taller para negocios locales.",
         },
         "sameAs": [
             "https://demo.carrillodynamics.com",
@@ -83,7 +83,7 @@ const StructuredData = () => {
                 "name": "What does Carrillo Dynamics do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Carrillo Dynamics engineers systems for local service businesses: intake to owner board, not slide decks. Book a 15-minute call to map the baseline for your trade.",
+                    "text": "Carrillo Dynamics engineers shop apps for local service businesses: intake to owner board, not slide decks. Book a 15-minute call to map the baseline for your trade.",
                 },
             },
             {

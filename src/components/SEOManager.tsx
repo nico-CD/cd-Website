@@ -23,8 +23,8 @@ const SEOManager: React.FC<SEOManagerProps> = ({
     
     const brandName = 'Carrillo Dynamics';
     const tagline = lang === 'en' 
-        ? 'Systems for local shops.' 
-        : 'Sistemas para talleres locales.';
+        ? 'Shop apps for local shops.' 
+        : 'Apps de taller para negocios locales.';
     
     const fullTitle = title 
         ? `${brandName} | ${title}`

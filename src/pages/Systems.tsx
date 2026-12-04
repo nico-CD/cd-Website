@@ -44,13 +44,13 @@ const Systems = () => {
 
   const path = en
     ? [
-        { n: "1", title: "Lead hits", body: "Day or night, your system is on.", Icon: FileInput },
+        { n: "1", title: "Lead hits", body: "Day or night, your shop app is on.", Icon: FileInput },
         { n: "2", title: "On your board", body: "One view and clear next move.", Icon: LayoutDashboard },
         { n: "3", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
         { n: "4", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
-        { n: "1", title: "Llega el pedido", body: "Día o noche, su sistema está encendido.", Icon: FileInput },
+        { n: "1", title: "Llega el pedido", body: "Día o noche, su app de taller está encendida.", Icon: FileInput },
         { n: "2", title: "En su tablero", body: "Una vista y el siguiente paso claro.", Icon: LayoutDashboard },
         { n: "3", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
         { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
@@ -61,11 +61,11 @@ const Systems = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SEOManager
-        title={en ? "Systems we build" : "Sistemas que construimos"}
+        title={en ? "What you get" : "Qué obtiene"}
         description={
           en
-            ? "Your shop. One system. Online intake to owner board to paid. Time saved. Money made."
-            : "Su taller. Un sistema. Captación online al tablero al cobro. Tiempo ahorrado. Dinero ganado."
+            ? "Your shop. One shop app. Online intake to owner board to paid. Time saved. Money made."
+            : "Su taller. Una app de taller. Captación online al tablero al cobro. Tiempo ahorrado. Dinero ganado."
         }
       />
       <Navbar />
@@ -79,7 +79,7 @@ const Systems = () => {
             <div>
               <h1 className="max-w-3xl font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
                 <span className="block">{en ? "Your shop." : "Su taller."}</span>
-                <span className="block text-[#10b981]">{en ? "One system." : "Un sistema."}</span>
+                <span className="block text-[#10b981]">{en ? "One shop app." : "Una app de taller."}</span>
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en

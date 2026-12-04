@@ -27,10 +27,10 @@ const FAQPage = () => {
             />
 
             <SEOManager 
-                title={lang === 'en' ? 'Support & Intelligence FAQ' : 'Preguntas sobre sistemas y cómo trabajamos'}
+                title={lang === 'en' ? 'FAQ' : 'Preguntas frecuentes'}
                 description={lang === 'en' 
-                    ? 'Everything you need to know about systems, automations, and working with Carrillo Dynamics.'
-                    : 'Todo lo que necesita saber sobre sistemas, automatizaciones y trabajar con Carrillo Dynamics.'}
+                    ? 'Everything you need to know about shop apps, automations, and working with Carrillo Dynamics.'
+                    : 'Todo lo que necesita saber sobre apps de taller, automatizaciones y trabajar con Carrillo Dynamics.'}
             />
             <Navbar />
             

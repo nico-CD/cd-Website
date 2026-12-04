@@ -26,8 +26,8 @@ const Book = () => {
   }, []);
 
   const bookLine = en
-    ? "Fifteen minutes. One system for your shop. No pitch deck."
-    : "Quince minutos. Un sistema para su taller. Sin presentación de ventas.";
+    ? "Fifteen minutes. One shop app for your trade. No pitch deck."
+    : "Quince minutos. Una app de taller para su oficio. Sin presentación de ventas.";
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">
@@ -63,7 +63,7 @@ const Book = () => {
           </p>
           <p className="mt-2 text-sm text-zinc-500">
             <Link to="/systems" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-              {en ? "See the full system" : "Vea el sistema completo"}
+              {en ? "See what you get" : "Vea qué obtiene"}
             </Link>
           </p>
         </motion.div>

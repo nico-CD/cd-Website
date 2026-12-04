@@ -260,7 +260,7 @@ export const i18nData: Record<Language, I18nContent> = {
         faqs: [
             {
                 q: "What is the real cost of missed leads?",
-                a: "For busy shops, even a small leak (after-hours calls, slow follow-up, jobs that never get booked) can cost tens of thousands a year. We build systems and owner boards that catch those jobs before they go to a competitor."
+                a: "For busy shops, even a small leak (after-hours calls, slow follow-up, jobs that never get booked) can cost tens of thousands a year. We build shop apps and owner boards that catch those jobs before they go to a competitor."
             },
             {
                 q: "How does the \"60-Second Rule\" impact ROI?",
@@ -272,7 +272,7 @@ export const i18nData: Record<Language, I18nContent> = {
             },
             {
                 q: "Do you replace our CRM or existing tools?",
-                a: "We can start by connecting what you already use so you see jobs move without a rip-and-replace. The real play is one system: intake to board to paid. When you're ready, we build that and retire the duct tape."
+                a: "We can start by connecting what you already use so you see jobs move without a rip-and-replace. The real play is one shop app: intake to board to paid. When you're ready, we build that and retire the duct tape."
             },
             {
                 q: "How soon will we see results?",
@@ -280,7 +280,7 @@ export const i18nData: Record<Language, I18nContent> = {
             },
             {
                 q: "What does Carrillo Dynamics actually do?",
-                a: "We're operations and automation engineers. We engineer and ship systems for local service businesses: intake to owner board, not slide decks. Book 15 minutes and we'll map the baseline for your trade."
+                a: "We're operations and automation engineers. We engineer and ship shop apps for local service businesses: intake to owner board, not slide decks. Book 15 minutes and we'll map the baseline for your trade."
             },
             {
                 q: "Do you work in English and Spanish?",
@@ -606,7 +606,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
         faqs: [
             {
                 q: "¿Cuánto cuesta de verdad perder trabajos?",
-                a: "Para talleres ocupados, hasta una fuga chica (llamadas fuera de horario, seguimiento lento, trabajos que nunca se agendan) puede costar decenas de miles al año. Armamos sistemas y tableros de dueño que atrapan esos trabajos antes de que se vayan con la competencia."
+                a: "Para talleres ocupados, hasta una fuga chica (llamadas fuera de horario, seguimiento lento, trabajos que nunca se agendan) puede costar decenas de miles al año. Armamos apps de taller y tableros de dueño que atrapan esos trabajos antes de que se vayan con la competencia."
             },
             {
                 q: "¿Cómo ayuda la \"Regla de los 60 Segundos\"?",
@@ -618,7 +618,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Reemplazan nuestro CRM o herramientas actuales?",
-                a: "Podemos empezar conectando lo que ya usa para que vea moverse los trabajos sin tirar todo a la basura. El juego real es un sistema: captación al tablero al cobro. Cuando esté listo, lo construimos y quitamos los remiendos."
+                a: "Podemos empezar conectando lo que ya usa para que vea moverse los trabajos sin tirar todo a la basura. El juego real es una app de taller: captación al tablero al cobro. Cuando esté listo, lo construimos y quitamos los remiendos."
             },
             {
                 q: "¿Qué tan pronto veremos resultados?",
@@ -626,7 +626,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Qué hace realmente Carrillo Dynamics?",
-                a: "Somos ingenieros de operaciones y automatización. Diseñamos y entregamos sistemas para negocios de servicios locales: de la captación al tablero de dueño, no presentaciones. Reserve 15 minutos y armamos el punto de partida de su oficio."
+                a: "Somos ingenieros de operaciones y automatización. Diseñamos y entregamos apps de taller para negocios de servicios locales: de la captación al tablero de dueño, no presentaciones. Reserve 15 minutos y armamos el punto de partida de su oficio."
             },
             {
                 q: "¿Trabajan en inglés y español?",

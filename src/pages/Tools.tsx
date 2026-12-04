@@ -180,8 +180,8 @@ const Tools = () => {
         title={en ? "Owner tools" : "Herramientas para dueños"}
         description={
           en
-            ? "Systems for local shops. Free calculators: capacity back, missed-job cost, and true job pricing."
-            : "Sistemas para talleres locales. Calculadoras: capacidad recuperada, costo de trabajos perdidos y precio real."
+            ? "Shop apps for local shops. Free calculators: capacity back, missed-job cost, and true job pricing."
+            : "Apps de taller para negocios locales. Calculadoras: capacidad recuperada, costo de trabajos perdidos y precio real."
         }
       />
       <Navbar />

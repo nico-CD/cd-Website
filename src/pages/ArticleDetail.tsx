@@ -309,8 +309,8 @@ const ArticleDetail = () => {
                   </h2>
                   <p className="text-lg font-medium text-zinc-400">
                     {lang === "en"
-                      ? "Book a call and we map a system and owner board for your shop."
-                      : "Agende una llamada y armamos un sistema y tablero de dueño para su taller."}
+                      ? "Book a call and we map a shop app and owner board for your trade."
+                      : "Agende una llamada y armamos una app de taller y tablero de dueño para su oficio."}
                   </p>
                   <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                     <Button

@@ -133,11 +133,11 @@ export function BoardProofMock({ compact = false, className = "" }: Props) {
         <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-500">
           {paid
             ? en
-              ? "In the system. Moved. Jobs paid."
-              : "En el sistema. Avanzó. Trabajos pagados."
+              ? "In the shop app. Moved. Jobs paid."
+              : "En la app. Avanzó. Trabajos pagados."
             : en
-              ? "Lead hits the system. Status moves. Jobs paid."
-              : "El pedido llega al sistema. El estado avanza. Trabajos pagados."}
+              ? "Lead hits the shop app. Status moves. Jobs paid."
+              : "El pedido llega a la app. El estado avanza. Trabajos pagados."}
         </p>
       ) : null}
     </aside>

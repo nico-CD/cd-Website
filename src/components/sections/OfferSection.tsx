@@ -3,7 +3,7 @@ import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
 
 /**
- * Product proof: the system. Jobs paid is the outcome.
+ * Product proof: the shop app. Jobs paid is the outcome.
  */
 const OfferSection = () => {
   const { lang } = useTranslation();
@@ -27,7 +27,7 @@ const OfferSection = () => {
               className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-6xl lg:text-7xl"
             >
               <span className="block">{en ? "Your shop." : "Su taller."}</span>
-              <span className="block text-[#10b981]">{en ? "One system." : "Un sistema."}</span>
+              <span className="block text-[#10b981]">{en ? "One shop app." : "Una app de taller."}</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
@@ -38,12 +38,12 @@ const OfferSection = () => {
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-base">
               {(en
                 ? [
-                    "One system instead of texts and screenshots",
+                    "One shop app instead of texts and screenshots",
                     "Every open job in one owner view",
                     "Jobs paid on the same screen",
                   ]
                 : [
-                    "Un sistema en vez de textos y capturas",
+                    "Una app en vez de textos y capturas",
                     "Cada trabajo abierto en una sola vista",
                     "Trabajos pagados en la misma pantalla",
                   ]

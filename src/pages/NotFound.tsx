@@ -62,7 +62,7 @@ const NotFound = () => {
               to="/systems"
               className="inline-flex items-center border border-white/15 px-7 py-3.5 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-200 transition-colors hover:border-[#10b981]/50"
             >
-              {en ? "See systems" : "Ver sistemas"}
+              {en ? "What you get" : "Qué obtiene"}
             </Link>
           </div>
         </motion.div>
