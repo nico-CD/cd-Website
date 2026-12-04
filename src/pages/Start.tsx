@@ -44,32 +44,32 @@ const Start = () => {
           title: "Watch the demo.",
           titleAccent: "Book a call.",
           subtitle:
-            "70-second walkthrough of the systems we engineer for local operators. Then book a call or try our live demos.",
+            "70-second walkthrough of the shop apps we engineer for local operators. Then book a call or open our five live demos.",
           videoTitle: "Carrillo Dynamics demo walk-through",
           bookPrimary: "Book a call",
           demosEyebrow: "Prefer to try it live?",
-          demosBody: "Eleven live shops. Pick your trade, look around, then book if it clicks.",
+          demosBody: "Five live shop-app demos. Pick your trade, look around, then book if it clicks.",
           openHub: "Try a demo",
           bookTitleLead: "Book your",
           bookTitleAccent: "15-min call",
           bookBody:
-            "We'll map the bottlenecks and lock a system baseline for your trade: from intake to owner board to money in your pocket.",
+            "We'll map the bottlenecks and lock your shop-app baseline: front door to owner dashboard to money in your pocket. Most go live in 7-14 days when logins and media are ready.",
           langToggle: "ES",
         }
       : {
           title: "Vea el demo.",
           titleAccent: "Agende una llamada.",
           subtitle:
-            "Recorrido de 70 segundos de los sistemas que diseñamos para operadores locales. Luego agende una llamada o pruebe nuestros demos en vivo.",
+            "Recorrido de 70 segundos de las apps que armamos para operadores locales. Luego agende una llamada o abra nuestros cinco demos en vivo.",
           videoTitle: "Recorrido demo de Carrillo Dynamics",
           bookPrimary: "Agende su llamada",
           demosEyebrow: "¿Prefiere probarlo en vivo?",
-          demosBody: "Once talleres en vivo. Elija su oficio, mire alrededor y agende si le conviene.",
+          demosBody: "Cinco demos de app en vivo. Elija su oficio, mire alrededor y agende si le conviene.",
           openHub: "Pruebe un demo",
           bookTitleLead: "Agende su",
           bookTitleAccent: "llamada de 15 min",
           bookBody:
-            "Vemos los cuellos de botella y fijamos el punto de partida del sistema para su oficio: de la captación al tablero de dueño al dinero en el bolsillo.",
+            "Vemos los cuellos de botella y fijamos la base de su app de taller: frente, tablero del dueño y dinero en su bolsillo. La mayoría sale en 7-14 días si logins y medios están listos.",
           langToggle: "EN",
         };
 
@@ -213,8 +213,8 @@ const Start = () => {
               </p>
               <ul className="grid grid-cols-2 gap-2 text-sm font-semibold text-zinc-200">
                 {(lang === "en"
-                  ? ["HVAC", "Plumbing", "Electrical", "Waste", "Roofing", "More"]
-                  : ["HVAC", "Plomería", "Eléctrico", "Residuos", "Techado", "Más"]
+                  ? ["HVAC", "Waste", "General contracting", "Landscaping", "Custom"]
+                  : ["HVAC", "Residuos", "Contratación", "Paisajismo", "A medida"]
                 ).map((trade) => (
                   <li key={trade}>
                     <a

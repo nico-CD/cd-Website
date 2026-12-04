@@ -31,8 +31,8 @@ const VideoGate = () => {
               </h2>
               <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
                 {en
-                  ? "See a live system for your shop. Watch jobs move to paid. Book when you're ready."
-                  : "Vea un sistema en vivo para su taller. Vea cómo los trabajos llegan a pagado. Agende cuando esté listo."}
+                  ? "See a live shop app for your trade. Front door + crew dashboard. Jobs move to paid."
+                  : "Vea una app de taller en vivo para su oficio. Frente + tablero del equipo. Los trabajos llegan a pagado."}
               </p>
               <div className="mt-8">
                 <Link
@@ -46,7 +46,7 @@ const VideoGate = () => {
 
             <div>
               <p className="mb-4 text-sm font-bold uppercase tracking-wide text-zinc-300">
-                {en ? "Pick a trade" : "Elija un oficio"}
+                {en ? "Five shop-app demos" : "Cinco demos de app"}
               </p>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2.5">
                 {TRADE_LINKS.map((trade) => {

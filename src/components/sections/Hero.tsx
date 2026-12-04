@@ -49,8 +49,8 @@ const Hero = (_props: HeroProps) => {
             }`}
           >
             {en
-              ? "We engineer systems for local shops. Jobs secured. Money made. Time saved."
-              : "Armamos sistemas para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
+              ? "We engineer shop apps for local shops. Jobs secured. Money made. Time saved."
+              : "Armamos apps para talleres locales. Trabajos asegurados. Dinero ganado. Tiempo ahorrado."}
           </p>
 
           <div className="mt-6 flex w-full max-w-md flex-col items-stretch sm:mt-8 lg:max-w-none">

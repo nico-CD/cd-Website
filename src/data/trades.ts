@@ -10,19 +10,12 @@ export type TradeLink = {
 export const TRADE_LINKS: TradeLink[] = [
   { id: "waste", labelEn: "Waste", labelEs: "Residuos", hubTrade: "waste" },
   { id: "hvac", labelEn: "HVAC", labelEs: "HVAC", hubTrade: "hvac" },
-  { id: "plumbing", labelEn: "Plumbing", labelEs: "Plomería", hubTrade: "plumbing" },
-  { id: "electrical", labelEn: "Electrical", labelEs: "Eléctrico", hubTrade: "electrical" },
-  { id: "roofing", labelEn: "Roofing", labelEs: "Techado", hubTrade: "roofing" },
-  { id: "construction", labelEn: "Construction", labelEs: "Construcción", hubTrade: "construction" },
-  { id: "towing", labelEn: "Towing", labelEs: "Grúas", hubTrade: "towing" },
+  { id: "construction", labelEn: "General contracting", labelEs: "Contratación general", hubTrade: "construction" },
   { id: "landscaping", labelEn: "Landscaping", labelEs: "Paisajismo", hubTrade: "landscaping" },
-  { id: "cleaning", labelEn: "Cleaning", labelEs: "Limpieza", hubTrade: "cleaning" },
-  { id: "barber", labelEn: "Barber", labelEs: "Barbería", hubTrade: "barber" },
-  { id: "beauty", labelEn: "Beauty", labelEs: "Belleza", hubTrade: "beauty" },
   {
     id: "custom",
-    labelEn: "Custom builds as needed",
-    labelEs: "A medida según se necesite",
+    labelEn: "Custom shop app",
+    labelEs: "App a medida",
     hubTrade: "custom",
   },
 ];
