@@ -465,7 +465,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
         },
         hero: {
             title: "Su negocio está perdiendo clientes por",
-            subtitle: "Dinero ganado. Tiempo ahorrado. Trabajos pagados.",
+            subtitle: "El sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller.",
             cta: "Agende su llamada",
             audit: "Agende su llamada",
             badge1: "DE CONFIANZA LOCAL",
