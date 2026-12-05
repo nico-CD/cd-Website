@@ -69,6 +69,18 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.7 }}
           className="w-full max-w-3xl"
         >
+          <div className="mb-7 flex flex-col items-center gap-3 md:mb-8">
+            <img
+              src="/bull_PNGs/vect.bull.svg"
+              alt=""
+              className="h-12 w-12 opacity-90 md:h-14 md:w-14"
+              decoding="async"
+              aria-hidden
+            />
+            <p className="font-display text-xs font-bold uppercase tracking-[0.28em] text-zinc-400 md:text-sm">
+              {en ? "Shop apps for trades." : "Apps de taller para oficios."}
+            </p>
+          </div>
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
               className={`relative mx-auto block font-black tracking-normal text-white ${
