@@ -4,9 +4,9 @@ const StructuredData = () => {
     const { lang } = useTranslation();
 
     const descriptionEn =
-        "Losing jobs? We got your back. We build the shop app your customers use to request work with the job board you use to run the work. Book a call. English and Spanish.";
+        "Losing jobs? We got your back. Customers book online. You manage the work on your phone. Book a call. English and Spanish.";
     const descriptionEs =
-        "¿Trabajos perdidos? Aquí estamos. Armamos la app de taller que sus clientes usan para pedir trabajo, con el tablero que usted usa para correr el trabajo. Agende su llamada. Inglés y español.";
+        "¿Trabajos perdidos? Aquí estamos. El cliente agenda en línea. Usted maneja el trabajo en el teléfono. Agende su llamada. Inglés y español.";
 
     const websiteSchema = {
         "@context": "https://schema.org",

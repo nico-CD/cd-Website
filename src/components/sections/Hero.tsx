@@ -65,8 +65,8 @@ const Hero = (_props: HeroProps) => {
             }`}
           >
             {en
-              ? "We build the shop app your customers use to request work with the job board you use to run the work."
-              : "Armamos la app de taller que sus clientes usan para pedir trabajo, con el tablero que usted usa para correr el trabajo."}
+              ? "Customers book online. You manage the work on your phone."
+              : "El cliente agenda en línea. Usted maneja el trabajo en el teléfono."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch">
