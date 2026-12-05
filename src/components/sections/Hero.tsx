@@ -38,23 +38,44 @@ const Hero = (_props: HeroProps) => {
   }, [reduceMotion, pains.length]);
 
   return (
-    <section className="relative isolate flex min-h-[92vh] flex-col overflow-hidden bg-background">
-      <img
-        src="/main-hero.jpg"
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
-        decoding="async"
-        fetchPriority="high"
-      />
+    <section className="relative isolate flex min-h-[92vh] flex-col overflow-hidden bg-[#07090c]">
+      {/* Brand field: steel wash + grain + emerald rim light — no stock photo */}
       <div
-        className="absolute inset-0 bg-[linear-gradient(105deg,rgba(5,8,12,0.92)_0%,rgba(5,8,12,0.72)_42%,rgba(5,8,12,0.35)_72%,rgba(5,8,12,0.2)_100%),linear-gradient(180deg,rgba(5,8,12,0.45)_0%,transparent_38%,rgba(5,8,12,0.88)_100%)]"
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 90% 70% at 78% 42%, rgba(16,185,129,0.16) 0%, transparent 55%), radial-gradient(ellipse 60% 50% at 12% 80%, rgba(39,52,68,0.55) 0%, transparent 50%), linear-gradient(155deg, #0a0d11 0%, #121820 42%, #0b1016 100%)",
+        }}
         aria-hidden
       />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+          maskImage: "radial-gradient(ellipse 70% 60% at 70% 40%, black 0%, transparent 75%)",
+        }}
+        aria-hidden
+      />
+
       <img
         src="/bull_PNGs/vect.bull.svg"
         alt=""
-        className="pointer-events-none absolute -right-8 bottom-8 h-40 w-40 opacity-[0.12] md:right-10 md:bottom-12 md:h-56 md:w-56"
+        className="pointer-events-none absolute -right-[8%] top-[18%] h-[min(72vh,640px)] w-auto opacity-[0.14] md:-right-[4%] md:top-[12%] md:opacity-[0.18]"
         decoding="async"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#07090c] to-transparent"
         aria-hidden
       />
 
@@ -65,26 +86,29 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.7 }}
           className="max-w-3xl"
         >
+          <p className="mb-5 font-display text-sm font-bold uppercase tracking-[0.22em] text-[#10b981] md:text-base">
+            Carrillo Dynamics
+          </p>
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
-              className={`relative block font-black tracking-normal text-white ${
+              className={`relative block overflow-hidden font-black tracking-normal text-white ${
                 en
-                  ? "min-h-[1.05em] text-[clamp(2.1rem,8.5vw,4.75rem)] sm:text-5xl lg:text-7xl"
-                  : "min-h-[1.05em] text-[clamp(1.75rem,6.8vw,3.5rem)] sm:text-4xl lg:text-5xl"
+                  ? "h-[2.1em] text-[clamp(2.1rem,8.5vw,4.75rem)] sm:h-[1.05em] sm:text-5xl lg:text-7xl"
+                  : "h-[2.1em] text-[clamp(1.75rem,6.8vw,3.5rem)] sm:h-[1.05em] sm:text-4xl lg:text-5xl"
               }`}
               aria-live="polite"
             >
               {reduceMotion ? (
-                pains[0]
+                <span className="block">{pains[0]}</span>
               ) : (
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={pains[index]}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35 }}
-                    className="absolute inset-x-0 top-0"
+                    exit={{ opacity: 0, y: -14 }}
+                    transition={{ duration: 0.28, ease: "easeInOut" }}
+                    className="absolute inset-x-0 top-0 block"
                   >
                     {pains[index]}
                   </motion.span>
@@ -92,7 +116,7 @@ const Hero = (_props: HeroProps) => {
               )}
             </span>
             <span
-              className={`mt-2 block font-black tracking-normal text-[#10b981] ${
+              className={`mt-3 block font-black tracking-normal text-[#10b981] ${
                 en
                   ? "text-[clamp(1.75rem,7.5vw,3.75rem)] sm:text-4xl lg:text-6xl"
                   : "text-[clamp(1.55rem,6vw,3rem)] sm:text-3xl lg:text-5xl"
@@ -103,7 +127,7 @@ const Hero = (_props: HeroProps) => {
           </h1>
 
           <p
-            className={`mt-5 max-w-xl font-medium leading-snug text-zinc-200 md:mt-6 ${
+            className={`mt-8 max-w-xl font-medium leading-snug text-zinc-200 md:mt-10 ${
               en ? "text-lg md:text-xl" : "text-base md:text-lg"
             }`}
           >
