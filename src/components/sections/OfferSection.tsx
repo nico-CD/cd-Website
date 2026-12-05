@@ -31,8 +31,8 @@ const OfferSection = () => {
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "The site takes the request. The phone board keeps every job straight. English and Spanish."
-                : "El sitio toma el pedido. El tablero en el teléfono mantiene cada trabajo en orden. Inglés y español."}
+                ? "Your shop app intakes the work request and keeps it organized on the job board. English and Spanish."
+                : "Su app de taller recibe el pedido y lo mantiene organizado en el tablero de trabajos. Inglés y español."}
             </p>
 
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-base">

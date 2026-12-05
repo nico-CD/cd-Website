@@ -57,7 +57,7 @@ const Start = () => {
           bookPrimary: "Book a call",
           demosEyebrow: "Pick your trade.",
           demosBody: "We've built for these trades. Don't see yours? Reach out. We make it happen.",
-          openHub: "Want this for your shop?",
+          openHub: "Build yours.",
           bookTitleLead: "Book your",
           bookTitleAccent: "15-min call",
           bookBody:
@@ -73,7 +73,7 @@ const Start = () => {
           bookPrimary: "Agende su llamada",
           demosEyebrow: "Elija su oficio.",
           demosBody: "Ya construimos para estos oficios. ¿No ve el suyo? Escribanos. Lo hacemos realidad.",
-          openHub: "¿Quiere esto para su taller?",
+          openHub: "Construya la suya.",
           bookTitleLead: "Agende su",
           bookTitleAccent: "llamada de 15 min",
           bookBody:

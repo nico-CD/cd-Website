@@ -61,7 +61,7 @@ const VideoGate = () => {
                 to="/book"
                 className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
               >
-                {en ? "Want this for your shop?" : "¿Quiere esto para su taller?"}
+                {en ? "Build yours." : "Construya la suya."}
               </Link>
             </div>
           </div>
