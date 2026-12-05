@@ -45,8 +45,8 @@ const Footer = () => {
           >
             {t.nav.strategy}
           </Link>
-          <Link to="/systems" className="transition-colors hover:text-foreground">
-            {lang === "en" ? "What you get" : "Qué obtiene"}
+          <Link to="/#offer" className="transition-colors hover:text-foreground">
+            {lang === "en" ? "Shop app" : "App de taller"}
           </Link>
           <a
             href={DEMO_HUB_URL}

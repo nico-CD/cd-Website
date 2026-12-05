@@ -1,4 +1,4 @@
-/** Canonical “what the call covers” — full copy lives on Systems; Book uses titles only. */
+/** Canonical “what the call covers” — Book page is the home for this copy. */
 export const CALL_COVERS = {
   en: [
     {

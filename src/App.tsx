@@ -25,7 +25,6 @@ const ArticlesPage = React.lazy(() => import("./pages/Articles"));
 const ArticleDetail = React.lazy(() => import("./pages/ArticleDetail"));
 const Book = React.lazy(() => import("./pages/Book"));
 const Start = React.lazy(() => import("./pages/Start"));
-const Systems = React.lazy(() => import("./pages/Systems"));
 const Tools = React.lazy(() => import("./pages/Tools"));
 
 const queryClient = new QueryClient();
@@ -71,8 +70,8 @@ const App = () => (
                   <Route path="/" element={<Index />} />
                   <Route path="/book" element={<Book />} />
                   <Route path="/start" element={<Start />} />
-                  <Route path="/systems" element={<Systems />} />
                   <Route path="/tools" element={<Tools />} />
+                  <Route path="/systems" element={<Navigate to="/book" replace />} />
                   <Route path="/diagnostic" element={<Navigate to="/book" replace />} />
 
                   <Route path="/privacy" element={<PrivacyPolicy />} />

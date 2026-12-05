@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
@@ -9,7 +8,7 @@ import { InlineWidget } from "react-calendly";
 import { DEMO_HUB_URL } from "@/data/trades";
 import { CALL_COVERS } from "@/data/callCovers";
 
-/** Close page: promise + calendly. Full call covers live on /systems. */
+/** Close page: promise + calendly. Call covers live here. */
 const Book = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
@@ -18,7 +17,7 @@ const Book = () => {
 
   useEffect(() => {
     const syncHeight = () => {
-      setCalendlyHeight(window.innerWidth < 640 ? 980 : window.innerWidth < 768 ? 820 : 720);
+      setCalendlyHeight(window.innerWidth < 640 ? 980 : window.innerWidth < 768 ? 820 : 700);
     };
     syncHeight();
     window.addEventListener("resize", syncHeight);
@@ -26,8 +25,8 @@ const Book = () => {
   }, []);
 
   const bookLine = en
-    ? "Fifteen minutes. One shop app for your trade. No pitch deck."
-    : "Quince minutos. Una app de taller para su oficio. Sin presentación de ventas.";
+    ? "Fifteen minutes. Shop app made for you. No pitch deck."
+    : "Quince minutos. App de taller hecha para usted. Sin presentación de ventas.";
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">
@@ -66,10 +65,7 @@ const Book = () => {
             transition={{ duration: 0.55 }}
             className="lg:sticky lg:top-28"
           >
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#10b981]">
-              {en ? "15 minutes" : "15 minutos"}
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
               {en ? (
                 <>
                   Book your{" "}
@@ -86,26 +82,21 @@ const Book = () => {
               {bookLine}
             </p>
 
-            <ol className="mt-10 space-y-3">
+            <ul className="mt-10 space-y-3">
               {covers.map((c) => (
                 <li
                   key={c.n}
-                  className="flex gap-4 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-4"
+                  className="rounded-lg border border-white/12 bg-white/[0.03] px-5 py-5"
                 >
-                  <span className="font-mono text-sm font-bold text-[#10b981]">{c.n}</span>
-                  <div>
-                    <p className="text-sm font-bold uppercase tracking-wide text-white">{c.title.replace(/\.$/, "")}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-zinc-400">{c.body}</p>
-                  </div>
+                  <p className="text-base font-bold uppercase tracking-wide text-white md:text-lg">
+                    {c.title.replace(/\.$/, "")}
+                  </p>
+                  <p className="mt-2 text-base leading-relaxed text-zinc-300 md:text-[1.05rem]">
+                    {c.body}
+                  </p>
                 </li>
               ))}
-            </ol>
-
-            <p className="mt-6 text-sm text-zinc-500">
-              <Link to="/systems" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-                {en ? "See what you get" : "Vea qué obtiene"}
-              </Link>
-            </p>
+            </ul>
           </motion.div>
 
           <motion.div
@@ -114,36 +105,24 @@ const Book = () => {
             transition={{ duration: 0.6, delay: 0.08 }}
             className="relative"
           >
-            <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-b from-[#10b981]/35 via-[#10b981]/10 to-transparent opacity-80 blur-sm" />
-            <div className="relative overflow-hidden rounded-2xl border border-[#10b981]/35 bg-[#09090b] shadow-[0_40px_100px_-40px_rgba(16,185,129,0.55)]">
-              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400">
-                  {en ? "Pick a slot" : "Elija un horario"}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
-                  {en ? "Live" : "En vivo"}
-                </span>
-              </div>
-              <div className="leading-[0] [&_iframe]:block">
-                <InlineWidget
-                  url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang}`}
-                  styles={{
-                    height: `${calendlyHeight}px`,
-                    minWidth: "100%",
-                    width: "100%",
-                    border: "none",
-                    overflow: "hidden",
-                  }}
-                  pageSettings={{
-                    backgroundColor: "09090b",
-                    hideEventTypeDetails: true,
-                    hideLandingPageDetails: true,
-                    primaryColor: "10b981",
-                    textColor: "ffffff",
-                  }}
-                />
-              </div>
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#09090b] leading-[0] shadow-[0_24px_60px_-28px_rgba(16,185,129,0.35)] [&_iframe]:block">
+              <InlineWidget
+                url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang}`}
+                styles={{
+                  height: `${calendlyHeight}px`,
+                  minWidth: "100%",
+                  width: "100%",
+                  border: "none",
+                  overflow: "hidden",
+                }}
+                pageSettings={{
+                  backgroundColor: "09090b",
+                  hideEventTypeDetails: true,
+                  hideLandingPageDetails: true,
+                  primaryColor: "10b981",
+                  textColor: "ffffff",
+                }}
+              />
             </div>
 
             <p className="mt-6 text-center text-sm text-zinc-400 lg:text-left">

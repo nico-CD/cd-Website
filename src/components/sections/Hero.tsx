@@ -1,6 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
+import {
+  Banknote,
+  Bell,
+  Briefcase,
+  Flame,
+  Frown,
+  Hourglass,
+  Smile,
+} from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
 
 interface HeroProps {
@@ -9,128 +18,377 @@ interface HeroProps {
 
 const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stressed?"] as const;
 const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
-const ROTATE_MS = 3500;
-const FLIP_MS = 4200;
+const ROTATE_MS = 4200;
+const FLIP_AFTER_MS = 1600;
 
-/** Chaos → board flip card. Visual only; almost no copy. */
-function ShopFlipCard({ en, reduceMotion }: { en: boolean; reduceMotion: boolean }) {
-  const [face, setFace] = useState<"before" | "after">(reduceMotion ? "after" : "before");
+type PairId = "jobs" | "cash" | "hours" | "stress";
+
+const PAIRS: PairId[] = ["jobs", "cash", "hours", "stress"];
+
+function FaceShell({
+  tone,
+  children,
+}: {
+  tone: "bad" | "good";
+  children: ReactNode;
+}) {
+  const bad = tone === "bad";
+  return (
+    <div
+      className={`absolute inset-0 overflow-hidden rounded-2xl border ${
+        bad
+          ? "border-rose-400/35 bg-[#120a0c] shadow-[0_30px_80px_-28px_rgba(244,63,94,0.5)]"
+          : "border-[#10b981]/40 bg-[#0a1410] shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)]"
+      }`}
+      style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+    >
+      <div
+        className={`pointer-events-none absolute inset-0 ${
+          bad
+            ? "bg-[radial-gradient(ellipse_at_30%_20%,rgba(244,63,94,0.28),transparent_55%)]"
+            : "bg-[radial-gradient(ellipse_at_70%_15%,rgba(16,185,129,0.28),transparent_55%)]"
+        }`}
+      />
+      <div className="relative flex h-full min-h-[340px] items-center justify-center p-8">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Losing jobs: card dissolves → phone fills with job pings */
+function JobsBefore() {
+  return (
+    <FaceShell tone="bad">
+      <div className="relative">
+        <motion.div
+          className="rounded-xl border border-rose-300/40 bg-rose-500/15 px-6 py-5"
+          animate={{ opacity: [1, 0.35, 0.9], scale: [1, 0.92, 0.88], filter: ["blur(0px)", "blur(2px)", "blur(6px)"] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Briefcase className="mx-auto h-14 w-14 text-rose-200" strokeWidth={1.5} />
+          <div className="mt-3 h-2 w-24 rounded-full bg-rose-200/40" />
+          <div className="mt-2 h-2 w-16 rounded-full bg-rose-200/25" />
+        </motion.div>
+        <motion.span
+          className="absolute -right-2 -top-2 text-3xl font-black text-rose-300"
+          animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 1.4], y: [0, -8, -18] }}
+          transition={{ duration: 2.4, repeat: Infinity }}
+        >
+          ✦
+        </motion.span>
+      </div>
+    </FaceShell>
+  );
+}
+
+function JobsAfter() {
+  return (
+    <FaceShell tone="good">
+      <div className="relative flex flex-col items-center">
+        <div className="relative rounded-[1.75rem] border border-[#10b981]/45 bg-black/50 px-5 pb-6 pt-4 shadow-inner">
+          <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-white/20" />
+          <div className="space-y-2">
+            {[0, 1, 2].map((i) => (
+              <motion.div
+                key={i}
+                className="flex items-center gap-2 rounded-lg border border-[#10b981]/35 bg-[#10b981]/15 px-3 py-2"
+                initial={{ opacity: 0, x: 16, scale: 0.9 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ delay: 0.15 * i, duration: 0.35 }}
+              >
+                <Bell className="h-4 w-4 text-[#86efac]" />
+                <Briefcase className="h-4 w-4 text-[#10b981]" />
+                <div className="h-1.5 flex-1 rounded-full bg-[#10b981]/50" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+        <motion.span
+          className="absolute -right-1 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#10b981] text-xs font-black text-zinc-950"
+          animate={{ scale: [1, 1.15, 1] }}
+          transition={{ duration: 1.2, repeat: Infinity }}
+        >
+          3
+        </motion.span>
+      </div>
+    </FaceShell>
+  );
+}
+
+/** Cash: burning stack → tidy stack */
+function CashBefore() {
+  return (
+    <FaceShell tone="bad">
+      <div className="relative">
+        <Banknote className="h-24 w-24 text-rose-200/90" strokeWidth={1.25} />
+        <motion.div
+          className="absolute -top-4 left-1/2 -translate-x-1/2"
+          animate={{ y: [-2, -10, -2], opacity: [0.85, 1, 0.7] }}
+          transition={{ duration: 0.9, repeat: Infinity }}
+        >
+          <Flame className="h-12 w-12 text-orange-400" fill="currentColor" />
+        </motion.div>
+        <motion.div
+          className="absolute inset-x-4 bottom-2 h-8 rounded-full bg-orange-500/30 blur-md"
+          animate={{ opacity: [0.4, 0.8, 0.4] }}
+          transition={{ duration: 1.1, repeat: Infinity }}
+        />
+      </div>
+    </FaceShell>
+  );
+}
+
+function CashAfter() {
+  return (
+    <FaceShell tone="good">
+      <div className="relative flex items-end gap-1">
+        {[0, 1, 2, 3].map((i) => (
+          <motion.div
+            key={i}
+            className="rounded-md border border-[#10b981]/40 bg-[#10b981]/20 p-2"
+            initial={{ y: 24, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.08 * i, type: "spring", stiffness: 260, damping: 18 }}
+            style={{ marginBottom: i * 6 }}
+          >
+            <Banknote className="h-10 w-10 text-[#86efac]" strokeWidth={1.4} />
+          </motion.div>
+        ))}
+      </div>
+    </FaceShell>
+  );
+}
+
+/** Hours: spilling hourglass → rising progress bar */
+const SAND_GRAINS = [
+  { x: -6, delay: 0, dur: 1.1 },
+  { x: 2, delay: 0.12, dur: 1.25 },
+  { x: 10, delay: 0.05, dur: 1.05 },
+  { x: -12, delay: 0.22, dur: 1.35 },
+  { x: 6, delay: 0.18, dur: 1.15 },
+  { x: -2, delay: 0.32, dur: 1.2 },
+  { x: 14, delay: 0.28, dur: 1.4 },
+  { x: -16, delay: 0.4, dur: 1.1 },
+  { x: 0, delay: 0.48, dur: 1.3 },
+  { x: 8, delay: 0.55, dur: 1.15 },
+] as const;
+
+function HoursBefore() {
+  return (
+    <FaceShell tone="bad">
+      <div className="relative flex h-[220px] w-[160px] flex-col items-center">
+        <motion.div
+          className="relative z-10"
+          animate={{ rotate: [12, 22, 12], y: [0, 3, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Hourglass className="h-28 w-28 text-rose-200" strokeWidth={1.25} />
+          {/* draining sand in the glass */}
+          <motion.div
+            className="pointer-events-none absolute left-1/2 top-[42%] h-8 w-1 -translate-x-1/2 rounded-full bg-rose-300/70"
+            animate={{ opacity: [0.2, 0.9, 0.2], scaleY: [0.4, 1, 0.5] }}
+            transition={{ duration: 0.7, repeat: Infinity }}
+          />
+        </motion.div>
+
+        {/* spill stream */}
+        <div className="absolute left-1/2 top-[58%] h-[120px] w-24 -translate-x-1/2">
+          {SAND_GRAINS.map((g, i) => (
+            <motion.span
+              key={i}
+              className="absolute left-1/2 top-0 h-1.5 w-1.5 rounded-full bg-rose-300/90"
+              style={{ marginLeft: g.x }}
+              animate={{
+                y: [0, 110],
+                opacity: [0, 1, 1, 0],
+                scale: [0.6, 1, 0.8, 0.4],
+              }}
+              transition={{
+                duration: g.dur,
+                delay: g.delay,
+                repeat: Infinity,
+                ease: "easeIn",
+              }}
+            />
+          ))}
+          <motion.div
+            className="absolute bottom-0 left-1/2 h-6 w-16 -translate-x-1/2 rounded-full bg-rose-500/35 blur-md"
+            animate={{ opacity: [0.3, 0.75, 0.3], scaleX: [0.7, 1.15, 0.8] }}
+            transition={{ duration: 1.1, repeat: Infinity }}
+          />
+        </div>
+      </div>
+    </FaceShell>
+  );
+}
+
+function HoursAfter() {
+  return (
+    <FaceShell tone="good">
+      <div className="relative flex h-[220px] items-end gap-5">
+        {/* empty glass fades as time gets put back to work */}
+        <motion.div
+          className="mb-2 self-center"
+          initial={{ opacity: 0.55, scale: 1, rotate: 18 }}
+          animate={{ opacity: 0.15, scale: 0.85, rotate: 0 }}
+          transition={{ duration: 1.1, ease: "easeOut" }}
+        >
+          <Hourglass className="h-16 w-16 text-[#86efac]/50" strokeWidth={1.3} />
+        </motion.div>
+
+        <div className="relative flex h-full flex-col items-center justify-end">
+          {/* rising vertical progress */}
+          <div className="relative h-[200px] w-11 overflow-hidden rounded-full border border-[#10b981]/45 bg-white/5">
+            <motion.div
+              className="absolute inset-x-0 bottom-0 rounded-full bg-gradient-to-t from-[#059669] via-[#10b981] to-[#6ee7b7]"
+              initial={{ height: "8%" }}
+              animate={{ height: "88%" }}
+              transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
+            />
+            {/* sand coalescing into the bar */}
+            {[0, 1, 2, 3, 4].map((i) => (
+              <motion.span
+                key={i}
+                className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#86efac]"
+                initial={{ top: "8%", opacity: 0 }}
+                animate={{
+                  top: ["8%", `${72 - i * 10}%`],
+                  opacity: [0, 1, 0],
+                }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.12 * i,
+                  ease: "easeOut",
+                }}
+              />
+            ))}
+          </div>
+          <motion.div
+            className="mt-3 h-1.5 w-14 rounded-full bg-[#10b981]/55"
+            initial={{ scaleX: 0.4, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ delay: 0.55, duration: 0.4 }}
+          />
+        </div>
+      </div>
+    </FaceShell>
+  );
+}
+
+/** Stress: frown → smile (silhouette heads) */
+function StressBefore() {
+  return (
+    <FaceShell tone="bad">
+      <motion.div
+        animate={{ y: [0, -3, 0], rotate: [0, -2, 2, 0] }}
+        transition={{ duration: 1.4, repeat: Infinity }}
+      >
+        <Frown className="h-32 w-32 text-rose-200" strokeWidth={1.2} />
+      </motion.div>
+    </FaceShell>
+  );
+}
+
+function StressAfter() {
+  return (
+    <FaceShell tone="good">
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 220, damping: 16 }}
+      >
+        <Smile className="h-32 w-32 text-[#86efac]" strokeWidth={1.2} />
+      </motion.div>
+    </FaceShell>
+  );
+}
+
+function PairFaces({ id, flipped }: { id: PairId; flipped: boolean }) {
+  const before =
+    id === "jobs" ? (
+      <JobsBefore />
+    ) : id === "cash" ? (
+      <CashBefore />
+    ) : id === "hours" ? (
+      <HoursBefore />
+    ) : (
+      <StressBefore />
+    );
+  const after =
+    id === "jobs" ? (
+      <JobsAfter />
+    ) : id === "cash" ? (
+      <CashAfter />
+    ) : id === "hours" ? (
+      <HoursAfter />
+    ) : (
+      <StressAfter />
+    );
+
+  return (
+    <motion.div
+      className="relative min-h-[340px] w-full"
+      style={{ transformStyle: "preserve-3d" }}
+      animate={{ rotateY: flipped ? 180 : 0 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div
+        className="absolute inset-0"
+        style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+      >
+        {before}
+      </div>
+      <div
+        className="absolute inset-0"
+        style={{
+          backfaceVisibility: "hidden",
+          WebkitBackfaceVisibility: "hidden",
+          transform: "rotateY(180deg)",
+        }}
+      >
+        {after}
+      </div>
+    </motion.div>
+  );
+}
+
+/** Pain-synced flip: before → after imagery only. */
+function ShopFlipCard({
+  pairIndex,
+  reduceMotion,
+}: {
+  pairIndex: number;
+  reduceMotion: boolean;
+}) {
+  const pair = PAIRS[pairIndex % PAIRS.length];
+  const [flipped, setFlipped] = useState(reduceMotion);
 
   useEffect(() => {
     if (reduceMotion) {
-      setFace("after");
+      setFlipped(true);
       return;
     }
-    const id = window.setInterval(() => {
-      setFace((f) => (f === "before" ? "after" : "before"));
-    }, FLIP_MS);
-    return () => window.clearInterval(id);
-  }, [reduceMotion]);
-
-  const flipped = face === "after";
+    setFlipped(false);
+    const id = window.setTimeout(() => setFlipped(true), FLIP_AFTER_MS);
+    return () => window.clearTimeout(id);
+  }, [pairIndex, reduceMotion]);
 
   return (
     <div className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-md md:justify-self-end">
       <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/20 blur-3xl md:-inset-12" />
       <div className="relative" style={{ perspective: "1200px" }}>
-        <motion.div
-          className="relative min-h-[340px] w-full"
-          style={{ transformStyle: "preserve-3d" }}
-          animate={{ rotateY: flipped ? 180 : 0 }}
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
-          }
-        >
-          {/* BEFORE — chaos */}
-          <div
-            className="absolute inset-0 overflow-hidden rounded-2xl border border-rose-400/30 bg-[#120a0c] shadow-[0_30px_80px_-28px_rgba(244,63,94,0.45)]"
-            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={pair}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-rose-300/90">
-                {en ? "Chaos" : "Caos"}
-              </span>
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-400">
-                {en ? "Missed" : "Perdido"}
-              </span>
-            </div>
-            <div className="space-y-3 p-4">
-              <div className="rounded-md border border-rose-400/25 bg-rose-500/10 px-3 py-2.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-rose-100">
-                    {en ? "Missed call · 2m ago" : "Llamada perdida · hace 2m"}
-                  </span>
-                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
-                </div>
-              </div>
-              <div className="rotate-[-1.5deg] rounded-md border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-xs text-amber-100/90">
-                {en ? "Sticky: call Mrs. Ruiz back???" : "Nota: llamar a la Sra. Ruiz???"}
-              </div>
-              <div className="rotate-[1deg] rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">
-                {en ? "Text thread · unread (7)" : "Mensajes · sin leer (7)"}
-              </div>
-              <div className="rounded-md border border-dashed border-white/15 px-3 py-4 text-center text-xs text-zinc-500">
-                {en ? "No board. No status. No cash trail." : "Sin tablero. Sin estado. Sin rastro."}
-              </div>
-            </div>
-          </div>
-
-          {/* AFTER — board */}
-          <div
-            className="absolute inset-0 overflow-hidden rounded-2xl border border-[#10b981]/40 bg-[#0c1118] shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)]"
-            style={{
-              backfaceVisibility: "hidden",
-              WebkitBackfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
-            }}
-          >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-                {en ? "Board" : "Tablero"}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
-                {en ? "Booked" : "Agendado"}
-              </span>
-            </div>
-            <ul className="space-y-2 p-4">
-              {[
-                {
-                  status: en ? "Scheduled" : "Agendado",
-                  name: "Ruiz · AC",
-                  tone: "border-sky-400/40 bg-sky-400/10 text-sky-200",
-                },
-                {
-                  status: en ? "En route" : "En camino",
-                  name: en ? "Chen · Heat" : "Chen · Calor",
-                  tone: "border-amber-400/40 bg-amber-400/10 text-amber-100",
-                },
-                {
-                  status: en ? "Paid" : "Pagado",
-                  name: en ? "Ortiz · Tune-up" : "Ortiz · Servicio",
-                  tone: "border-[#10b981]/45 bg-[#10b981]/15 text-[#86efac]",
-                },
-              ].map((row) => (
-                <li
-                  key={row.name}
-                  className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2.5"
-                >
-                  <span className="text-sm font-semibold text-zinc-100">{row.name}</span>
-                  <span className={`rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${row.tone}`}>
-                    {row.status}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="border-t border-white/10 px-4 py-3">
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
-                <div className="h-full w-[72%] rounded-full bg-[#10b981]" />
-              </div>
-            </div>
-          </div>
-        </motion.div>
+            <PairFaces id={pair} flipped={flipped} />
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
@@ -262,7 +520,7 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.75, delay: 0.12 }}
           aria-hidden
         >
-          <ShopFlipCard en={en} reduceMotion={reduceMotion} />
+          <ShopFlipCard pairIndex={index} reduceMotion={reduceMotion} />
         </motion.div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Calculator, CircleDollarSign, Clock3, Timer } from "lucide-react";
 import Navbar from "@/components/Navbar";
@@ -13,6 +13,14 @@ import {
   missedJobCost,
   responseTimeLeakage,
 } from "@/utils/toolsMath";
+import {
+  detectToolsSlam,
+  markSlamFired,
+  resetForSlam,
+  slamAlreadyFired,
+  type SlamCopy,
+} from "@/utils/toolsSlam";
+
 type ToolId = "capacity" | "missed" | "price" | "reply";
 
 function Field({
@@ -131,6 +139,65 @@ const Tools = () => {
   const [leadsDay, setLeadsDay] = useState(6);
   const [loseRate, setLoseRate] = useState(25);
   const [replyTicket, setReplyTicket] = useState(450);
+  const [slam, setSlam] = useState<SlamCopy | null>(null);
+
+  useEffect(() => {
+    const hit = detectToolsSlam(
+      {
+        missed,
+        closeRate,
+        ticket,
+        people,
+        hoursWk,
+        workers,
+        jobHours,
+        pay,
+        materials,
+        margin,
+        leadsDay,
+        loseRate,
+        replyTicket,
+      },
+      lang === "en" ? "en" : "es",
+    );
+    if (!hit || slamAlreadyFired(hit.id)) return;
+    markSlamFired(hit.id);
+    setSlam(hit);
+  }, [
+    missed,
+    closeRate,
+    ticket,
+    people,
+    hoursWk,
+    workers,
+    jobHours,
+    pay,
+    materials,
+    margin,
+    leadsDay,
+    loseRate,
+    replyTicket,
+    lang,
+  ]);
+
+  const applySlamReset = () => {
+    if (!slam) return;
+    const patch = resetForSlam(slam.id);
+    if (patch.missed != null) setMissed(patch.missed);
+    if (patch.closeRate != null) setCloseRate(patch.closeRate);
+    if (patch.ticket != null) setTicket(patch.ticket);
+    if (patch.people != null) setPeople(patch.people);
+    if (patch.hoursWk != null) setHoursWk(patch.hoursWk);
+    if (patch.workers != null) setWorkers(patch.workers);
+    if (patch.jobHours != null) setJobHours(patch.jobHours);
+    if (patch.pay != null) setPay(patch.pay);
+    if (patch.materials != null) setMaterials(patch.materials);
+    if (patch.margin != null) setMargin(patch.margin);
+    if (patch.leadsDay != null) setLeadsDay(patch.leadsDay);
+    if (patch.loseRate != null) setLoseRate(patch.loseRate);
+    if (patch.replyTicket != null) setReplyTicket(patch.replyTicket);
+    setSlam(null);
+  };
 
   const capacity = useMemo(() => {
     const hours = calculateAnnualReclaimedHours(people, hoursWk);
@@ -411,6 +478,45 @@ const Tools = () => {
 
           <p className="text-sm text-zinc-300">{disclaimer}</p>
         </div>
+
+        {slam ? (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tools-slam-title"
+          >
+            <div className="w-full max-w-md rounded-lg border border-[#10b981]/45 bg-zinc-950 p-6 shadow-2xl">
+              <h2 id="tools-slam-title" className="font-display text-2xl font-black uppercase text-white">
+                {slam.title}
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-zinc-300">{slam.body}</p>
+              <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={applySlamReset}
+                  className="inline-flex flex-1 items-center justify-center rounded-md bg-[#10b981] px-4 py-3 text-sm font-bold uppercase text-zinc-950"
+                >
+                  {slam.resetLabel}
+                </button>
+                <Link
+                  to="/book"
+                  className="inline-flex flex-1 items-center justify-center rounded-md border border-white/20 px-4 py-3 text-sm font-bold uppercase text-white hover:border-[#10b981]/50"
+                  onClick={() => setSlam(null)}
+                >
+                  {bookLabel}
+                </Link>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSlam(null)}
+                className="mt-3 w-full text-center text-sm text-zinc-500 hover:text-zinc-300"
+              >
+                {en ? "Keep playing" : "Seguir jugando"}
+              </button>
+            </div>
+          </div>
+        ) : null}
       </main>
       <Footer />
     </div>
