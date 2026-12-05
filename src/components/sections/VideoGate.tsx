@@ -66,9 +66,16 @@ const VideoGate = () => {
           </div>
 
           <div className="space-y-4">
-            <ul className="grid grid-cols-2 gap-4 sm:gap-5">
+            <ul className="grid grid-cols-2 gap-3 sm:gap-5">
               {demos.map((trade) => {
-                const label = en ? trade.labelEn : trade.labelEs;
+                const label =
+                  trade.id === "construction"
+                    ? en
+                      ? "Contracting"
+                      : "Contratación"
+                    : en
+                      ? trade.labelEn
+                      : trade.labelEs;
                 const Icon = TRADE_ICONS[trade.id] ?? Wrench;
                 const accent = TRADE_ACCENT[trade.id] ?? "";
                 return (
@@ -77,12 +84,14 @@ const VideoGate = () => {
                       href={hubTradeUrl(trade.hubTrade)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group flex min-h-[88px] items-center gap-3.5 rounded-lg border border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] px-4 py-5 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:bg-[#10b981]/10 sm:min-h-[96px] sm:gap-4 sm:px-5 ${accent}`}
+                      className={`group flex min-h-[88px] flex-col items-start gap-3 rounded-lg border border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] px-3.5 py-4 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:bg-[#10b981]/10 sm:min-h-[96px] sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-5 ${accent}`}
                     >
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-[#10b981] transition-colors group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15">
-                        <Icon className="h-6 w-6" aria-hidden />
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-[#10b981] transition-colors group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15 sm:h-12 sm:w-12">
+                        <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
                       </span>
-                      <span className="text-base font-bold tracking-wide sm:text-lg">{label}</span>
+                      <span className="min-w-0 text-sm font-bold leading-snug tracking-wide sm:text-lg">
+                        {label}
+                      </span>
                     </a>
                   </li>
                 );
@@ -92,16 +101,16 @@ const VideoGate = () => {
             {custom && (
               <Link
                 to="/book?trade=custom"
-                className={`group flex min-h-[88px] w-full items-center gap-3.5 rounded-lg border border-[#10b981]/45 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] px-4 py-5 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:border-[#10b981]/70 sm:min-h-[96px] sm:gap-4 sm:px-5 ${TRADE_ACCENT.custom}`}
+                className={`group flex min-h-[88px] w-full items-center gap-3.5 rounded-lg border border-[#10b981]/45 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] px-3.5 py-4 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:border-[#10b981]/70 sm:min-h-[96px] sm:gap-4 sm:px-5 sm:py-5 ${TRADE_ACCENT.custom}`}
               >
-                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]">
-                  <Wrench className="h-6 w-6" aria-hidden />
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981] sm:h-12 sm:w-12">
+                  <Wrench className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
                 </span>
-                <span>
-                  <span className="block text-base font-bold tracking-wide sm:text-lg">
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold tracking-wide sm:text-lg">
                     {en ? custom.labelEn : custom.labelEs}
                   </span>
-                  <span className="mt-0.5 block text-sm text-zinc-300">
+                  <span className="mt-0.5 block text-xs text-zinc-300 sm:text-sm">
                     {en ? "Book a call. We build it." : "Agende. Lo armamos."}
                   </span>
                 </span>

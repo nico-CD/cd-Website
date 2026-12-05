@@ -13,7 +13,6 @@ const Navbar = () => {
   const en = lang === "en";
 
   const links = [
-    { to: "/#offer", label: en ? "Shop app" : "App de taller" },
     { to: "/tools", label: en ? "Calculators" : "Calculadoras" },
     { to: "/resources", label: t.nav.articles },
     { to: "/faq", label: t.nav.faq },

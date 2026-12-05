@@ -26,11 +26,11 @@ const DEMO_VIDEO_ID = "0dcWE4plkrY";
 const Start = () => {
   const { lang, setLanguage } = useTranslation();
   const [searchParams] = useSearchParams();
-  const [calendlyHeight, setCalendlyHeight] = useState(900);
+  const [calendlyHeight, setCalendlyHeight] = useState(630);
 
   useEffect(() => {
     const syncHeight = () => {
-      setCalendlyHeight(window.innerWidth < 640 ? 920 : window.innerWidth < 768 ? 780 : 655);
+      setCalendlyHeight(window.innerWidth < 640 ? 720 : window.innerWidth < 768 ? 680 : 630);
     };
     syncHeight();
     window.addEventListener("resize", syncHeight);
@@ -170,7 +170,7 @@ const Start = () => {
               </p>
             </div>
 
-            <div className="border border-[#27272A] bg-[#09090b] leading-[0] [&_iframe]:block">
+            <div className="overflow-hidden rounded-xl border border-[#27272A] bg-white leading-[0] [&_iframe]:block">
               <InlineWidget
                 url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang === "en" ? "en" : "es"}`}
                 styles={{
@@ -181,11 +181,11 @@ const Start = () => {
                   overflow: "hidden",
                 }}
                 pageSettings={{
-                  backgroundColor: "09090b",
+                  backgroundColor: "ffffff",
                   hideEventTypeDetails: true,
                   hideLandingPageDetails: true,
                   primaryColor: "10b981",
-                  textColor: "ffffff",
+                  textColor: "1a1a1a",
                 }}
               />
             </div>

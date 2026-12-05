@@ -24,6 +24,21 @@ type SlamCtx = {
 };
 
 const RESETS: Record<string, Partial<SlamCtx>> = {
+  empty: {
+    missed: 8,
+    closeRate: 35,
+    ticket: 450,
+    people: 4,
+    hoursWk: 12,
+    workers: 2,
+    jobHours: 4,
+    pay: 35,
+    materials: 150,
+    margin: 20,
+    leadsDay: 6,
+    loseRate: 25,
+    replyTicket: 450,
+  },
   missed_calls: { missed: 8 },
   close_rate: { closeRate: 35 },
   ticket: { ticket: 450 },
@@ -54,7 +69,7 @@ const RESETS: Record<string, Partial<SlamCtx>> = {
 };
 
 export function resetForSlam(id: string): Partial<SlamCtx> {
-  return RESETS[id] ?? {};
+  return RESETS[id] ?? RESETS.combo;
 }
 
 function copy(
@@ -69,27 +84,40 @@ function copy(
     id,
     title: en ? titleEn : titleEs,
     body: en ? bodyEn : bodyEs,
-    resetLabel: en ? "Reset to sane numbers" : "Volver a números reales",
+    resetLabel: en ? "Use real numbers" : "Usar números reales",
   };
+}
+
+/** Empty box left sitting for the debounce window. */
+export function emptyFieldSlam(lang: SlamLang): SlamCopy {
+  return copy(
+    lang === "en",
+    "empty",
+    "Still there?",
+    "¿Sigue ahí?",
+    "That was three Mississippis. An empty box doesn't run a shop. Punch in a real number, or we'll drop in a baseline so you can keep going.",
+    "Fueron tres Mississippis. Una casilla vacía no corre un taller. Ponga un número real, o le ponemos una base para que pueda seguir.",
+  );
 }
 
 /** First matching slam wins. Combo checked first when multiple absurd fields. */
 export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
   const en = lang === "en";
+  // No === 0 traps: clearing a field while typing becomes 0 and must not slam.
   const absurdFlags = [
     ctx.missed > 80,
-    ctx.closeRate > 95 || ctx.closeRate === 0,
-    ctx.ticket > 50000 || ctx.ticket < 20,
+    ctx.closeRate > 95,
+    ctx.ticket > 50000 || (ctx.ticket > 0 && ctx.ticket < 20),
     ctx.leadsDay > 100,
-    ctx.loseRate > 90 || (ctx.loseRate === 0 && ctx.leadsDay > 3),
+    ctx.loseRate > 90,
     ctx.people > 80,
     ctx.hoursWk > 40,
     ctx.workers > 20,
-    ctx.jobHours > 40 || ctx.jobHours === 0,
-    ctx.pay > 200 || ctx.pay < 8,
+    ctx.jobHours > 40,
+    ctx.pay > 200 || (ctx.pay > 0 && ctx.pay < 8),
     ctx.materials > 100000,
-    ctx.margin > 55 || ctx.margin === 0,
-    ctx.replyTicket > 50000 || ctx.replyTicket < 20,
+    ctx.margin > 55,
+    ctx.replyTicket > 50000 || (ctx.replyTicket > 0 && ctx.replyTicket < 20),
   ];
   const absurdCount = absurdFlags.filter(Boolean).length;
 
@@ -114,7 +142,7 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       'Nadie pierde 200 llamadas a la semana y sigue "probando la calculadora." Eso no es un taller. Es un incendio. Ponga un número real, o deje de jugar y vaya a trabajar.',
     );
   }
-  if (ctx.closeRate > 95 || ctx.closeRate === 0) {
+  if (ctx.closeRate > 95) {
     return copy(
       en,
       "close_rate",
@@ -124,7 +152,7 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       "¿400% de cierre? Chido. En la vida real cierra unos y pierde otros. Ponga lo que sí cierra, y mire cuánto le cuestan los que se le van.",
     );
   }
-  if (ctx.ticket > 50000 || ctx.ticket < 20) {
+  if (ctx.ticket > 50000 || (ctx.ticket > 0 && ctx.ticket < 20)) {
     return copy(
       en,
       "ticket",
@@ -144,14 +172,14 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       "¿500 pedidos al día y sigue aquí? O el número es falso o se está ahogando. Elija. Volumen real, pérdida real.",
     );
   }
-  if (ctx.loseRate > 90 || (ctx.loseRate === 0 && ctx.leadsDay > 3)) {
+  if (ctx.loseRate > 90) {
     return copy(
       en,
       "lose_rate",
-      "Zero lost to slow reply?",
-      "¿Cero por respuesta lenta?",
-      "Either you're already answering in under a minute, or you're lying to the calculator. Most shops bleed here. Be honest; the number only helps if it's true.",
-      "O ya contesta en menos de un minuto, o le está mintiendo a la calculadora. La mayoría sangra aquí. Sea honesto; el número solo sirve si es verdad.",
+      "Everyone walks?",
+      "¿Se van todos?",
+      "Losing almost every lead to slow reply isn't a calculator input. It's an emergency. Put a real leak rate, then look at what that silence costs.",
+      "Perder casi todos los pedidos por responder tarde no es un dato. Es una emergencia. Ponga una fuga real, y mire cuánto cuesta ese silencio.",
     );
   }
   if (ctx.people > 80) {
@@ -184,7 +212,7 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       "Cincuenta personas en un trabajo no es una cotización. Es un desfile. Use la cuadrilla que sí llega, y cobre para quedarse con dinero.",
     );
   }
-  if (ctx.jobHours > 40 || ctx.jobHours === 0) {
+  if (ctx.jobHours > 40) {
     return copy(
       en,
       "job_hours",
@@ -194,7 +222,7 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       "Si el trabajo son 999 horas, no está cotizando una visita. Está cotizando una remodelación sin alcance. Ponga horas reales. El margen solo funciona con verdad.",
     );
   }
-  if (ctx.pay > 200 || ctx.pay < 8) {
+  if (ctx.pay > 200 || (ctx.pay > 0 && ctx.pay < 8)) {
     return copy(
       en,
       "pay",
@@ -214,17 +242,17 @@ export function detectToolsSlam(ctx: SlamCtx, lang: SlamLang): SlamCopy | null {
       "Esa línea de materiales parece una hipoteca. Aquí use lo de un trabajo normal, no la obra entera de su primo.",
     );
   }
-  if (ctx.margin > 55 || ctx.margin === 0) {
+  if (ctx.margin > 55) {
     return copy(
       en,
       "margin",
       "Margin isn't a lottery ticket.",
       "El margen no es lotería.",
-      "99% margin is a fantasy; 0% is a hobby. Pick a target you can defend on a real invoice, then see the price you should be saying out loud.",
-      "99% de margen es fantasía; 0% es un hobby. Elija un objetivo que pueda defender en una factura real, y vea el precio que debería decir en voz alta.",
+      "99% margin is a fantasy. Pick a target you can defend on a real invoice, then see the price you should be saying out loud.",
+      "99% de margen es fantasía. Elija un objetivo que pueda defender en una factura real, y vea el precio que debería decir en voz alta.",
     );
   }
-  if (ctx.replyTicket > 50000 || ctx.replyTicket < 20) {
+  if (ctx.replyTicket > 50000 || (ctx.replyTicket > 0 && ctx.replyTicket < 20)) {
     return copy(
       en,
       "ticket",

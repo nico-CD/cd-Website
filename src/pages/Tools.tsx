@@ -15,11 +15,14 @@ import {
 } from "@/utils/toolsMath";
 import {
   detectToolsSlam,
+  emptyFieldSlam,
   markSlamFired,
   resetForSlam,
   slamAlreadyFired,
   type SlamCopy,
 } from "@/utils/toolsSlam";
+
+const SLAM_WAIT_MS = 3000;
 
 type ToolId = "capacity" | "missed" | "price" | "reply";
 
@@ -28,6 +31,7 @@ function Field({
   label,
   value,
   onChange,
+  onEmptyChange,
   min = 0,
   step = 1,
 }: {
@@ -35,9 +39,19 @@ function Field({
   label: string;
   value: number;
   onChange: (n: number) => void;
+  onEmptyChange?: (empty: boolean) => void;
   min?: number;
   step?: number;
 }) {
+  const [text, setText] = useState(() => String(value));
+
+  useEffect(() => {
+    setText(String(value));
+    onEmptyChange?.(false);
+    // Sync when parent resets / autofills. Intentionally omit onEmptyChange.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [value]);
+
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-semibold text-zinc-200">
@@ -49,8 +63,18 @@ function Field({
         inputMode="decimal"
         min={min}
         step={step}
-        value={Number.isFinite(value) ? value : 0}
-        onChange={(e) => onChange(Number(e.target.value))}
+        value={text}
+        onChange={(e) => {
+          const next = e.target.value;
+          setText(next);
+          if (next.trim() === "") {
+            onEmptyChange?.(true);
+            return;
+          }
+          onEmptyChange?.(false);
+          const n = Number(next);
+          if (Number.isFinite(n)) onChange(n);
+        }}
         className="mt-2 w-full rounded-md border border-white/25 bg-zinc-950 px-4 py-3.5 text-2xl font-semibold tabular-nums text-white outline-none transition-colors focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/35 md:text-3xl"
       />
     </div>
@@ -140,29 +164,45 @@ const Tools = () => {
   const [loseRate, setLoseRate] = useState(25);
   const [replyTicket, setReplyTicket] = useState(450);
   const [slam, setSlam] = useState<SlamCopy | null>(null);
+  const [emptyFields, setEmptyFields] = useState<Record<string, boolean>>({});
+
+  const setFieldEmpty = (key: string, empty: boolean) => {
+    setEmptyFields((prev) => {
+      if (Boolean(prev[key]) === empty) return prev;
+      return { ...prev, [key]: empty };
+    });
+  };
+
+  const hasEmptyField = Object.values(emptyFields).some(Boolean);
 
   useEffect(() => {
-    const hit = detectToolsSlam(
-      {
-        missed,
-        closeRate,
-        ticket,
-        people,
-        hoursWk,
-        workers,
-        jobHours,
-        pay,
-        materials,
-        margin,
-        leadsDay,
-        loseRate,
-        replyTicket,
-      },
-      lang === "en" ? "en" : "es",
-    );
-    if (!hit || slamAlreadyFired(hit.id)) return;
-    markSlamFired(hit.id);
-    setSlam(hit);
+    const id = window.setTimeout(() => {
+      const locale = lang === "en" ? "en" : "es";
+      const hit = hasEmptyField
+        ? emptyFieldSlam(locale)
+        : detectToolsSlam(
+            {
+              missed,
+              closeRate,
+              ticket,
+              people,
+              hoursWk,
+              workers,
+              jobHours,
+              pay,
+              materials,
+              margin,
+              leadsDay,
+              loseRate,
+              replyTicket,
+            },
+            locale,
+          );
+      if (!hit || slamAlreadyFired(hit.id)) return;
+      markSlamFired(hit.id);
+      setSlam(hit);
+    }, SLAM_WAIT_MS);
+    return () => window.clearTimeout(id);
   }, [
     missed,
     closeRate,
@@ -177,12 +217,12 @@ const Tools = () => {
     leadsDay,
     loseRate,
     replyTicket,
+    hasEmptyField,
     lang,
   ]);
 
   const applySlamReset = () => {
-    if (!slam) return;
-    const patch = resetForSlam(slam.id);
+    const patch = resetForSlam(slam?.id ?? "empty");
     if (patch.missed != null) setMissed(patch.missed);
     if (patch.closeRate != null) setCloseRate(patch.closeRate);
     if (patch.ticket != null) setTicket(patch.ticket);
@@ -196,8 +236,20 @@ const Tools = () => {
     if (patch.leadsDay != null) setLeadsDay(patch.leadsDay);
     if (patch.loseRate != null) setLoseRate(patch.loseRate);
     if (patch.replyTicket != null) setReplyTicket(patch.replyTicket);
+    setEmptyFields({});
     setSlam(null);
   };
+
+  useEffect(() => {
+    if (!slam) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") applySlamReset();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // applySlamReset closes + autofills; rebind when slam identity changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slam]);
 
   const capacity = useMemo(() => {
     const hours = calculateAnnualReclaimedHours(people, hoursWk);
@@ -341,9 +393,9 @@ const Tools = () => {
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <Field id="missed" label={en ? "Missed calls / week" : "Llamadas perdidas / semana"} value={missed} onChange={setMissed} />
-                  <Field id="close" label={en ? "Close rate %" : "Tasa de cierre %"} value={closeRate} onChange={setCloseRate} />
-                  <Field id="ticket" label={en ? "Avg ticket $" : "Ticket promedio $"} value={ticket} onChange={setTicket} step={10} />
+                  <Field id="missed" label={en ? "Missed calls / week" : "Llamadas perdidas / semana"} value={missed} onChange={setMissed} onEmptyChange={(e) => setFieldEmpty("missed", e)} />
+                  <Field id="close" label={en ? "Close rate %" : "Tasa de cierre %"} value={closeRate} onChange={setCloseRate} onEmptyChange={(e) => setFieldEmpty("close", e)} />
+                  <Field id="ticket" label={en ? "Avg ticket $" : "Ticket promedio $"} value={ticket} onChange={setTicket} step={10} onEmptyChange={(e) => setFieldEmpty("ticket", e)} />
                 </div>
               }
               results={
@@ -371,12 +423,13 @@ const Tools = () => {
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                  <Field id="leadsDay" label={en ? "Leads / day" : "Pedidos / día"} value={leadsDay} onChange={setLeadsDay} min={1} />
+                  <Field id="leadsDay" label={en ? "Leads / day" : "Pedidos / día"} value={leadsDay} onChange={setLeadsDay} min={1} onEmptyChange={(e) => setFieldEmpty("leadsDay", e)} />
                   <Field
                     id="loseRate"
                     label={en ? "% lost if reply is slow" : "% perdido si responde lento"}
                     value={loseRate}
                     onChange={setLoseRate}
+                    onEmptyChange={(e) => setFieldEmpty("loseRate", e)}
                   />
                   <Field
                     id="replyTicket"
@@ -384,6 +437,7 @@ const Tools = () => {
                     value={replyTicket}
                     onChange={setReplyTicket}
                     step={10}
+                    onEmptyChange={(e) => setFieldEmpty("replyTicket", e)}
                   />
                 </div>
               }
@@ -412,13 +466,14 @@ const Tools = () => {
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field id="people" label={en ? "People on the team" : "Personas en el equipo"} value={people} onChange={setPeople} min={1} />
+                  <Field id="people" label={en ? "People on the team" : "Personas en el equipo"} value={people} onChange={setPeople} min={1} onEmptyChange={(e) => setFieldEmpty("people", e)} />
                   <Field
                     id="hours"
                     label={en ? "Manual hours / person / week" : "Horas manuales / persona / semana"}
                     value={hoursWk}
                     onChange={setHoursWk}
                     min={0}
+                    onEmptyChange={(e) => setFieldEmpty("hours", e)}
                   />
                 </div>
               }
@@ -447,12 +502,12 @@ const Tools = () => {
               }
               inputs={
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <Field id="workers" label={en ? "Workers" : "Trabajadores"} value={workers} onChange={setWorkers} min={1} />
-                  <Field id="jobHours" label={en ? "Hours on job" : "Horas en el trabajo"} value={jobHours} onChange={setJobHours} min={0.5} step={0.5} />
-                  <Field id="pay" label={en ? "Loaded pay $/hr" : "Pago cargado $/hr"} value={pay} onChange={setPay} />
-                  <Field id="materials" label={en ? "Materials $" : "Materiales $"} value={materials} onChange={setMaterials} />
-                  <Field id="overhead" label={en ? "Overhead on job $" : "Gastos fijos del trabajo $"} value={overhead} onChange={setOverhead} />
-                  <Field id="margin" label={en ? "Target margin %" : "Margen meta %"} value={margin} onChange={setMargin} />
+                  <Field id="workers" label={en ? "Workers" : "Trabajadores"} value={workers} onChange={setWorkers} min={1} onEmptyChange={(e) => setFieldEmpty("workers", e)} />
+                  <Field id="jobHours" label={en ? "Hours on job" : "Horas en el trabajo"} value={jobHours} onChange={setJobHours} min={0.5} step={0.5} onEmptyChange={(e) => setFieldEmpty("jobHours", e)} />
+                  <Field id="pay" label={en ? "Loaded pay $/hr" : "Pago cargado $/hr"} value={pay} onChange={setPay} onEmptyChange={(e) => setFieldEmpty("pay", e)} />
+                  <Field id="materials" label={en ? "Materials $" : "Materiales $"} value={materials} onChange={setMaterials} onEmptyChange={(e) => setFieldEmpty("materials", e)} />
+                  <Field id="overhead" label={en ? "Overhead on job $" : "Gastos fijos del trabajo $"} value={overhead} onChange={setOverhead} onEmptyChange={(e) => setFieldEmpty("overhead", e)} />
+                  <Field id="margin" label={en ? "Target margin %" : "Margen meta %"} value={margin} onChange={setMargin} onEmptyChange={(e) => setFieldEmpty("margin", e)} />
                 </div>
               }
               results={
@@ -485,8 +540,12 @@ const Tools = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="tools-slam-title"
+            onClick={applySlamReset}
           >
-            <div className="w-full max-w-md rounded-lg border border-[#10b981]/45 bg-zinc-950 p-6 shadow-2xl">
+            <div
+              className="w-full max-w-md rounded-lg border border-[#10b981]/45 bg-zinc-950 p-6 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
               <h2 id="tools-slam-title" className="font-display text-2xl font-black uppercase text-white">
                 {slam.title}
               </h2>
@@ -502,17 +561,17 @@ const Tools = () => {
                 <Link
                   to="/book"
                   className="inline-flex flex-1 items-center justify-center rounded-md border border-white/20 px-4 py-3 text-sm font-bold uppercase text-white hover:border-[#10b981]/50"
-                  onClick={() => setSlam(null)}
+                  onClick={applySlamReset}
                 >
                   {bookLabel}
                 </Link>
               </div>
               <button
                 type="button"
-                onClick={() => setSlam(null)}
+                onClick={applySlamReset}
                 className="mt-3 w-full text-center text-sm text-zinc-500 hover:text-zinc-300"
               >
-                {en ? "Keep playing" : "Seguir jugando"}
+                {en ? "Close" : "Cerrar"}
               </button>
             </div>
           </div>

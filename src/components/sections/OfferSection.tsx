@@ -1,20 +1,20 @@
 import { Link } from "react-router-dom";
-import { CircleDollarSign, FileInput, LayoutDashboard, Truck } from "lucide-react";
+import { CircleDollarSign, FileInput, LayoutDashboard } from "lucide-react";
 import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
 
 /**
  * Product proof: the shop app. Board stays here, not in the hero.
- * Absorbs the old /systems pillars + money path.
+ * One story: proof → how a job runs (intake → board → money).
  */
 const OfferSection = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
 
-  const pillars = en
+  const steps = en
     ? [
         {
-          title: "Front door",
+          title: "Job intake",
           body: "Clients book without phone tag. English and Spanish intake that lands as a real job.",
           Icon: FileInput,
         },
@@ -31,7 +31,7 @@ const OfferSection = () => {
       ]
     : [
         {
-          title: "Puerta de entrada",
+          title: "Captación de trabajos",
           body: "Los clientes agendan sin el teléfono. Captación en inglés y español que llega como trabajo real.",
           Icon: FileInput,
         },
@@ -45,20 +45,6 @@ const OfferSection = () => {
           body: "Cotizado, listo, cobrado. Ve lo que sigue abierto antes de que se escape la semana.",
           Icon: CircleDollarSign,
         },
-      ];
-
-  const path = en
-    ? [
-        { title: "Lead hits", Icon: FileInput },
-        { title: "On your board", Icon: LayoutDashboard },
-        { title: "Crew moves", Icon: Truck },
-        { title: "Cash closes", Icon: CircleDollarSign },
-      ]
-    : [
-        { title: "Llega el pedido", Icon: FileInput },
-        { title: "En su tablero", Icon: LayoutDashboard },
-        { title: "La cuadrilla", Icon: Truck },
-        { title: "Se cobra", Icon: CircleDollarSign },
       ];
 
   return (
@@ -103,34 +89,35 @@ const OfferSection = () => {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
-          {pillars.map(({ title, body, Icon }) => (
-            <article key={title} className="rounded-lg border border-white/15 bg-background/80 p-6">
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-[#10b981]/15 text-[#10b981]">
-                <Icon className="h-5 w-5" aria-hidden />
-              </div>
-              <h3 className="mt-5 font-display text-xl font-black uppercase tracking-normal text-white">
-                {title}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-zinc-300">{body}</p>
-            </article>
-          ))}
+        <div className="mt-16 border-t border-white/10 pt-10">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#10b981]/90">
+            {en ? "How a job runs" : "Cómo corre un trabajo"}
+          </p>
+          <ol className="mt-6 grid gap-6 md:grid-cols-3 md:gap-8">
+            {steps.map(({ title, body, Icon }, i) => (
+              <li key={title} className="relative">
+                {i < steps.length - 1 ? (
+                  <span
+                    className="pointer-events-none absolute left-[calc(100%+0.25rem)] top-5 hidden h-px w-[calc(100%-2rem)] bg-gradient-to-r from-[#10b981]/50 to-transparent md:block"
+                    aria-hidden
+                  />
+                ) : null}
+                <div className="flex items-center gap-3">
+                  <span className="font-mono text-xs font-bold text-[#10b981]/80">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-md bg-[#10b981]/15 text-[#10b981]">
+                    <Icon className="h-5 w-5" aria-hidden />
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-xl font-black uppercase tracking-normal text-white">
+                  {title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-zinc-300">{body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-
-        <ol className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {path.map(({ title, Icon }, i) => (
-            <li
-              key={title}
-              className="flex items-center gap-3 rounded-md border border-white/10 bg-white/[0.03] px-4 py-3"
-            >
-              <span className="font-mono text-xs font-bold text-[#10b981]/70">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <Icon className="h-4 w-4 shrink-0 text-[#10b981]" aria-hidden />
-              <span className="text-sm font-semibold text-zinc-200">{title}</span>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );

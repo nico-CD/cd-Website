@@ -5,28 +5,30 @@ import SEOManager from "@/components/SEOManager";
 import { useTranslation } from "@/components/LanguageProvider";
 import { motion } from "framer-motion";
 import { InlineWidget } from "react-calendly";
-import { DEMO_HUB_URL } from "@/data/trades";
 import { CALL_COVERS } from "@/data/callCovers";
 
 /** Close page: promise + calendly. Call covers live here. */
 const Book = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
-  const [calendlyHeight, setCalendlyHeight] = useState(700);
+  const [calendlyHeight, setCalendlyHeight] = useState(630);
   const covers = CALL_COVERS[en ? "en" : "es"];
 
   useEffect(() => {
     const syncHeight = () => {
-      setCalendlyHeight(window.innerWidth < 640 ? 980 : window.innerWidth < 768 ? 820 : 700);
+      // Tight to Calendly month picker so the iframe does not pad black under the widget.
+      setCalendlyHeight(window.innerWidth < 640 ? 720 : window.innerWidth < 768 ? 680 : 630);
     };
     syncHeight();
     window.addEventListener("resize", syncHeight);
     return () => window.removeEventListener("resize", syncHeight);
   }, []);
 
-  const bookLine = en
-    ? "Fifteen minutes. Shop app made for you. No pitch deck."
-    : "Quince minutos. App de taller hecha para usted. Sin presentación de ventas.";
+  const bookLead = en
+    ? "Fifteen minutes. Shop app made for you."
+    : "Quince minutos. App de taller hecha para usted.";
+  const bookPitch = en ? "No pitch deck." : "Sin presentación de ventas.";
+  const bookLine = `${bookLead} ${bookPitch}`;
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">
@@ -79,7 +81,8 @@ const Book = () => {
               )}
             </h1>
             <p className="mt-5 max-w-md text-lg font-medium leading-relaxed text-zinc-300">
-              {bookLine}
+              <span className="block">{bookLead}</span>
+              <span className="mt-1 block text-zinc-400">{bookPitch}</span>
             </p>
 
             <ul className="mt-10 space-y-3">
@@ -105,7 +108,7 @@ const Book = () => {
             transition={{ duration: 0.6, delay: 0.08 }}
             className="relative"
           >
-            <div className="overflow-hidden rounded-xl border border-white/10 bg-[#09090b] leading-[0] shadow-[0_24px_60px_-28px_rgba(16,185,129,0.35)] [&_iframe]:block">
+            <div className="overflow-hidden rounded-xl border border-white/10 bg-white leading-[0] shadow-[0_24px_60px_-28px_rgba(16,185,129,0.35)] [&_iframe]:block">
               <InlineWidget
                 url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang}`}
                 styles={{
@@ -116,26 +119,15 @@ const Book = () => {
                   overflow: "hidden",
                 }}
                 pageSettings={{
-                  backgroundColor: "09090b",
+                  backgroundColor: "ffffff",
                   hideEventTypeDetails: true,
                   hideLandingPageDetails: true,
                   primaryColor: "10b981",
-                  textColor: "ffffff",
+                  textColor: "1a1a1a",
                 }}
               />
             </div>
 
-            <p className="mt-6 text-center text-sm text-zinc-400 lg:text-left">
-              {en ? "Not ready?" : "¿No está listo?"}{" "}
-              <a
-                href={DEMO_HUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline"
-              >
-                {en ? "Try a demo first" : "Pruebe un demo primero"}
-              </a>
-            </p>
           </motion.div>
         </div>
       </main>
