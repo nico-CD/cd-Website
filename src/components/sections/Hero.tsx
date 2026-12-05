@@ -11,11 +11,25 @@ const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stress
 const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
 const ROTATE_MS = 3500;
 
+const ROW_EN = [
+  { tag: "HVAC", status: "Queued", tone: "text-amber-300" },
+  { tag: "Waste", status: "Out", tone: "text-sky-300" },
+  { tag: "GC", status: "On site", tone: "text-emerald-300" },
+] as const;
+
+const ROW_ES = [
+  { tag: "HVAC", status: "En cola", tone: "text-amber-300" },
+  { tag: "Residuos", status: "En ruta", tone: "text-sky-300" },
+  { tag: "GC", status: "En sitio", tone: "text-emerald-300" },
+] as const;
+
 const Hero = (_props: HeroProps) => {
   const { lang } = useTranslation();
   const en = lang === "en";
   const pains = en ? PAIN_EN : PAIN_ES;
+  const rows = en ? ROW_EN : ROW_ES;
   const [index, setIndex] = useState(0);
+  const [activeRow, setActiveRow] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -37,44 +51,51 @@ const Hero = (_props: HeroProps) => {
     return () => window.clearInterval(id);
   }, [reduceMotion, pains.length]);
 
+  useEffect(() => {
+    if (reduceMotion) {
+      setActiveRow(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setActiveRow((prev) => (prev + 1) % rows.length);
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [reduceMotion, rows.length]);
+
   const longestPain = pains.reduce((a, b) => (a.length >= b.length ? a : b), pains[0]);
 
   return (
-    <section className="relative isolate flex min-h-[92vh] flex-col overflow-hidden bg-[#07090c]">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07090c] md:min-h-[92vh]">
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 65% at 78% 38%, rgba(16,185,129,0.18) 0%, transparent 55%), radial-gradient(ellipse 45% 40% at 12% 85%, rgba(39,52,68,0.5) 0%, transparent 50%), linear-gradient(155deg, #0a0d11 0%, #121820 42%, #0b1016 100%)",
+            "radial-gradient(ellipse 55% 70% at 85% 45%, rgba(16,185,129,0.22) 0%, transparent 58%), radial-gradient(ellipse 40% 45% at 8% 70%, rgba(39,52,68,0.55) 0%, transparent 50%), linear-gradient(155deg, #0a0d11 0%, #121820 42%, #0b1016 100%)",
         }}
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.2] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
         }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#07090c] to-transparent"
-        aria-hidden
-      />
 
-      <div className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-end px-6 pb-16 pt-32 text-left md:pb-24 md:pt-36">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-6 pb-14 pt-24 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-12 md:pb-16 md:pt-28 lg:gap-16">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="max-w-3xl"
+          className="max-w-2xl"
         >
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
               className={`relative block font-black tracking-normal text-white ${
                 en
-                  ? "text-[clamp(1.85rem,7vw,4.5rem)] sm:text-5xl lg:text-7xl"
-                  : "text-[clamp(1.55rem,5.8vw,3.25rem)] sm:text-4xl lg:text-5xl"
+                  ? "text-[clamp(1.85rem,6.5vw,4.25rem)] sm:text-5xl lg:text-6xl xl:text-7xl"
+                  : "text-[clamp(1.55rem,5.5vw,3.1rem)] sm:text-4xl lg:text-5xl"
               }`}
               aria-live="polite"
             >
@@ -101,8 +122,8 @@ const Hero = (_props: HeroProps) => {
             <span
               className={`mt-3 block font-black tracking-normal text-[#10b981] ${
                 en
-                  ? "text-[clamp(1.55rem,6.2vw,3.5rem)] sm:text-4xl lg:text-6xl"
-                  : "text-[clamp(1.4rem,5.2vw,2.75rem)] sm:text-3xl lg:text-5xl"
+                  ? "text-[clamp(1.55rem,5.8vw,3.25rem)] sm:text-4xl lg:text-5xl xl:text-6xl"
+                  : "text-[clamp(1.4rem,5vw,2.6rem)] sm:text-3xl lg:text-4xl xl:text-5xl"
               }`}
             >
               {en ? "We got your back." : "Aquí estamos."}
@@ -110,7 +131,7 @@ const Hero = (_props: HeroProps) => {
           </h1>
 
           <p
-            className={`mt-8 max-w-xl font-medium leading-snug text-zinc-200 md:mt-10 ${
+            className={`mt-7 max-w-xl font-medium leading-snug text-zinc-200 md:mt-8 ${
               en ? "text-lg md:text-xl" : "text-base md:text-lg"
             }`}
           >
@@ -132,6 +153,62 @@ const Hero = (_props: HeroProps) => {
             >
               {en ? "Try a demo" : "Pruebe un demo"}
             </a>
+          </div>
+        </motion.div>
+
+        {/* Right-side weight: phone board silhouette (not the Offer BoardProof) */}
+        <motion.div
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.75, delay: 0.12 }}
+          className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-none md:justify-self-end"
+          aria-hidden
+        >
+          <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/15 blur-3xl md:-inset-12" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c1118]/90 shadow-[0_30px_80px_-30px_rgba(16,185,129,0.45)] backdrop-blur-md">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                {en ? "Owner board" : "Tablero"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+                {en ? "Open" : "Abierto"}
+              </span>
+            </div>
+            <ul className="space-y-2.5 p-4">
+              {rows.map((row, i) => {
+                const on = activeRow === i;
+                return (
+                  <li
+                    key={row.tag}
+                    className={`rounded-lg border px-3.5 py-3 transition-all duration-500 ${
+                      on
+                        ? "border-[#10b981]/50 bg-[#10b981]/10 shadow-[0_0_24px_-8px_rgba(16,185,129,0.55)]"
+                        : "border-white/10 bg-white/[0.03]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-sm font-bold text-zinc-100">{row.tag}</span>
+                      <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${row.tone}`}>
+                        {row.status}
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className={`h-full rounded-full bg-[#10b981] transition-all duration-700 ${
+                          on ? "w-[72%]" : i < activeRow ? "w-full" : "w-[28%]"
+                        }`}
+                      />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            <div className="border-t border-white/10 px-4 py-3">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-500">
+                {en ? "Jobs stay on one board" : "Trabajos en un tablero"}
+              </p>
+            </div>
           </div>
         </motion.div>
       </div>
