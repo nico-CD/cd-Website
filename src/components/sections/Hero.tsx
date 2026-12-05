@@ -11,25 +11,83 @@ const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stress
 const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
 const ROTATE_MS = 3500;
 
-const ROW_EN = [
-  { tag: "HVAC", status: "Queued", tone: "text-amber-300" },
-  { tag: "Waste", status: "Out", tone: "text-sky-300" },
-  { tag: "GC", status: "On site", tone: "text-emerald-300" },
+const METRICS_EN = [
+  { key: "paid", label: "Paid today", value: 2480, tone: "text-[#10b981]", prefix: "$" },
+  { key: "open", label: "Open on the board", value: 1860, tone: "text-amber-300", prefix: "$" },
+  { key: "lost", label: "Lost to slow reply", value: 940, tone: "text-rose-300", prefix: "$" },
 ] as const;
 
-const ROW_ES = [
-  { tag: "HVAC", status: "En cola", tone: "text-amber-300" },
-  { tag: "Residuos", status: "En ruta", tone: "text-sky-300" },
-  { tag: "GC", status: "En sitio", tone: "text-emerald-300" },
+const METRICS_ES = [
+  { key: "paid", label: "Cobrado hoy", value: 2480, tone: "text-[#10b981]", prefix: "$" },
+  { key: "open", label: "Abierto en el tablero", value: 1860, tone: "text-amber-300", prefix: "$" },
+  { key: "lost", label: "Perdido por respuesta lenta", value: 940, tone: "text-rose-300", prefix: "$" },
 ] as const;
+
+function useCountUp(target: number, active: boolean, reduceMotion: boolean) {
+  const [n, setN] = useState(reduceMotion || !active ? target : 0);
+  useEffect(() => {
+    if (reduceMotion || !active) {
+      setN(target);
+      return;
+    }
+    setN(0);
+    const start = performance.now();
+    const dur = 900;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setN(Math.round(target * eased));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target, active, reduceMotion]);
+  return n;
+}
+
+const MetricRow = ({
+  label,
+  value,
+  tone,
+  prefix,
+  active,
+  reduceMotion,
+}: {
+  label: string;
+  value: number;
+  tone: string;
+  prefix: string;
+  active: boolean;
+  reduceMotion: boolean;
+}) => {
+  const n = useCountUp(value, active, reduceMotion);
+  return (
+    <li
+      className={`rounded-lg border px-3.5 py-3.5 transition-all duration-500 ${
+        active
+          ? "border-[#10b981]/55 bg-[#10b981]/10 shadow-[0_0_28px_-8px_rgba(16,185,129,0.6)]"
+          : "border-white/10 bg-white/[0.03]"
+      }`}
+    >
+      <div className="flex items-end justify-between gap-3">
+        <span className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-300">{label}</span>
+        <span className={`font-mono text-2xl font-black tabular-nums ${tone}`}>
+          {prefix}
+          {n.toLocaleString()}
+        </span>
+      </div>
+    </li>
+  );
+};
 
 const Hero = (_props: HeroProps) => {
   const { lang } = useTranslation();
   const en = lang === "en";
   const pains = en ? PAIN_EN : PAIN_ES;
-  const rows = en ? ROW_EN : ROW_ES;
+  const metrics = en ? METRICS_EN : METRICS_ES;
   const [index, setIndex] = useState(0);
-  const [activeRow, setActiveRow] = useState(0);
+  const [activeMetric, setActiveMetric] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -53,16 +111,18 @@ const Hero = (_props: HeroProps) => {
 
   useEffect(() => {
     if (reduceMotion) {
-      setActiveRow(0);
+      setActiveMetric(0);
       return;
     }
     const id = window.setInterval(() => {
-      setActiveRow((prev) => (prev + 1) % rows.length);
-    }, 2400);
+      setActiveMetric((prev) => (prev + 1) % metrics.length);
+    }, 2600);
     return () => window.clearInterval(id);
-  }, [reduceMotion, rows.length]);
+  }, [reduceMotion, metrics.length]);
 
   const longestPain = pains.reduce((a, b) => (a.length >= b.length ? a : b), pains[0]);
+  const recovered = metrics[0].value;
+  const leaked = metrics[2].value;
 
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07090c] md:min-h-[92vh]">
@@ -156,57 +216,54 @@ const Hero = (_props: HeroProps) => {
           </div>
         </motion.div>
 
-        {/* Right-side weight: phone board silhouette (not the Offer BoardProof) */}
         <motion.div
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.75, delay: 0.12 }}
-          className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-none md:justify-self-end"
+          className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-md md:justify-self-end"
           aria-hidden
         >
-          <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/15 blur-3xl md:-inset-12" />
-          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c1118]/90 shadow-[0_30px_80px_-30px_rgba(16,185,129,0.45)] backdrop-blur-md">
+          <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/20 blur-3xl md:-inset-12" />
+          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c1118]/95 shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)] backdrop-blur-md">
             <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
               <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-                {en ? "Owner board" : "Tablero"}
+                {en ? "Cash on the board" : "Dinero en el tablero"}
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#10b981]" />
-                {en ? "Open" : "Abierto"}
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
+                {en ? "Today" : "Hoy"}
               </span>
             </div>
+
+            <div className="border-b border-white/10 px-4 py-5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
+                {en ? "Net kept vs leaked" : "Neto vs perdido"}
+              </p>
+              <p className="mt-1 font-display text-4xl font-black tabular-nums text-white md:text-5xl">
+                ${(recovered - leaked).toLocaleString()}
+              </p>
+              <p className="mt-1 text-sm font-medium text-zinc-400">
+                {en ? "What stays in the till when the board runs the shop." : "Lo que queda en caja cuando el tablero corre el taller."}
+              </p>
+            </div>
+
             <ul className="space-y-2.5 p-4">
-              {rows.map((row, i) => {
-                const on = activeRow === i;
-                return (
-                  <li
-                    key={row.tag}
-                    className={`rounded-lg border px-3.5 py-3 transition-all duration-500 ${
-                      on
-                        ? "border-[#10b981]/50 bg-[#10b981]/10 shadow-[0_0_24px_-8px_rgba(16,185,129,0.55)]"
-                        : "border-white/10 bg-white/[0.03]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm font-bold text-zinc-100">{row.tag}</span>
-                      <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${row.tone}`}>
-                        {row.status}
-                      </span>
-                    </div>
-                    <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/10">
-                      <div
-                        className={`h-full rounded-full bg-[#10b981] transition-all duration-700 ${
-                          on ? "w-[72%]" : i < activeRow ? "w-full" : "w-[28%]"
-                        }`}
-                      />
-                    </div>
-                  </li>
-                );
-              })}
+              {metrics.map((m, i) => (
+                <MetricRow
+                  key={m.key}
+                  label={m.label}
+                  value={m.value}
+                  tone={m.tone}
+                  prefix={m.prefix}
+                  active={reduceMotion ? i === 0 : activeMetric === i}
+                  reduceMotion={reduceMotion}
+                />
+              ))}
             </ul>
+
             <div className="border-t border-white/10 px-4 py-3">
               <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-                {en ? "Jobs stay on one board" : "Trabajos en un tablero"}
+                {en ? "Slow replies empty the pocket." : "Las respuestas lentas vacían el bolsillo."}
               </p>
             </div>
           </div>

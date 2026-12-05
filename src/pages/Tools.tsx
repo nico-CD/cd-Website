@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { Calculator, CircleDollarSign, Clock3 } from "lucide-react";
+import { Calculator, CircleDollarSign, Clock3, Timer } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
@@ -11,8 +11,9 @@ import {
   formatMoney,
   jobPriceFromMargin,
   missedJobCost,
+  responseTimeLeakage,
 } from "@/utils/toolsMath";
-type ToolId = "capacity" | "missed" | "price";
+type ToolId = "capacity" | "missed" | "price" | "reply";
 
 function Field({
   id,
@@ -127,6 +128,9 @@ const Tools = () => {
   const [materials, setMaterials] = useState(150);
   const [overhead, setOverhead] = useState(75);
   const [margin, setMargin] = useState(20);
+  const [leadsDay, setLeadsDay] = useState(6);
+  const [loseRate, setLoseRate] = useState(25);
+  const [replyTicket, setReplyTicket] = useState(450);
 
   const capacity = useMemo(() => {
     const hours = calculateAnnualReclaimedHours(people, hoursWk);
@@ -152,6 +156,11 @@ const Tools = () => {
     [workers, jobHours, pay, materials, overhead, margin],
   );
 
+  const replyLeak = useMemo(
+    () => responseTimeLeakage(leadsDay, replyTicket, loseRate),
+    [leadsDay, replyTicket, loseRate],
+  );
+
   const bookLabel = en ? "Book a call" : "Agende su llamada";
   const disclaimer = en
     ? "Planning estimates only. Not financial, tax, or legal advice."
@@ -160,11 +169,13 @@ const Tools = () => {
   const tabs: { id: ToolId; label: string; Icon: typeof Clock3 }[] = en
     ? [
         { id: "missed", label: "Missed jobs", Icon: CircleDollarSign },
+        { id: "reply", label: "Slow replies", Icon: Timer },
         { id: "capacity", label: "Capacity back", Icon: Clock3 },
         { id: "price", label: "Job price", Icon: Calculator },
       ]
     : [
         { id: "missed", label: "Trabajos perdidos", Icon: CircleDollarSign },
+        { id: "reply", label: "Respuesta lenta", Icon: Timer },
         { id: "capacity", label: "Capacidad", Icon: Clock3 },
         { id: "price", label: "Precio", Icon: Calculator },
       ];
@@ -204,20 +215,20 @@ const Tools = () => {
             <h1 className="font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
               {en ? (
                 <>
-                  <span className="block">See the money</span>
+                  <span className="block">Keep the money</span>
                   <span className="block text-[#10b981]">on the table.</span>
                 </>
               ) : (
                 <>
-                  <span className="block">Vea el dinero</span>
+                  <span className="block">Mantenga el dinero</span>
                   <span className="block text-[#10b981]">en la mesa.</span>
                 </>
               )}
             </h1>
             <p className="mt-6 max-w-2xl text-lg font-medium leading-relaxed text-zinc-200">
               {en
-                ? "See what missed jobs, wasted hours, and thin pricing are costing you. Then book with a real number."
-                : "Vea cuánto le cuestan los trabajos perdidos, las horas tiradas y el precio flojo. Luego agende con un número real."}
+                ? "Missed jobs, lost hours, and slow replies are costing you. Run the numbers, then book the fix."
+                : "Trabajos perdidos, horas tiradas y respuestas lentas le cuestan. Corra los números y agende el arreglo."}
             </p>
           </div>
         </section>
@@ -276,6 +287,47 @@ const Tools = () => {
                     en
                       ? `${formatMoney(missed$.yearly, lang)} a year if nothing changes.`
                       : `${formatMoney(missed$.yearly, lang)} al año si nada cambia.`
+                  }
+                />
+              }
+            />
+          ) : null}
+
+          {active === "reply" ? (
+            <ToolShell
+              {...shellLabels}
+              bookLabel={bookLabel}
+              valueLine={
+                en
+                  ? "When first reply drifts past a minute, a chunk of leads never book. This sizes that leak."
+                  : "Cuando la primera respuesta pasa del minuto, parte de los pedidos no agendan. Esto mide esa fuga."
+              }
+              inputs={
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                  <Field id="leadsDay" label={en ? "Leads / day" : "Pedidos / día"} value={leadsDay} onChange={setLeadsDay} min={1} />
+                  <Field
+                    id="loseRate"
+                    label={en ? "% lost if reply is slow" : "% perdido si responde lento"}
+                    value={loseRate}
+                    onChange={setLoseRate}
+                  />
+                  <Field
+                    id="replyTicket"
+                    label={en ? "Avg ticket $" : "Ticket promedio $"}
+                    value={replyTicket}
+                    onChange={setReplyTicket}
+                    step={10}
+                  />
+                </div>
+              }
+              results={
+                <BigResult
+                  label={en ? "Leak / month" : "Fuga / mes"}
+                  value={formatMoney(replyLeak.monthly, lang)}
+                  hint={
+                    en
+                      ? `${formatMoney(replyLeak.yearly, lang)} a year if first reply keeps dragging.`
+                      : `${formatMoney(replyLeak.yearly, lang)} al año si la primera respuesta sigue tardando.`
                   }
                 />
               }

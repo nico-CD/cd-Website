@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { HardHat, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
 import { TRADE_LINKS, hubTradeUrl } from "@/data/trades";
@@ -24,6 +25,15 @@ const TRADE_ACCENT: Record<string, string> = {
 const VideoGate = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
+  const navigate = useNavigate();
+  const [idea, setIdea] = useState("");
+  const demos = TRADE_LINKS.filter((t) => t.id !== "custom");
+
+  const submitIdea = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = idea.trim();
+    navigate(q ? `/book?trade=custom&note=${encodeURIComponent(q.slice(0, 140))}` : "/book?trade=custom");
+  };
 
   return (
     <section
@@ -34,9 +44,6 @@ const VideoGate = () => {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_55%)]"
         aria-hidden
       />
-      <div className="pointer-events-none absolute -right-10 bottom-[-12%] opacity-[0.06]" aria-hidden>
-        <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-64 w-64 object-contain" decoding="async" />
-      </div>
 
       <motion.div
         className="relative z-10 mx-auto max-w-6xl"
@@ -51,10 +58,10 @@ const VideoGate = () => {
               <span className="block">{en ? "Pick your trade." : "Elija su oficio."}</span>
               <span className="mt-1 block text-[#10b981]">{en ? "Try a shop app." : "Pruebe una app."}</span>
             </h2>
-            <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
+            <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "We've built for these trades. Don't see yours? Reach out. We make it happen."
-                : "Ya construimos para estos oficios. ¿No ve el suyo? Escribanos. Lo hacemos realidad."}
+                ? "Don't see yours? Reach out. We make it custom."
+                : "¿No ve el suyo? Escribanos. Lo hacemos a medida."}
             </p>
             <div className="mt-9">
               <Link
@@ -66,32 +73,21 @@ const VideoGate = () => {
             </div>
           </div>
 
-          <div>
+          <div className="space-y-4">
             <ul className="grid grid-cols-2 gap-4 sm:gap-5">
-              {TRADE_LINKS.map((trade) => {
+              {demos.map((trade) => {
                 const label = en ? trade.labelEn : trade.labelEs;
-                const isCustom = trade.id === "custom";
                 const Icon = TRADE_ICONS[trade.id] ?? Wrench;
                 const accent = TRADE_ACCENT[trade.id] ?? "";
                 return (
-                  <li key={trade.id} className={isCustom ? "col-span-2" : undefined}>
+                  <li key={trade.id}>
                     <a
                       href={hubTradeUrl(trade.hubTrade)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group flex min-h-[88px] items-center gap-3.5 rounded-lg border px-4 py-5 text-left transition-all duration-200 hover:-translate-y-1 sm:min-h-[96px] sm:gap-4 sm:px-5 ${accent} ${
-                        isCustom
-                          ? "border-[#10b981]/50 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] text-zinc-50"
-                          : "border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] text-zinc-50 hover:bg-[#10b981]/10"
-                      }`}
+                      className={`group flex min-h-[88px] items-center gap-3.5 rounded-lg border border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] px-4 py-5 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:bg-[#10b981]/10 sm:min-h-[96px] sm:gap-4 sm:px-5 ${accent}`}
                     >
-                      <span
-                        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border transition-colors ${
-                          isCustom
-                            ? "border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]"
-                            : "border-white/15 bg-black/40 text-[#10b981] group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15"
-                        }`}
-                      >
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-[#10b981] transition-colors group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15">
                         <Icon className="h-6 w-6" aria-hidden />
                       </span>
                       <span className="text-base font-bold tracking-wide sm:text-lg">{label}</span>
@@ -100,6 +96,46 @@ const VideoGate = () => {
                 );
               })}
             </ul>
+
+            <form
+              onSubmit={submitIdea}
+              className="rounded-lg border border-[#10b981]/45 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] p-4 sm:p-5"
+            >
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]">
+                  <Wrench className="h-5 w-5" aria-hidden />
+                </span>
+                <div>
+                  <p className="text-base font-bold text-zinc-50">
+                    {en ? "Custom shop app" : "App a medida"}
+                  </p>
+                  <p className="text-sm text-zinc-300">
+                    {en
+                      ? "Drop your trade. Book a call. We map it."
+                      : "Diganos su oficio. Agende. Lo mapeamos."}
+                  </p>
+                </div>
+              </div>
+              <label htmlFor="custom-trade-idea" className="sr-only">
+                {en ? "Your trade or specialty" : "Su oficio o especialidad"}
+              </label>
+              <input
+                id="custom-trade-idea"
+                value={idea}
+                onChange={(e) => setIdea(e.target.value)}
+                placeholder={en ? "Towing, beauty, roofing…" : "Grúas, belleza, techos…"}
+                className="mt-4 w-full rounded-md border border-white/20 bg-black/40 px-4 py-3 text-base text-white placeholder:text-zinc-500 outline-none focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/35"
+              />
+              <button
+                type="submit"
+                className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#10b981] px-5 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672]"
+              >
+                {en ? "Book a call — 15-min map + demo path" : "Agende — mapa de 15 min + demo"}
+              </button>
+              <p className="mt-2 text-center text-xs font-medium text-[#86efac]">
+                {en ? "Candy for showing up: a clear build path, not a pitch deck." : "Premio por aparecer: un camino claro, no un pitch."}
+              </p>
+            </form>
           </div>
         </div>
       </motion.div>

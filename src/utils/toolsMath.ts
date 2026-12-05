@@ -33,6 +33,20 @@ export function jobPriceFromMargin(input: {
   return { labor, cost, price, profit, markupPct, marginPct: margin * 100 };
 }
 
+/** Lost revenue when first reply drifts past a target minute window. */
+export function responseTimeLeakage(
+  leadsPerDay: number,
+  avgTicket: number,
+  loseRatePct: number,
+) {
+  const daily = leadsPerDay * (loseRatePct / 100) * avgTicket;
+  return {
+    daily,
+    monthly: daily * 30,
+    yearly: daily * 365,
+  };
+}
+
 export function formatMoney(n: number, lang: "en" | "es" = "en") {
   return new Intl.NumberFormat(lang === "es" ? "es-US" : "en-US", {
     style: "currency",
