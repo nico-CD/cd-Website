@@ -31,8 +31,8 @@ const VideoGate = () => {
               </h2>
               <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
                 {en
-                  ? "See a live shop app for your trade. Front door + crew dashboard. Jobs move to paid."
-                  : "Vea una app de taller en vivo para su oficio. Frente + tablero del equipo. Los trabajos llegan a pagado."}
+                  ? "See a live shop app for your trade. The site takes requests. The phone board runs the work."
+                  : "Vea una app de taller en vivo para su oficio. El sitio toma pedidos. El tablero en el teléfono corre el trabajo."}
               </p>
               <div className="mt-8">
                 <Link

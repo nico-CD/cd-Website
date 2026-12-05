@@ -1,7 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
-import { BullArc } from "@/components/sections/BullArc";
 
 interface HeroProps {
   onContactClick?: () => void;
@@ -12,21 +11,38 @@ const Hero = (_props: HeroProps) => {
   const en = lang === "en";
 
   return (
-    <section className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden bg-background px-6 pb-16 pt-32 transition-colors duration-300 md:pb-24 md:pt-36">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_25%,rgba(16,185,129,0.14),transparent_50%),radial-gradient(ellipse_at_90%_55%,rgba(16,185,129,0.08),transparent_45%),linear-gradient(to_bottom,transparent_40%,hsl(240_5.9%_3.5%)_100%)]" />
+    <section className="relative isolate flex min-h-[92vh] flex-col overflow-hidden bg-background">
+      <img
+        src="/main-hero.jpg"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-[center_40%]"
+        decoding="async"
+        fetchPriority="high"
+      />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(105deg,rgba(5,8,12,0.92)_0%,rgba(5,8,12,0.72)_42%,rgba(5,8,12,0.35)_72%,rgba(5,8,12,0.2)_100%),linear-gradient(180deg,rgba(5,8,12,0.45)_0%,transparent_38%,rgba(5,8,12,0.88)_100%)]"
+        aria-hidden
+      />
+      <img
+        src="/bull_PNGs/vect.bull.svg"
+        alt=""
+        className="pointer-events-none absolute -right-8 bottom-8 h-40 w-40 opacity-[0.12] md:right-10 md:bottom-12 md:h-56 md:w-56"
+        decoding="async"
+        aria-hidden
+      />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <div className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-end px-6 pb-16 pt-32 md:pb-24 md:pt-36">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65 }}
-          className="flex flex-col items-center text-center lg:items-start lg:text-left"
+          transition={{ duration: 0.7 }}
+          className="max-w-3xl"
         >
           <p className="font-display text-xl font-black uppercase tracking-[0.12em] text-white sm:text-2xl md:text-3xl">
             Carrillo Dynamics
           </p>
 
-          <h1 className="mt-5 w-full max-w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
+          <h1 className="mt-5 w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
               className={`block font-black tracking-normal text-white ${
                 en
@@ -48,32 +64,23 @@ const Hero = (_props: HeroProps) => {
           </h1>
 
           <p
-            className={`mt-5 max-w-lg font-medium leading-snug text-zinc-300 md:mt-6 ${
+            className={`mt-5 max-w-xl font-medium leading-snug text-zinc-200 md:mt-6 ${
               en ? "text-lg md:text-xl" : "text-base md:text-lg"
             }`}
           >
             {en
-              ? "Front door + owner board. Jobs move to paid. Money made. Time saved."
-              : "Frente + tablero del dueño. Trabajos a pagado. Dinero ganado. Tiempo ahorrado."}
+              ? "We build the site customers use to request work, and the phone board you use to run the shop."
+              : "Armamos el sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller."}
           </p>
 
-          <div className="mt-6 flex w-full max-w-md flex-col items-stretch sm:mt-8 lg:max-w-none">
+          <div className="mt-8 flex w-full max-w-md flex-col items-stretch">
             <Link
               to="/book"
-              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
+              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 shadow-[0_12px_40px_rgba(16,185,129,0.28)] transition-colors hover:bg-[#0ea672]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
           </div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.75, delay: 0.1 }}
-          className="min-w-0"
-        >
-          <BullArc />
         </motion.div>
       </div>
     </section>

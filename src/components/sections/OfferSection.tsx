@@ -3,7 +3,7 @@ import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
 
 /**
- * Product proof: the shop app. Jobs paid is the outcome.
+ * Product proof: the shop app. Board stays here, not in the hero.
  */
 const OfferSection = () => {
   const { lang } = useTranslation();
@@ -31,8 +31,8 @@ const OfferSection = () => {
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
-                ? "Jobs land here. Work status updated. Invoices paid. English and Spanish."
-                : "Aquí caen los trabajos. El estado del trabajo se actualiza. Facturas pagadas. Inglés y español."}
+                ? "The site takes the request. The phone board keeps every job straight. English and Spanish."
+                : "El sitio toma el pedido. El tablero en el teléfono mantiene cada trabajo en orden. Inglés y español."}
             </p>
 
             <ul className="mt-8 space-y-4 text-sm leading-relaxed text-zinc-300 md:text-base">
@@ -40,12 +40,12 @@ const OfferSection = () => {
                 ? [
                     "One shop app instead of texts and screenshots",
                     "Every open job in one owner view",
-                    "Jobs paid on the same screen",
+                    "Status stays current on the same screen",
                   ]
                 : [
                     "Una app en vez de textos y capturas",
                     "Cada trabajo abierto en una sola vista",
-                    "Trabajos pagados en la misma pantalla",
+                    "El estado se actualiza en la misma pantalla",
                   ]
               ).map((line) => (
                 <li key={line} className="flex gap-3">

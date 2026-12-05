@@ -53,7 +53,7 @@ const Start = () => {
           bookTitleLead: "Book your",
           bookTitleAccent: "15-min call",
           bookBody:
-            "We'll map the bottlenecks and lock your shop-app baseline: front door to owner dashboard to money in your pocket. Most go live in 7-14 days.",
+            "We'll map the bottlenecks and lock your shop-app baseline: the site customers use, and the phone board you use to run the shop. Most go live in 7-14 days.",
           langToggle: "ES",
         }
       : {
@@ -69,7 +69,7 @@ const Start = () => {
           bookTitleLead: "Agende su",
           bookTitleAccent: "llamada de 15 min",
           bookBody:
-            "Vemos los cuellos de botella y fijamos la base de su app de taller: frente, tablero del dueño y dinero en su bolsillo. La mayoría sale en 7-14 días.",
+            "Vemos los cuellos de botella y fijamos la base de su app de taller: el sitio donde el cliente pide, y el tablero en el teléfono con el que usted corre el taller. La mayoría sale en 7-14 días.",
           langToggle: "EN",
         };
 

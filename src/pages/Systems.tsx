@@ -47,13 +47,13 @@ const Systems = () => {
         { n: "1", title: "Lead hits", body: "Day or night, your shop app is on.", Icon: FileInput },
         { n: "2", title: "On your board", body: "One view and clear next move.", Icon: LayoutDashboard },
         { n: "3", title: "Crew moves", body: "Queued, out, on site, done.", Icon: Truck },
-        { n: "4", title: "Shows paid", body: "Cash closes on the same board.", Icon: CircleDollarSign },
+        { n: "4", title: "Marked done", body: "Job closes on the same board.", Icon: CircleDollarSign },
       ]
     : [
         { n: "1", title: "Llega el pedido", body: "Día o noche, su app de taller está encendida.", Icon: FileInput },
         { n: "2", title: "En su tablero", body: "Una vista y el siguiente paso claro.", Icon: LayoutDashboard },
         { n: "3", title: "La cuadrilla", body: "En cola, en ruta, en sitio, listo.", Icon: Truck },
-        { n: "4", title: "Se ve pagado", body: "El cobro cierra en el tablero.", Icon: CircleDollarSign },
+        { n: "4", title: "Queda cerrado", body: "El trabajo cierra en el mismo tablero.", Icon: CircleDollarSign },
       ];
 
   const deliverables = CALL_COVERS[en ? "en" : "es"];
@@ -64,8 +64,8 @@ const Systems = () => {
         title={en ? "What you get" : "Qué obtiene"}
         description={
           en
-            ? "Your shop. One shop app. Online intake to owner board to paid. Time saved. Money made."
-            : "Su taller. Una app de taller. Captación online al tablero al cobro. Tiempo ahorrado. Dinero ganado."
+            ? "Your shop. One shop app. The site customers use to request work, and the phone board you use to run the shop."
+            : "Su taller. Una app de taller. El sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller."
         }
       />
       <Navbar />
@@ -83,8 +83,8 @@ const Systems = () => {
               </h1>
               <p className="mt-7 max-w-xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
                 {en
-                  ? "Jobs land here. Work status updated. Invoices paid."
-                  : "Aquí caen los trabajos. El estado del trabajo se actualiza. Facturas pagadas."}
+                  ? "We build the site customers use to request work, and the phone board you use to run the shop."
+                  : "Armamos el sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller."}
               </p>
             </div>
             <div className="min-w-0">

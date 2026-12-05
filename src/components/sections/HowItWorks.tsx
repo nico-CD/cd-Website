@@ -12,7 +12,7 @@ const HowItWorks = () => {
         {
           n: "1",
           title: "Try a demo",
-          description: "Open a live shop app for your trade. Watch jobs move to paid.",
+          description: "Open a live shop app for your trade. See the site and the phone board.",
         },
         {
           n: "2",
@@ -22,14 +22,14 @@ const HowItWorks = () => {
         {
           n: "3",
           title: "We build your app",
-          description: "Money made. Time saved. Jobs paid. You run the shop.",
+          description: "Site plus phone board under your name. You run the shop.",
         },
       ]
     : [
         {
           n: "1",
           title: "Pruebe un demo",
-          description: "Abra una app de taller en vivo. Vea los trabajos llegar a pagado.",
+          description: "Abra una app de taller en vivo. Vea el sitio y el tablero en el teléfono.",
         },
         {
           n: "2",
@@ -39,7 +39,7 @@ const HowItWorks = () => {
         {
           n: "3",
           title: "Construimos su app",
-          description: "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Usted lleva el taller.",
+          description: "Sitio y tablero en el teléfono con su nombre. Usted lleva el taller.",
         },
       ];
 

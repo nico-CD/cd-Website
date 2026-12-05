@@ -12,7 +12,7 @@ const Navbar = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between gap-3 border-b border-border bg-background/95 px-4 py-4 backdrop-blur-sm transition-all duration-300 sm:px-6 sm:py-5 md:px-8"
+      className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between gap-3 border-b border-white/10 bg-black/55 px-4 py-4 backdrop-blur-xl transition-all duration-300 sm:px-6 sm:py-5 md:px-8"
     >
       <Link to="/" className="group flex min-w-0 cursor-pointer items-center gap-2 sm:gap-4">
         <div className="relative h-9 w-9 shrink-0 overflow-hidden sm:h-10 sm:w-10">

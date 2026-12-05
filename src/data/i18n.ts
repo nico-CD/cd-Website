@@ -119,7 +119,7 @@ export const i18nData: Record<Language, I18nContent> = {
         },
         hero: {
             title: "Stop losing clients to",
-            subtitle: "Money made. Time saved. Jobs paid.",
+            subtitle: "The site customers use to request work, and the phone board you use to run the shop.",
             cta: "Book a call",
             audit: "Book a call",
             badge1: "TRUSTED LOCALLY",

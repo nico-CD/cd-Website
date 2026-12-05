@@ -4,9 +4,9 @@ const StructuredData = () => {
     const { lang } = useTranslation();
 
     const descriptionEn =
-        "Losing jobs? We got your back. Money made. Time saved. Jobs paid. Book a call. English and Spanish.";
+        "Losing jobs? We build the shop app: the site customers use to request work, and the phone board you use to run the shop. Book a call. English and Spanish.";
     const descriptionEs =
-        "¿Trabajos perdidos? Cuente con nosotros. Dinero ganado. Tiempo ahorrado. Trabajos pagados. Agende su llamada. Inglés y español.";
+        "¿Trabajos perdidos? Armamos la app del taller: el sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller. Agende su llamada. Inglés y español.";
 
     const websiteSchema = {
         "@context": "https://schema.org",
@@ -83,7 +83,7 @@ const StructuredData = () => {
                 "name": "What does Carrillo Dynamics do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Carrillo Dynamics engineers shop apps for local service businesses: intake to owner board, not slide decks. Book a 15-minute call to map the baseline for your trade.",
+                    "text": "Carrillo Dynamics builds shop apps for local service businesses: the site customers use to request work, and the phone board owners use to run the shop. Book a 15-minute call to map the baseline for your trade.",
                 },
             },
             {
