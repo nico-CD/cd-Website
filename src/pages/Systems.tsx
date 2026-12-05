@@ -81,10 +81,7 @@ const Systems = () => {
             aria-hidden
           />
           <div className="relative mx-auto max-w-6xl">
-            <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#10b981]">
-              {en ? "Operator map" : "Mapa del operador"}
-            </p>
-            <h1 className="mt-4 max-w-4xl font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
+            <h1 className="max-w-4xl font-display text-5xl font-black uppercase leading-[1.05] tracking-normal md:text-7xl">
               <span className="block">{en ? "What you run." : "Lo que usted corre."}</span>
               <span className="block text-[#10b981]">{en ? "What we build." : "Lo que armamos."}</span>
             </h1>

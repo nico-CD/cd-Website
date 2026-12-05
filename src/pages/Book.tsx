@@ -9,7 +9,7 @@ import { InlineWidget } from "react-calendly";
 import { DEMO_HUB_URL } from "@/data/trades";
 import { CALL_COVERS } from "@/data/callCovers";
 
-/** Close page only: short promise → calendly. Full call covers live on /systems. */
+/** Close page: promise + calendly. Full call covers live on /systems. */
 const Book = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
@@ -18,7 +18,7 @@ const Book = () => {
 
   useEffect(() => {
     const syncHeight = () => {
-      setCalendlyHeight(window.innerWidth < 640 ? 920 : window.innerWidth < 768 ? 780 : 655);
+      setCalendlyHeight(window.innerWidth < 640 ? 980 : window.innerWidth < 768 ? 820 : 720);
     };
     syncHeight();
     window.addEventListener("resize", syncHeight);
@@ -40,70 +40,125 @@ const Book = () => {
       <main
         id="main"
         tabIndex={-1}
-        className="relative flex min-h-screen flex-col items-center overflow-hidden bg-background px-4 pb-24 pt-28 sm:px-6"
+        className="relative overflow-hidden bg-background pb-20 pt-24 sm:pt-28"
       >
-        <div className="pointer-events-none absolute left-1/2 top-24 h-72 w-[36rem] -translate-x-1/2 rounded-full bg-[#10b981]/12 blur-[100px]" />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 50% 40% at 50% 0%, rgba(16,185,129,0.18), transparent 55%), radial-gradient(ellipse 35% 50% at 100% 30%, rgba(16,185,129,0.08), transparent 50%), linear-gradient(180deg, #07090c 0%, #0a0d11 40%, #07090c 100%)",
+          }}
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-0 opacity-[0.12] mix-blend-overlay"
+          style={{
+            backgroundImage:
+              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+          }}
+          aria-hidden
+        />
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="relative z-10 mx-auto mb-8 w-full max-w-4xl px-2 text-center"
-        >
-          <h1 className="font-display text-5xl font-black uppercase leading-[1.05] tracking-normal text-foreground sm:text-6xl md:text-7xl">
-            {en ? "Book your" : "Agende su"}{" "}
-            <span className="text-[#10b981]">{en ? "15-min call" : "llamada de 15 min"}</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
-            {bookLine}
-          </p>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base">
-            {en ? "On the call we cover:" : "En la llamada cubrimos:"}{" "}
-            {covers.map((c) => c.title.replace(/\.$/, "")).join(" · ")}.
-          </p>
-          <p className="mt-2 text-sm text-zinc-500">
-            <Link to="/systems" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
-              {en ? "See what you get" : "Vea qué obtiene"}
-            </Link>
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="relative z-10 w-full max-w-4xl border border-[#27272A] bg-[#09090b] leading-[0] [&_iframe]:block"
-        >
-          <InlineWidget
-            url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang}`}
-            styles={{
-              height: `${calendlyHeight}px`,
-              minWidth: "100%",
-              width: "100%",
-              border: "none",
-              overflow: "hidden",
-            }}
-            pageSettings={{
-              backgroundColor: "09090b",
-              hideEventTypeDetails: true,
-              hideLandingPageDetails: true,
-              primaryColor: "10b981",
-              textColor: "ffffff",
-            }}
-          />
-        </motion.div>
-
-        <p className="relative z-10 mt-8 text-center text-base text-zinc-400">
-          {en ? "Not ready?" : "¿No está listo?"}{" "}
-          <a
-            href={DEMO_HUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline"
+        <div className="relative z-10 mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="lg:sticky lg:top-28"
           >
-            {en ? "Try a demo first" : "Pruebe un demo primero"}
-          </a>
-        </p>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#10b981]">
+              {en ? "15 minutes" : "15 minutos"}
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+              {en ? (
+                <>
+                  Book your{" "}
+                  <span className="text-[#10b981]">call</span>
+                </>
+              ) : (
+                <>
+                  Agende su{" "}
+                  <span className="text-[#10b981]">llamada</span>
+                </>
+              )}
+            </h1>
+            <p className="mt-5 max-w-md text-lg font-medium leading-relaxed text-zinc-300">
+              {bookLine}
+            </p>
+
+            <ol className="mt-10 space-y-3">
+              {covers.map((c) => (
+                <li
+                  key={c.n}
+                  className="flex gap-4 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-4"
+                >
+                  <span className="font-mono text-sm font-bold text-[#10b981]">{c.n}</span>
+                  <div>
+                    <p className="text-sm font-bold uppercase tracking-wide text-white">{c.title.replace(/\.$/, "")}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-zinc-400">{c.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-6 text-sm text-zinc-500">
+              <Link to="/systems" className="text-zinc-300 underline-offset-4 hover:text-[#10b981] hover:underline">
+                {en ? "See what you get" : "Vea qué obtiene"}
+              </Link>
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="relative"
+          >
+            <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-b from-[#10b981]/35 via-[#10b981]/10 to-transparent opacity-80 blur-sm" />
+            <div className="relative overflow-hidden rounded-2xl border border-[#10b981]/35 bg-[#09090b] shadow-[0_40px_100px_-40px_rgba(16,185,129,0.55)]">
+              <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-400">
+                  {en ? "Pick a slot" : "Elija un horario"}
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
+                  {en ? "Live" : "En vivo"}
+                </span>
+              </div>
+              <div className="leading-[0] [&_iframe]:block">
+                <InlineWidget
+                  url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang}`}
+                  styles={{
+                    height: `${calendlyHeight}px`,
+                    minWidth: "100%",
+                    width: "100%",
+                    border: "none",
+                    overflow: "hidden",
+                  }}
+                  pageSettings={{
+                    backgroundColor: "09090b",
+                    hideEventTypeDetails: true,
+                    hideLandingPageDetails: true,
+                    primaryColor: "10b981",
+                    textColor: "ffffff",
+                  }}
+                />
+              </div>
+            </div>
+
+            <p className="mt-6 text-center text-sm text-zinc-400 lg:text-left">
+              {en ? "Not ready?" : "¿No está listo?"}{" "}
+              <a
+                href={DEMO_HUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-zinc-200 underline-offset-4 hover:text-[#10b981] hover:underline"
+              >
+                {en ? "Try a demo first" : "Pruebe un demo primero"}
+              </a>
+            </p>
+          </motion.div>
+        </div>
       </main>
 
       <Footer />

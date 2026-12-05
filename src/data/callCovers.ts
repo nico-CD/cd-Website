@@ -8,7 +8,7 @@ export const CALL_COVERS = {
     },
     {
       n: "2",
-      title: "Custom demo shop app",
+      title: "Demo shop app",
       body: "Walkthrough of your shop-app demo.",
     },
     {
@@ -25,7 +25,7 @@ export const CALL_COVERS = {
     },
     {
       n: "2",
-      title: "App demo a medida",
+      title: "App demo del taller",
       body: "Recorrido de la app demo de su taller.",
     },
     {

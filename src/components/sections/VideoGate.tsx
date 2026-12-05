@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { HardHat, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
 import { TRADE_LINKS, hubTradeUrl } from "@/data/trades";
@@ -18,22 +17,15 @@ const TRADE_ACCENT: Record<string, string> = {
   waste: "group-hover:shadow-[0_12px_40px_-16px_rgba(245,166,35,0.55)] group-hover:border-amber-400/50",
   construction: "group-hover:shadow-[0_12px_40px_-16px_rgba(249,115,22,0.55)] group-hover:border-orange-400/50",
   landscaping: "group-hover:shadow-[0_12px_40px_-16px_rgba(132,204,22,0.55)] group-hover:border-lime-400/50",
-  custom: "group-hover:shadow-[0_12px_40px_-16px_rgba(16,185,129,0.55)]",
+  custom: "group-hover:shadow-[0_12px_40px_-16px_rgba(16,185,129,0.55)] group-hover:border-[#10b981]/50",
 };
 
-/** Trade strip: pick your trade → demo. */
+/** Trade strip: pick your trade → demo. Custom → book. */
 const VideoGate = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
-  const navigate = useNavigate();
-  const [idea, setIdea] = useState("");
   const demos = TRADE_LINKS.filter((t) => t.id !== "custom");
-
-  const submitIdea = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = idea.trim();
-    navigate(q ? `/book?trade=custom&note=${encodeURIComponent(q.slice(0, 140))}` : "/book?trade=custom");
-  };
+  const custom = TRADE_LINKS.find((t) => t.id === "custom");
 
   return (
     <section
@@ -97,45 +89,24 @@ const VideoGate = () => {
               })}
             </ul>
 
-            <form
-              onSubmit={submitIdea}
-              className="rounded-lg border border-[#10b981]/45 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] p-4 sm:p-5"
-            >
-              <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]">
-                  <Wrench className="h-5 w-5" aria-hidden />
-                </span>
-                <div>
-                  <p className="text-base font-bold text-zinc-50">
-                    {en ? "Custom shop app" : "App a medida"}
-                  </p>
-                  <p className="text-sm text-zinc-300">
-                    {en
-                      ? "Drop your trade. Book a call. We map it."
-                      : "Diganos su oficio. Agende. Lo mapeamos."}
-                  </p>
-                </div>
-              </div>
-              <label htmlFor="custom-trade-idea" className="sr-only">
-                {en ? "Your trade or specialty" : "Su oficio o especialidad"}
-              </label>
-              <input
-                id="custom-trade-idea"
-                value={idea}
-                onChange={(e) => setIdea(e.target.value)}
-                placeholder={en ? "Towing, beauty, roofing…" : "Grúas, belleza, techos…"}
-                className="mt-4 w-full rounded-md border border-white/20 bg-black/40 px-4 py-3 text-base text-white placeholder:text-zinc-500 outline-none focus-visible:border-[#10b981] focus-visible:ring-2 focus-visible:ring-[#10b981]/35"
-              />
-              <button
-                type="submit"
-                className="mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#10b981] px-5 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672]"
+            {custom && (
+              <Link
+                to="/book?trade=custom"
+                className={`group flex min-h-[88px] w-full items-center gap-3.5 rounded-lg border border-[#10b981]/45 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] px-4 py-5 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:border-[#10b981]/70 sm:min-h-[96px] sm:gap-4 sm:px-5 ${TRADE_ACCENT.custom}`}
               >
-                {en ? "Book a call — 15-min map + demo path" : "Agende — mapa de 15 min + demo"}
-              </button>
-              <p className="mt-2 text-center text-xs font-medium text-[#86efac]">
-                {en ? "Candy for showing up: a clear build path, not a pitch deck." : "Premio por aparecer: un camino claro, no un pitch."}
-              </p>
-            </form>
+                <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]">
+                  <Wrench className="h-6 w-6" aria-hidden />
+                </span>
+                <span>
+                  <span className="block text-base font-bold tracking-wide sm:text-lg">
+                    {en ? custom.labelEn : custom.labelEs}
+                  </span>
+                  <span className="mt-0.5 block text-sm text-zinc-300">
+                    {en ? "Book a call. We build it." : "Agende. Lo armamos."}
+                  </span>
+                </span>
+              </Link>
+            )}
           </div>
         </div>
       </motion.div>

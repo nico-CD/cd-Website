@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ExternalLink, HardHat, Languages, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
 import { InlineWidget } from "react-calendly";
@@ -232,29 +232,40 @@ const Start = () => {
                   const label = lang === "en" ? trade.labelEn : trade.labelEs;
                   const isCustom = trade.id === "custom";
                   const Icon = TRADE_ICONS[trade.id] ?? Wrench;
+                  const className = `group flex min-h-[64px] items-center gap-3 rounded-md border px-3.5 py-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10b981]/55 hover:bg-[#10b981]/10 ${
+                    isCustom
+                      ? "border-[#10b981]/40 bg-[#10251c]/80 text-zinc-50"
+                      : "border-white/15 bg-[#121214]/80 text-zinc-50"
+                  }`;
+                  const icon = (
+                    <span
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        isCustom
+                          ? "border-[#10b981]/45 bg-[#10b981]/15 text-[#10b981]"
+                          : "border-white/10 bg-black/30 text-[#10b981] group-hover:border-[#10b981]/40"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                  );
                   return (
                     <li key={trade.id} className={isCustom ? "col-span-2" : undefined}>
-                      <a
-                        href={hubTradeUrl(trade.hubTrade)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`group flex min-h-[64px] items-center gap-3 rounded-md border px-3.5 py-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10b981]/55 hover:bg-[#10b981]/10 ${
-                          isCustom
-                            ? "border-[#10b981]/40 bg-[#10251c]/80 text-zinc-50"
-                            : "border-white/15 bg-[#121214]/80 text-zinc-50"
-                        }`}
-                      >
-                        <span
-                          className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                            isCustom
-                              ? "border-[#10b981]/45 bg-[#10b981]/15 text-[#10b981]"
-                              : "border-white/10 bg-black/30 text-[#10b981] group-hover:border-[#10b981]/40"
-                          }`}
+                      {isCustom ? (
+                        <Link to="/book?trade=custom" className={className}>
+                          {icon}
+                          <span className="text-sm font-semibold tracking-wide">{label}</span>
+                        </Link>
+                      ) : (
+                        <a
+                          href={hubTradeUrl(trade.hubTrade)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={className}
                         >
-                          <Icon className="h-4 w-4" aria-hidden />
-                        </span>
-                        <span className="text-sm font-semibold tracking-wide">{label}</span>
-                      </a>
+                          {icon}
+                          <span className="text-sm font-semibold tracking-wide">{label}</span>
+                        </a>
+                      )}
                     </li>
                   );
                 })}

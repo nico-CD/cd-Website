@@ -10,84 +10,137 @@ interface HeroProps {
 const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stressed?"] as const;
 const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
 const ROTATE_MS = 3500;
+const FLIP_MS = 4200;
 
-const METRICS_EN = [
-  { key: "paid", label: "Paid today", value: 2480, tone: "text-[#10b981]", prefix: "$" },
-  { key: "open", label: "Open on the board", value: 1860, tone: "text-amber-300", prefix: "$" },
-  { key: "lost", label: "Lost to slow reply", value: 940, tone: "text-rose-300", prefix: "$" },
-] as const;
+/** Chaos → board flip card. Visual only; almost no copy. */
+function ShopFlipCard({ en, reduceMotion }: { en: boolean; reduceMotion: boolean }) {
+  const [face, setFace] = useState<"before" | "after">(reduceMotion ? "after" : "before");
 
-const METRICS_ES = [
-  { key: "paid", label: "Cobrado hoy", value: 2480, tone: "text-[#10b981]", prefix: "$" },
-  { key: "open", label: "Abierto en el tablero", value: 1860, tone: "text-amber-300", prefix: "$" },
-  { key: "lost", label: "Perdido por respuesta lenta", value: 940, tone: "text-rose-300", prefix: "$" },
-] as const;
-
-function useCountUp(target: number, active: boolean, reduceMotion: boolean) {
-  const [n, setN] = useState(reduceMotion || !active ? target : 0);
   useEffect(() => {
-    if (reduceMotion || !active) {
-      setN(target);
+    if (reduceMotion) {
+      setFace("after");
       return;
     }
-    setN(0);
-    const start = performance.now();
-    const dur = 900;
-    let raf = 0;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setN(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, active, reduceMotion]);
-  return n;
-}
+    const id = window.setInterval(() => {
+      setFace((f) => (f === "before" ? "after" : "before"));
+    }, FLIP_MS);
+    return () => window.clearInterval(id);
+  }, [reduceMotion]);
 
-const MetricRow = ({
-  label,
-  value,
-  tone,
-  prefix,
-  active,
-  reduceMotion,
-}: {
-  label: string;
-  value: number;
-  tone: string;
-  prefix: string;
-  active: boolean;
-  reduceMotion: boolean;
-}) => {
-  const n = useCountUp(value, active, reduceMotion);
+  const flipped = face === "after";
+
   return (
-    <li
-      className={`rounded-lg border px-3.5 py-3.5 transition-all duration-500 ${
-        active
-          ? "border-[#10b981]/55 bg-[#10b981]/10 shadow-[0_0_28px_-8px_rgba(16,185,129,0.6)]"
-          : "border-white/10 bg-white/[0.03]"
-      }`}
-    >
-      <div className="flex items-end justify-between gap-3">
-        <span className="text-xs font-bold uppercase tracking-[0.14em] text-zinc-300">{label}</span>
-        <span className={`font-mono text-2xl font-black tabular-nums ${tone}`}>
-          {prefix}
-          {n.toLocaleString()}
-        </span>
+    <div className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-md md:justify-self-end">
+      <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/20 blur-3xl md:-inset-12" />
+      <div className="relative" style={{ perspective: "1200px" }}>
+        <motion.div
+          className="relative min-h-[340px] w-full"
+          style={{ transformStyle: "preserve-3d" }}
+          animate={{ rotateY: flipped ? 180 : 0 }}
+          transition={
+            reduceMotion
+              ? { duration: 0 }
+              : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }
+          }
+        >
+          {/* BEFORE — chaos */}
+          <div
+            className="absolute inset-0 overflow-hidden rounded-2xl border border-rose-400/30 bg-[#120a0c] shadow-[0_30px_80px_-28px_rgba(244,63,94,0.45)]"
+            style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-rose-300/90">
+                {en ? "Chaos" : "Caos"}
+              </span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-400">
+                {en ? "Missed" : "Perdido"}
+              </span>
+            </div>
+            <div className="space-y-3 p-4">
+              <div className="rounded-md border border-rose-400/25 bg-rose-500/10 px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-rose-100">
+                    {en ? "Missed call · 2m ago" : "Llamada perdida · hace 2m"}
+                  </span>
+                  <span className="h-2 w-2 animate-pulse rounded-full bg-rose-400" />
+                </div>
+              </div>
+              <div className="rotate-[-1.5deg] rounded-md border border-amber-400/20 bg-amber-400/10 px-3 py-2 text-xs text-amber-100/90">
+                {en ? "Sticky: call Mrs. Ruiz back???" : "Nota: llamar a la Sra. Ruiz???"}
+              </div>
+              <div className="rotate-[1deg] rounded-md border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">
+                {en ? "Text thread · unread (7)" : "Mensajes · sin leer (7)"}
+              </div>
+              <div className="rounded-md border border-dashed border-white/15 px-3 py-4 text-center text-xs text-zinc-500">
+                {en ? "No board. No status. No cash trail." : "Sin tablero. Sin estado. Sin rastro."}
+              </div>
+            </div>
+          </div>
+
+          {/* AFTER — board */}
+          <div
+            className="absolute inset-0 overflow-hidden rounded-2xl border border-[#10b981]/40 bg-[#0c1118] shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)]"
+            style={{
+              backfaceVisibility: "hidden",
+              WebkitBackfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+            }}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
+                {en ? "Board" : "Tablero"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
+                {en ? "Booked" : "Agendado"}
+              </span>
+            </div>
+            <ul className="space-y-2 p-4">
+              {[
+                {
+                  status: en ? "Scheduled" : "Agendado",
+                  name: "Ruiz · AC",
+                  tone: "border-sky-400/40 bg-sky-400/10 text-sky-200",
+                },
+                {
+                  status: en ? "En route" : "En camino",
+                  name: en ? "Chen · Heat" : "Chen · Calor",
+                  tone: "border-amber-400/40 bg-amber-400/10 text-amber-100",
+                },
+                {
+                  status: en ? "Paid" : "Pagado",
+                  name: en ? "Ortiz · Tune-up" : "Ortiz · Servicio",
+                  tone: "border-[#10b981]/45 bg-[#10b981]/15 text-[#86efac]",
+                },
+              ].map((row) => (
+                <li
+                  key={row.name}
+                  className="flex items-center justify-between gap-3 rounded-md border border-white/10 bg-white/[0.03] px-3 py-2.5"
+                >
+                  <span className="text-sm font-semibold text-zinc-100">{row.name}</span>
+                  <span className={`rounded-sm border px-2 py-0.5 font-mono text-[10px] font-bold uppercase ${row.tone}`}>
+                    {row.status}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="border-t border-white/10 px-4 py-3">
+              <div className="h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full w-[72%] rounded-full bg-[#10b981]" />
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </div>
-    </li>
+    </div>
   );
-};
+}
 
 const Hero = (_props: HeroProps) => {
   const { lang } = useTranslation();
   const en = lang === "en";
   const pains = en ? PAIN_EN : PAIN_ES;
-  const metrics = en ? METRICS_EN : METRICS_ES;
   const [index, setIndex] = useState(0);
-  const [activeMetric, setActiveMetric] = useState(0);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -109,20 +162,7 @@ const Hero = (_props: HeroProps) => {
     return () => window.clearInterval(id);
   }, [reduceMotion, pains.length]);
 
-  useEffect(() => {
-    if (reduceMotion) {
-      setActiveMetric(0);
-      return;
-    }
-    const id = window.setInterval(() => {
-      setActiveMetric((prev) => (prev + 1) % metrics.length);
-    }, 2600);
-    return () => window.clearInterval(id);
-  }, [reduceMotion, metrics.length]);
-
   const longestPain = pains.reduce((a, b) => (a.length >= b.length ? a : b), pains[0]);
-  const recovered = metrics[0].value;
-  const leaked = metrics[2].value;
 
   return (
     <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07090c] md:min-h-[92vh]">
@@ -220,53 +260,9 @@ const Hero = (_props: HeroProps) => {
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.75, delay: 0.12 }}
-          className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-md md:justify-self-end"
           aria-hidden
         >
-          <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/20 blur-3xl md:-inset-12" />
-          <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0c1118]/95 shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)] backdrop-blur-md">
-            <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-                {en ? "Cash on the board" : "Dinero en el tablero"}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#10b981]">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10b981]" />
-                {en ? "Today" : "Hoy"}
-              </span>
-            </div>
-
-            <div className="border-b border-white/10 px-4 py-5">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500">
-                {en ? "Net kept vs leaked" : "Neto vs perdido"}
-              </p>
-              <p className="mt-1 font-display text-4xl font-black tabular-nums text-white md:text-5xl">
-                ${(recovered - leaked).toLocaleString()}
-              </p>
-              <p className="mt-1 text-sm font-medium text-zinc-400">
-                {en ? "What stays in the till when the board runs the shop." : "Lo que queda en caja cuando el tablero corre el taller."}
-              </p>
-            </div>
-
-            <ul className="space-y-2.5 p-4">
-              {metrics.map((m, i) => (
-                <MetricRow
-                  key={m.key}
-                  label={m.label}
-                  value={m.value}
-                  tone={m.tone}
-                  prefix={m.prefix}
-                  active={reduceMotion ? i === 0 : activeMetric === i}
-                  reduceMotion={reduceMotion}
-                />
-              ))}
-            </ul>
-
-            <div className="border-t border-white/10 px-4 py-3">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-                {en ? "Slow replies empty the pocket." : "Las respuestas lentas vacían el bolsillo."}
-              </p>
-            </div>
-          </div>
+          <ShopFlipCard en={en} reduceMotion={reduceMotion} />
         </motion.div>
       </div>
     </section>
