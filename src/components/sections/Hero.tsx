@@ -45,7 +45,7 @@ const Hero = (_props: HeroProps) => {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 80% 60% at 50% 35%, rgba(16,185,129,0.14) 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 50% 90%, rgba(39,52,68,0.45) 0%, transparent 50%), linear-gradient(180deg, #0a0d11 0%, #121820 48%, #0b1016 100%)",
+            "radial-gradient(ellipse 70% 65% at 78% 38%, rgba(16,185,129,0.18) 0%, transparent 55%), radial-gradient(ellipse 45% 40% at 12% 85%, rgba(39,52,68,0.5) 0%, transparent 50%), linear-gradient(155deg, #0a0d11 0%, #121820 42%, #0b1016 100%)",
         }}
         aria-hidden
       />
@@ -62,28 +62,16 @@ const Hero = (_props: HeroProps) => {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-5xl flex-col items-center justify-center px-6 pb-16 pt-28 text-center md:pb-20 md:pt-32">
+      <div className="relative z-10 mx-auto flex min-h-[92vh] w-full max-w-6xl flex-col justify-end px-6 pb-16 pt-32 text-left md:pb-24 md:pt-36">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="w-full max-w-3xl"
+          className="max-w-3xl"
         >
-          <div className="mb-7 flex flex-col items-center gap-3 md:mb-8">
-            <img
-              src="/bull_PNGs/vect.bull.svg"
-              alt=""
-              className="h-12 w-12 opacity-90 md:h-14 md:w-14"
-              decoding="async"
-              aria-hidden
-            />
-            <p className="font-display text-xs font-bold uppercase tracking-[0.28em] text-zinc-400 md:text-sm">
-              {en ? "Shop apps for trades." : "Apps de taller para oficios."}
-            </p>
-          </div>
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
-              className={`relative mx-auto block font-black tracking-normal text-white ${
+              className={`relative block font-black tracking-normal text-white ${
                 en
                   ? "text-[clamp(1.85rem,7vw,4.5rem)] sm:text-5xl lg:text-7xl"
                   : "text-[clamp(1.55rem,5.8vw,3.25rem)] sm:text-4xl lg:text-5xl"
@@ -122,7 +110,7 @@ const Hero = (_props: HeroProps) => {
           </h1>
 
           <p
-            className={`mx-auto mt-8 max-w-xl font-medium leading-snug text-zinc-200 md:mt-10 ${
+            className={`mt-8 max-w-xl font-medium leading-snug text-zinc-200 md:mt-10 ${
               en ? "text-lg md:text-xl" : "text-base md:text-lg"
             }`}
           >
@@ -131,13 +119,19 @@ const Hero = (_props: HeroProps) => {
               : "Armamos las apps de taller para oficios. Sus clientes agendan sin el teléfono y usted corre el trabajo desde un tablero."}
           </p>
 
-          <div className="mt-8 flex w-full justify-center">
+          <div className="mt-8 flex w-full max-w-md flex-col items-stretch gap-4 sm:max-w-none sm:flex-row sm:items-center">
             <Link
               to="/book"
-              className="inline-flex min-h-14 w-full max-w-md items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 shadow-[0_12px_40px_rgba(16,185,129,0.28)] transition-colors hover:bg-[#0ea672] sm:w-auto"
+              className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 shadow-[0_12px_40px_rgba(16,185,129,0.28)] transition-colors hover:bg-[#0ea672]"
             >
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
+            <a
+              href="#engines"
+              className="inline-flex min-h-11 items-center justify-center text-sm font-bold uppercase tracking-[0.16em] text-zinc-400 transition-colors hover:text-[#10b981] sm:justify-start"
+            >
+              {en ? "Try a demo" : "Pruebe un demo"}
+            </a>
           </div>
         </motion.div>
       </div>

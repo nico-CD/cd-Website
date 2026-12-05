@@ -27,7 +27,7 @@ const OfferSection = () => {
               className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-6xl lg:text-7xl"
             >
               <span className="block">{en ? "Your shop." : "Su taller."}</span>
-              <span className="block text-[#10b981]">{en ? "One shop app." : "Una app de taller."}</span>
+              <span className="block text-[#10b981]">{en ? "One app." : "Una app."}</span>
             </h2>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg">
               {en
