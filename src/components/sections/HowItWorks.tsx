@@ -103,7 +103,7 @@ const HowItWorks = () => {
 
         <div className="mt-20 text-center md:mt-28">
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
-            {en ? "Ready to lock your shop app?" : "¿Listo para fijar su app de taller?"}
+            {en ? "Want this for your shop?" : "¿Quiere esto para su taller?"}
           </p>
           <div className="flex justify-center">
             <Link
