@@ -31,8 +31,8 @@ const SEOManager: React.FC<SEOManagerProps> = ({
         : `${brandName} | ${tagline}`;
         
     const siteDescription = lang === 'en' 
-        ? "Losing jobs? We build the shop app: the site customers use to request work, and the phone board you use to run the shop. Book a call. Chicago-based. English and Spanish."
-        : "¿Trabajos perdidos? Armamos la app del taller: el sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller. Agende su llamada. Con sede en Chicago. Inglés y español.";
+        ? "Losing jobs? We got your back. We build the shop app your customers use to request work with the job board you use to run the work. Book a call. Chicago-based. English and Spanish."
+        : "¿Trabajos perdidos? Aquí estamos. Armamos la app de taller que sus clientes usan para pedir trabajo, con el tablero que usted usa para correr el trabajo. Agende su llamada. Con sede en Chicago. Inglés y español.";
     
     const baseUrl = 'https://carrillodynamics.com';
     

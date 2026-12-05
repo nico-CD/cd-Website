@@ -38,11 +38,7 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.7 }}
           className="max-w-3xl"
         >
-          <p className="font-display text-xl font-black uppercase tracking-[0.12em] text-white sm:text-2xl md:text-3xl">
-            Carrillo Dynamics
-          </p>
-
-          <h1 className="mt-5 w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
+          <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
               className={`block font-black tracking-normal text-white ${
                 en
@@ -59,7 +55,7 @@ const Hero = (_props: HeroProps) => {
                   : "text-[clamp(1.55rem,6vw,3rem)] sm:text-3xl lg:text-5xl"
               }`}
             >
-              {en ? "We build the shop app." : "Armamos la app del taller."}
+              {en ? "We got your back." : "Aquí estamos."}
             </span>
           </h1>
 
@@ -69,8 +65,8 @@ const Hero = (_props: HeroProps) => {
             }`}
           >
             {en
-              ? "We build the site customers use to request work, and the phone board you use to run the shop."
-              : "Armamos el sitio donde el cliente pide el trabajo, y el tablero en el teléfono con el que usted corre el taller."}
+              ? "We build the shop app your customers use to request work with the job board you use to run the work."
+              : "Armamos la app de taller que sus clientes usan para pedir trabajo, con el tablero que usted usa para correr el trabajo."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch">
