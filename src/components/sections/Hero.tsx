@@ -69,9 +69,6 @@ const Hero = (_props: HeroProps) => {
           transition={{ duration: 0.7 }}
           className="w-full max-w-3xl"
         >
-          <p className="mb-5 font-display text-sm font-bold uppercase tracking-[0.22em] text-[#10b981] md:text-base">
-            Carrillo Dynamics
-          </p>
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
               className={`relative mx-auto block font-black tracking-normal text-white ${
