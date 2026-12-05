@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Calendar, Hammer, Play } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
 
 const HowItWorks = () => {
@@ -10,36 +9,42 @@ const HowItWorks = () => {
   const steps = en
     ? [
         {
-          n: "1",
+          n: "01",
           title: "Try a demo",
           description: "Open a live shop app for your trade. See the site and the phone board.",
+          Icon: Play,
         },
         {
-          n: "2",
+          n: "02",
           title: "Book a call",
           description: "We map what your shop needs. No pitch deck, just the real gaps.",
+          Icon: Calendar,
         },
         {
-          n: "3",
+          n: "03",
           title: "We build your app",
           description: "Site plus phone board under your name. You run the shop.",
+          Icon: Hammer,
         },
       ]
     : [
         {
-          n: "1",
+          n: "01",
           title: "Pruebe un demo",
           description: "Abra una app de taller en vivo. Vea el sitio y el tablero en el teléfono.",
+          Icon: Play,
         },
         {
-          n: "2",
+          n: "02",
           title: "Agende su llamada",
           description: "Vemos qué le falta a su taller. Sin presentación de ventas, solo los huecos reales.",
+          Icon: Calendar,
         },
         {
-          n: "3",
+          n: "03",
           title: "Construimos su app",
           description: "Sitio y tablero en el teléfono con su nombre. Usted lleva el taller.",
+          Icon: Hammer,
         },
       ];
 
@@ -67,51 +72,57 @@ const HowItWorks = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-5 lg:gap-8">
-          {steps.map((step, index) => (
-            <div key={step.n} className="contents">
-              <motion.article
-                initial={{ opacity: 0, y: 16 }}
+        <div className="relative">
+          <div
+            className="pointer-events-none absolute left-[8%] right-[8%] top-[3.25rem] hidden h-px bg-gradient-to-r from-transparent via-[#10b981]/50 to-transparent md:block"
+            aria-hidden
+          />
+
+          <ol className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
+            {steps.map((step, index) => (
+              <motion.li
+                key={step.n}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.12, duration: 0.45 }}
-                className="relative flex flex-col border border-[#27272A] bg-gradient-to-b from-[#10b981]/[0.07] to-transparent px-7 py-10 text-center md:px-8 md:py-12"
+                className="relative flex flex-col items-center text-center"
               >
-                <span className="mb-6 font-display text-4xl font-black tracking-normal text-[#10b981]/90 md:text-5xl">
-                  {step.n}
-                </span>
-                <h3 className="font-display text-xl font-black uppercase leading-snug tracking-normal text-zinc-100 md:text-2xl">
+                <div className="relative z-10 mb-8 flex h-16 w-16 items-center justify-center rounded-full border border-[#10b981]/45 bg-[#10251c] shadow-[0_0_40px_-12px_rgba(16,185,129,0.7)]">
+                  <step.Icon className="h-7 w-7 text-[#10b981]" aria-hidden />
+                </div>
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#10b981]/80">
+                  {en ? `Step ${step.n}` : `Paso ${step.n}`}
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-black uppercase leading-snug tracking-normal text-zinc-100 md:text-3xl">
                   {step.title}
                 </h3>
-                <p className="mt-5 text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
+                <p className="mt-4 max-w-xs text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
                   {step.description}
                 </p>
-              </motion.article>
-
-              {index < steps.length - 1 && (
-                <div
-                  className="hidden items-center justify-center self-center text-[#10b981]/80 md:flex"
-                  aria-hidden
-                >
-                  <span className="h-px w-6 bg-[#10b981]/35 lg:w-10" />
-                  <ArrowRight className="h-5 w-5 shrink-0" />
-                </div>
-              )}
-            </div>
-          ))}
+                {index < steps.length - 1 ? (
+                  <ArrowRight
+                    className="mt-6 h-5 w-5 text-[#10b981]/60 md:hidden"
+                    aria-hidden
+                  />
+                ) : null}
+              </motion.li>
+            ))}
+          </ol>
         </div>
 
         <div className="mt-20 text-center md:mt-28">
           <p className="mb-6 font-display text-2xl font-black leading-snug tracking-normal text-foreground md:text-4xl">
-            {en ? "Want this for your shop?" : "¿Quiere esto para su taller?"}
+            {en ? "Try a live demo" : "Pruebe un demo en vivo"}
           </p>
           <div className="flex justify-center">
-            <Link
-              to="/book"
+            <a
+              href="#engines"
               className="inline-flex min-h-14 items-center gap-2 rounded-md bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672] md:text-base"
             >
-              {en ? "Book a call" : "Agende su llamada"}
-            </Link>
+              {en ? "Pick your trade" : "Elija su oficio"}
+              <ArrowRight className="h-5 w-5" aria-hidden />
+            </a>
           </div>
         </div>
       </div>

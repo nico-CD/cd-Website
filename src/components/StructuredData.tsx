@@ -4,9 +4,9 @@ const StructuredData = () => {
     const { lang } = useTranslation();
 
     const descriptionEn =
-        "Losing jobs? We got your back. We build the shop apps for local businesses. Your clients book online, you manage the work on your phone. Book a call. English and Spanish.";
+        "Losing jobs? We got your back. We build the shop apps for trades. Clients book without the phone tag. You run the work from one job board. Book a call. English and Spanish.";
     const descriptionEs =
-        "¿Trabajos perdidos? Aquí estamos. Armamos las apps de taller para negocios locales. Sus clientes agendan en línea, usted maneja el trabajo en el teléfono. Agende su llamada. Inglés y español.";
+        "¿Trabajos perdidos? Aquí estamos. Armamos las apps de taller para oficios. Los clientes agendan sin el teléfono. Usted corre el trabajo desde un tablero. Agende su llamada. Inglés y español.";
 
     const websiteSchema = {
         "@context": "https://schema.org",
@@ -60,7 +60,7 @@ const StructuredData = () => {
         "brand": {
             "@type": "Brand",
             "name": "Carrillo Dynamics",
-            "slogan": lang === "en" ? "Shop apps for local shops." : "Apps de taller para negocios locales.",
+            "slogan": lang === "en" ? "Shop apps for trades." : "Apps de taller para oficios.",
         },
         "sameAs": [
             "https://demo.carrillodynamics.com",

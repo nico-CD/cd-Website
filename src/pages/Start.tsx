@@ -55,10 +55,9 @@ const Start = () => {
             "70-second walkthrough of the shop apps we engineer for local operators. Then book a call or open our five live demos.",
           videoTitle: "Carrillo Dynamics demo walk-through",
           bookPrimary: "Book a call",
-          demosEyebrow: "Try a shop app.",
-          demosBody:
-            "Live shop apps for your trade. Customers book online, you manage the work on your phone. Most go live in 7-14 days.",
-          openHub: "Try a demo",
+          demosEyebrow: "Pick your trade.",
+          demosBody: "We've built for these trades. Don't see yours? Reach out. We make it happen.",
+          openHub: "Want this for your shop?",
           bookTitleLead: "Book your",
           bookTitleAccent: "15-min call",
           bookBody:
@@ -72,10 +71,9 @@ const Start = () => {
             "Recorrido de 70 segundos de las apps que armamos para operadores locales. Luego agende una llamada o abra nuestros cinco demos en vivo.",
           videoTitle: "Recorrido demo de Carrillo Dynamics",
           bookPrimary: "Agende su llamada",
-          demosEyebrow: "Pruebe una app.",
-          demosBody:
-            "Apps de taller en vivo para su oficio. El cliente agenda en línea, usted maneja el trabajo en el teléfono. La mayoría sale en 7-14 días.",
-          openHub: "Pruebe un demo",
+          demosEyebrow: "Elija su oficio.",
+          demosBody: "Ya construimos para estos oficios. ¿No ve el suyo? Escribanos. Lo hacemos realidad.",
+          openHub: "¿Quiere esto para su taller?",
           bookTitleLead: "Agende su",
           bookTitleAccent: "llamada de 15 min",
           bookBody:
@@ -208,7 +206,7 @@ const Start = () => {
               <h2 className="font-display text-3xl font-black uppercase tracking-tighter text-white sm:text-4xl md:text-5xl">
                 <span className="block">{copy.demosEyebrow}</span>
                 <span className="mt-1 block text-[#10b981]">
-                  {lang === "en" ? "Pick your trade." : "Elija su oficio."}
+                  {lang === "en" ? "Try a shop app." : "Pruebe una app."}
                 </span>
               </h2>
               <p className="mx-auto max-w-md text-base font-medium leading-relaxed text-zinc-400 md:mx-0">

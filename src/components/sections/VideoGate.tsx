@@ -12,7 +12,15 @@ const TRADE_ICONS: Record<string, typeof Snowflake> = {
   custom: Wrench,
 };
 
-/** Trade strip: pick your trade → demo. Book stays the hard CTA. */
+const TRADE_ACCENT: Record<string, string> = {
+  hvac: "group-hover:shadow-[0_12px_40px_-16px_rgba(56,189,248,0.55)] group-hover:border-sky-400/50",
+  waste: "group-hover:shadow-[0_12px_40px_-16px_rgba(245,166,35,0.55)] group-hover:border-amber-400/50",
+  construction: "group-hover:shadow-[0_12px_40px_-16px_rgba(249,115,22,0.55)] group-hover:border-orange-400/50",
+  landscaping: "group-hover:shadow-[0_12px_40px_-16px_rgba(132,204,22,0.55)] group-hover:border-lime-400/50",
+  custom: "group-hover:shadow-[0_12px_40px_-16px_rgba(16,185,129,0.55)]",
+};
+
+/** Trade strip: pick your trade → demo. */
 const VideoGate = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
@@ -40,59 +48,53 @@ const VideoGate = () => {
         <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
           <div>
             <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white md:text-5xl lg:text-6xl">
-              <span className="block">{en ? "Try a shop app." : "Pruebe una app."}</span>
-              <span className="mt-1 block text-[#10b981]">{en ? "Pick your trade." : "Elija su oficio."}</span>
+              <span className="block">{en ? "Pick your trade." : "Elija su oficio."}</span>
+              <span className="mt-1 block text-[#10b981]">{en ? "Try a shop app." : "Pruebe una app."}</span>
             </h2>
             <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-zinc-400 md:text-lg">
               {en
-                ? "Live shop apps for your trade. Customers book online, you manage the work on your phone. Most go live in 7-14 days."
-                : "Apps de taller en vivo para su oficio. El cliente agenda en línea, usted maneja el trabajo en el teléfono. La mayoría sale en 7-14 días."}
+                ? "We've built for these trades. Don't see yours? Reach out. We make it happen."
+                : "Ya construimos para estos oficios. ¿No ve el suyo? Escribanos. Lo hacemos realidad."}
             </p>
             <div className="mt-9">
               <Link
                 to="/book"
                 className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
               >
-                {en ? "Book a call" : "Agende su llamada"}
+                {en ? "Want this for your shop?" : "¿Quiere esto para su taller?"}
               </Link>
             </div>
           </div>
 
           <div>
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.16em] text-zinc-300">
-              {en ? "Five shop-app demos" : "Cinco demos de app"}
-            </p>
             <ul className="grid grid-cols-2 gap-4 sm:gap-5">
-              {TRADE_LINKS.map((trade, index) => {
+              {TRADE_LINKS.map((trade) => {
                 const label = en ? trade.labelEn : trade.labelEs;
                 const isCustom = trade.id === "custom";
                 const Icon = TRADE_ICONS[trade.id] ?? Wrench;
+                const accent = TRADE_ACCENT[trade.id] ?? "";
                 return (
-                  <li
-                    key={trade.id}
-                    className={isCustom ? "col-span-2" : undefined}
-                    style={{ animationDelay: `${index * 40}ms` }}
-                  >
+                  <li key={trade.id} className={isCustom ? "col-span-2" : undefined}>
                     <a
                       href={hubTradeUrl(trade.hubTrade)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group flex min-h-[72px] items-center gap-3 rounded-md border px-4 py-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10b981]/55 hover:bg-[#10b981]/10 sm:min-h-[80px] sm:gap-3.5 sm:px-5 ${
+                      className={`group flex min-h-[88px] items-center gap-3.5 rounded-lg border px-4 py-5 text-left transition-all duration-200 hover:-translate-y-1 sm:min-h-[96px] sm:gap-4 sm:px-5 ${accent} ${
                         isCustom
-                          ? "border-[#10b981]/40 bg-[#10251c]/80 text-zinc-50"
-                          : "border-white/15 bg-[#121214]/80 text-zinc-50"
+                          ? "border-[#10b981]/50 bg-gradient-to-br from-[#10251c] to-[#0c0c0e] text-zinc-50"
+                          : "border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] text-zinc-50 hover:bg-[#10b981]/10"
                       }`}
                     >
                       <span
-                        className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                           isCustom
-                            ? "border-[#10b981]/45 bg-[#10b981]/15 text-[#10b981]"
-                            : "border-white/10 bg-black/30 text-[#10b981] group-hover:border-[#10b981]/40"
+                            ? "border-[#10b981]/50 bg-[#10b981]/20 text-[#10b981]"
+                            : "border-white/15 bg-black/40 text-[#10b981] group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15"
                         }`}
                       >
-                        <Icon className="h-5 w-5" aria-hidden />
+                        <Icon className="h-6 w-6" aria-hidden />
                       </span>
-                      <span className="text-sm font-semibold tracking-wide sm:text-base">{label}</span>
+                      <span className="text-base font-bold tracking-wide sm:text-lg">{label}</span>
                     </a>
                   </li>
                 );

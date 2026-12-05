@@ -21,7 +21,7 @@ const Footer = () => {
             </span>
           </div>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#10b981]/90">
-            {lang === "en" ? "Shop apps for local shops." : "Apps de taller para negocios locales."}
+            {lang === "en" ? "Shop apps for trades." : "Apps de taller para oficios."}
           </p>
           <div className="space-y-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
             <a

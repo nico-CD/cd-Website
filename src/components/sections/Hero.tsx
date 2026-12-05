@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
 
@@ -6,9 +7,35 @@ interface HeroProps {
   onContactClick?: () => void;
 }
 
+const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stressed?"] as const;
+const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
+const ROTATE_MS = 3500;
+
 const Hero = (_props: HeroProps) => {
   const { lang } = useTranslation();
   const en = lang === "en";
+  const pains = en ? PAIN_EN : PAIN_ES;
+  const [index, setIndex] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduceMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setIndex(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setIndex((prev) => (prev + 1) % pains.length);
+    }, ROTATE_MS);
+    return () => window.clearInterval(id);
+  }, [reduceMotion, pains.length]);
 
   return (
     <section className="relative isolate flex min-h-[92vh] flex-col overflow-hidden bg-background">
@@ -40,13 +67,29 @@ const Hero = (_props: HeroProps) => {
         >
           <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
             <span
-              className={`block font-black tracking-normal text-white ${
+              className={`relative block font-black tracking-normal text-white ${
                 en
-                  ? "text-[clamp(2.1rem,8.5vw,4.75rem)] sm:text-5xl lg:text-7xl"
-                  : "text-[clamp(1.75rem,6.8vw,3.5rem)] sm:text-4xl lg:text-5xl"
+                  ? "min-h-[1.05em] text-[clamp(2.1rem,8.5vw,4.75rem)] sm:text-5xl lg:text-7xl"
+                  : "min-h-[1.05em] text-[clamp(1.75rem,6.8vw,3.5rem)] sm:text-4xl lg:text-5xl"
               }`}
+              aria-live="polite"
             >
-              {en ? "Losing jobs?" : "¿Trabajos perdidos?"}
+              {reduceMotion ? (
+                pains[0]
+              ) : (
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={pains[index]}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.35 }}
+                    className="absolute inset-x-0 top-0"
+                  >
+                    {pains[index]}
+                  </motion.span>
+                </AnimatePresence>
+              )}
             </span>
             <span
               className={`mt-2 block font-black tracking-normal text-[#10b981] ${
@@ -65,8 +108,8 @@ const Hero = (_props: HeroProps) => {
             }`}
           >
             {en
-              ? "We build the shop apps for local businesses. Your clients book online, you manage the work on your phone."
-              : "Armamos las apps de taller para negocios locales. Sus clientes agendan en línea, usted maneja el trabajo en el teléfono."}
+              ? "We build the shop apps for trades. Clients book without the phone tag. You run the work from one job board."
+              : "Armamos las apps de taller para oficios. Los clientes agendan sin el teléfono. Usted corre el trabajo desde un tablero."}
           </p>
 
           <div className="mt-8 flex w-full max-w-md flex-col items-stretch">
