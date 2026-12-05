@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useTranslation } from "@/components/LanguageProvider";
-import { BoardProofMock } from "@/components/BoardProofMock";
+import { BullArc } from "@/components/sections/BullArc";
 
 interface HeroProps {
   onContactClick?: () => void;
@@ -14,9 +14,6 @@ const Hero = (_props: HeroProps) => {
   return (
     <section className="relative flex min-h-[88vh] flex-col justify-center overflow-hidden bg-background px-6 pb-16 pt-32 transition-colors duration-300 md:pb-24 md:pt-36">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_15%_25%,rgba(16,185,129,0.14),transparent_50%),radial-gradient(ellipse_at_90%_55%,rgba(16,185,129,0.08),transparent_45%),linear-gradient(to_bottom,transparent_40%,hsl(240_5.9%_3.5%)_100%)]" />
-      <div className="pointer-events-none absolute -right-16 top-24 opacity-[0.07] md:right-8 md:top-28" aria-hidden>
-        <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-64 w-64 object-contain md:h-80 md:w-80" decoding="async" />
-      </div>
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
         <motion.div
@@ -71,12 +68,12 @@ const Hero = (_props: HeroProps) => {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.75, delay: 0.1 }}
           className="min-w-0"
         >
-          <BoardProofMock />
+          <BullArc />
         </motion.div>
       </div>
     </section>
