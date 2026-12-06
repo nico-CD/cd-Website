@@ -30,10 +30,15 @@ const VideoGate = () => {
   return (
     <section
       id="engines"
-      className="relative z-10 overflow-hidden border-t border-[#27272A] bg-background px-6 py-20 transition-colors duration-300 md:py-28"
+      className="relative z-10 overflow-hidden px-6 pb-20 pt-16 transition-colors duration-300 md:pb-28 md:pt-24"
     >
+      {/* Local trade glow only. Continuous page base lives on <main>. */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_55%)]"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 70% at 88% 48%, rgba(16,185,129,0.16) 0%, transparent 58%), radial-gradient(ellipse 36% 42% at 72% 28%, rgba(56,189,248,0.06) 0%, transparent 70%), radial-gradient(ellipse 34% 40% at 78% 78%, rgba(132,204,22,0.06) 0%, transparent 70%)",
+        }}
         aria-hidden
       />
 

@@ -100,7 +100,7 @@ export const i18nData: Record<Language, I18nContent> = {
         nav: {
             home: "Home",
             faq: "FAQ",
-            articles: "Guides",
+            articles: "Shop Notes",
             blueprint: "GET STARTED",
             privacy: "Privacy",
             terms: "Terms",
@@ -114,8 +114,8 @@ export const i18nData: Record<Language, I18nContent> = {
             cta: "Return to Home"
         },
         pageTitles: {
-            faq: { main: "Frequently Asked", accent: "Questions" },
-            articles: { main: "Shop", accent: "Guides" }
+            faq: { main: "Shop", accent: "questions." },
+            articles: { main: "Shop", accent: "Notes" }
         },
         hero: {
             title: "Stop losing clients to",
@@ -157,7 +157,7 @@ export const i18nData: Record<Language, I18nContent> = {
                 },
                 {
                     title: "02. What we collect",
-                    content: "We collect information you choose to share: name, email, phone, company details, and notes you send by email, website forms, or our booking calendar (Calendly). Calculator pages on /tools do not require an account; if you only run numbers and leave, we do not collect those inputs as a profile. If you browse our sites, standard technical data such as IP address, browser type, and pages viewed may be collected by our hosting providers for security and performance."
+                    content: "We collect information you choose to share: name, email, phone, company details, and notes you send by email, website forms, or our booking calendar (Cal.com). Calculator pages on /tools do not require an account; if you only run numbers and leave, we do not collect those inputs as a profile. If you browse our sites, standard technical data such as IP address, browser type, and pages viewed may be collected by our hosting providers for security and performance."
                 },
                 {
                     title: "03. How we use information",
@@ -165,7 +165,7 @@ export const i18nData: Record<Language, I18nContent> = {
                 },
                 {
                     title: "04. Sharing",
-                    content: "We use trusted processors to operate the business (for example hosting, email, and Calendly). They only process data as needed to provide those services. We may disclose information if required by law."
+                    content: "We use trusted processors to operate the business (for example hosting, email, and Cal.com). They only process data as needed to provide those services. We may disclose information if required by law."
                 },
                 {
                     title: "05. Demo and portfolio sites",
@@ -185,7 +185,7 @@ export const i18nData: Record<Language, I18nContent> = {
                 },
                 {
                     title: "09. Your choices",
-                    content: "Email engineering@carrillodynamics.com to request access, correction, or deletion of personal information we hold about you, subject to applicable law. If you booked a call through Calendly, you can also manage that booking in Calendly."
+                    content: "Email engineering@carrillodynamics.com to request access, correction, or deletion of personal information we hold about you, subject to applicable law. If you booked a call through Cal.com, you can also manage that booking in Cal.com."
                 },
                 {
                     title: "10. Children",
@@ -439,14 +439,14 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             latencyValue: "LESS CHAOS",
             downloadPdf: "Print",
             shareEntry: "Share",
-            backToArchive: "Back to guides"
+            backToArchive: "Back to shop notes"
         }
     },
     es: {
         nav: {
             home: "Inicio",
             faq: "FAQ",
-            articles: "Guías",
+            articles: "Notas",
             blueprint: "EMPIEZA AHORA",
             privacy: "Privacidad",
             terms: "Términos",
@@ -460,8 +460,8 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             cta: "Volver al Inicio"
         },
         pageTitles: {
-            faq: { main: "Preguntas", accent: "frecuentes" },
-            articles: { main: "Guías", accent: "del taller" }
+            faq: { main: "Preguntas", accent: "del taller." },
+            articles: { main: "Notas", accent: "del taller" }
         },
         hero: {
             title: "Su negocio está perdiendo clientes por",
@@ -503,7 +503,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
                 },
                 {
                     title: "02. Qué recopilamos",
-                    content: "Recopilamos la información que usted elige compartir: nombre, correo, teléfono, datos de empresa y notas por email, formularios del sitio o nuestro calendario (Calendly). Las calculadoras en /tools no requieren cuenta; si solo hace números y se va, no guardamos esos datos como perfil. Si navega nuestros sitios, el hosting puede recopilar datos técnicos estándar (IP, navegador, páginas vistas) por seguridad y rendimiento."
+                    content: "Recopilamos la información que usted elige compartir: nombre, correo, teléfono, datos de empresa y notas por email, formularios del sitio o nuestro calendario (Cal.com). Las calculadoras en /tools no requieren cuenta; si solo hace números y se va, no guardamos esos datos como perfil. Si navega nuestros sitios, el hosting puede recopilar datos técnicos estándar (IP, navegador, páginas vistas) por seguridad y rendimiento."
                 },
                 {
                     title: "03. Cómo usamos la información",
@@ -511,7 +511,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
                 },
                 {
                     title: "04. Compartir datos",
-                    content: "Usamos procesadores de confianza para operar el negocio (por ejemplo hosting, correo y Calendly). Solo procesan datos según sea necesario. Podemos divulgar información si la ley lo exige."
+                    content: "Usamos procesadores de confianza para operar el negocio (por ejemplo hosting, correo y Cal.com). Solo procesan datos según sea necesario. Podemos divulgar información si la ley lo exige."
                 },
                 {
                     title: "05. Sitios demo y de portafolio",
@@ -531,7 +531,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
                 },
                 {
                     title: "09. Sus opciones",
-                    content: "Escriba a engineering@carrillodynamics.com para solicitar acceso, corrección o eliminación de datos personales, según la ley aplicable. Si agendó por Calendly, también puede gestionar esa reserva allí."
+                    content: "Escriba a engineering@carrillodynamics.com para solicitar acceso, corrección o eliminación de datos personales, según la ley aplicable. Si agendó por Cal.com, también puede gestionar esa reserva allí."
                 },
                 {
                     title: "10. Menores",
@@ -610,7 +610,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Cómo ayuda la \"Regla de los 60 Segundos\"?",
-                a: "Un cliente contactado en menos de 60 segundos agenda mucho más. Armamos respuestas automáticas para que su taller suela ser el primero en devolver la llamada — de día o de noche — sin que alguien viva pegado al teléfono."
+                a: "Un cliente contactado en menos de 60 segundos agenda mucho más. Armamos respuestas automáticas para que su taller suela ser el primero en devolver la llamada, de día o de noche, sin que alguien viva pegado al teléfono."
             },
             {
                 q: "¿Podemos tomar más trabajos sin contratar más personal de oficina?",
@@ -622,7 +622,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Qué tan pronto veremos resultados?",
-                a: "Las primeras victorias suelen verse en un par de semanas. Empezamos por lo que más duele — llamadas perdidas, captación lenta, seguimientos que mueren — para que sienta la diferencia rápido."
+                a: "Las primeras victorias suelen verse en un par de semanas. Empezamos por lo que más duele: llamadas perdidas, captación lenta, seguimientos que mueren, para que sienta la diferencia rápido."
             },
             {
                 q: "¿Qué hace realmente Carrillo Dynamics?",
@@ -630,7 +630,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Trabajan en inglés y español?",
-                a: "Sí. Sistemas, flujos y conversaciones pueden ir en inglés, español o ambos — una ventaja real en muchos mercados de oficios locales."
+                a: "Sí. Sistemas, flujos y conversaciones pueden ir en inglés, español o ambos, una ventaja real en muchos mercados de oficios locales."
             }
         ],
         articles: [
@@ -785,7 +785,7 @@ No estoy aquí para venderle un sitio bonito ni una moda. Estoy aquí para ayuda
             latencyValue: "MENOS CAOS",
             downloadPdf: "Imprimir",
             shareEntry: "Compartir",
-            backToArchive: "Volver a guías"
+            backToArchive: "Volver a las notas"
         }
     }
 };

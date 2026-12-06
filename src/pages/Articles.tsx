@@ -23,11 +23,11 @@ const ArticlesPage = () => {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-[#10b981]/10">
       <SEOManager
-        title={lang === "en" ? "Shop Guides" : "Guías del taller"}
+        title={lang === "en" ? "Shop Notes" : "Notas del taller"}
         description={
           lang === "en"
-            ? "Practical guides to keep more jobs, save time, and cut chaos in your shop."
-            : "Guías prácticas para conservar más trabajos, ahorrar tiempo y reducir el caos en su taller."
+            ? "Short notes for shop owners: keep more jobs, save time, cut chaos. Expand as you grow."
+            : "Notas cortas para dueños de taller: más trabajos, menos caos. Van creciendo con usted."
         }
       />
       <Navbar />
@@ -61,8 +61,8 @@ const ArticlesPage = () => {
             </h1>
             <p className="max-w-2xl text-lg font-medium leading-relaxed text-zinc-300 md:text-xl">
               {lang === "en"
-                ? "Money made. Time saved. Jobs paid. Practical reads for shop owners."
-                : "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Lecturas prácticas para dueños de taller."}
+                ? "Money made. Time saved. Jobs paid. Short notes for shop owners, written to earn the next job."
+                : "Dinero ganado. Tiempo ahorrado. Trabajos pagados. Notas cortas para dueños, hechas para ganar el siguiente trabajo."}
             </p>
           </div>
 

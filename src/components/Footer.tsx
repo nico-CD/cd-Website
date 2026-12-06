@@ -7,7 +7,7 @@ const Footer = () => {
   const { lang, t } = useTranslation();
 
   return (
-    <footer className="relative z-10 border-t border-border bg-background px-6 py-10 md:py-12 transition-colors duration-300">
+    <footer className="relative z-10 bg-[#07090c] px-6 pb-10 pt-8 md:pb-12 md:pt-10 transition-colors duration-300">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:gap-12 md:items-start">
         <div className="space-y-4">
           <div className="flex items-center gap-3">

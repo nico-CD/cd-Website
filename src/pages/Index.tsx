@@ -28,18 +28,13 @@ const Index = () => {
     };
 
     return (
-        <div className="bg-background min-h-screen text-foreground selection:bg-[#10b981]/10 font-sans overflow-x-hidden transition-colors duration-300">
+        <div className="min-h-screen bg-[#07090c] text-foreground selection:bg-[#10b981]/10 font-sans overflow-x-hidden transition-colors duration-300">
             <SEOManager />
             <Navbar />
 
-            <main id="main" tabIndex={-1}>
-            {/* SEGMENT 1: HERO */}
-            <section className="border-b border-foreground/5">
-                <Hero />
-            </section>
-
-            {/* SEGMENT 2 & 3: BELOW THE FOLD */}
-            <Suspense fallback={<div className="min-h-screen bg-background" />}>
+            <main id="main" tabIndex={-1} className="bg-[#07090c]">
+            <Hero />
+            <Suspense fallback={<div className="min-h-[40vh] bg-[#07090c]" />}>
                 <OfferSection />
                 <HowItWorks />
                 <VideoGate />

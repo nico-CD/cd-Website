@@ -1,9 +1,9 @@
-/** Canonical “what the call covers” — Book page is the home for this copy. */
+/** Canonical call covers. Book page is the home for this copy. */
 export const CALL_COVERS = {
   en: [
     {
       n: "1",
-      title: "Baseline Assessment",
+      title: "Baseline assessment",
       body: "Where jobs leak. What to fix first.",
     },
     {
@@ -13,7 +13,7 @@ export const CALL_COVERS = {
     },
     {
       n: "3",
-      title: "Path to live app.",
+      title: "Path to live app",
       body: "What ships. What you run. In order.",
     },
   ],
@@ -30,7 +30,7 @@ export const CALL_COVERS = {
     },
     {
       n: "3",
-      title: "Camino a la app en vivo.",
+      title: "Camino a la app en vivo",
       body: "Qué se entrega. Qué opera usted. En orden.",
     },
   ],

@@ -23,22 +23,26 @@ type SlamCtx = {
   replyTicket: number;
 };
 
+const EMPTY_RESET: Partial<SlamCtx> = {
+  missed: 8,
+  closeRate: 35,
+  ticket: 450,
+  people: 4,
+  hoursWk: 12,
+  workers: 2,
+  jobHours: 4,
+  pay: 35,
+  materials: 150,
+  margin: 20,
+  leadsDay: 6,
+  loseRate: 25,
+  replyTicket: 450,
+};
+
 const RESETS: Record<string, Partial<SlamCtx>> = {
-  empty: {
-    missed: 8,
-    closeRate: 35,
-    ticket: 450,
-    people: 4,
-    hoursWk: 12,
-    workers: 2,
-    jobHours: 4,
-    pay: 35,
-    materials: 150,
-    margin: 20,
-    leadsDay: 6,
-    loseRate: 25,
-    replyTicket: 450,
-  },
+  empty: EMPTY_RESET,
+  /** Bumped id so a prior "empty" session fire still shows the 5s copy. */
+  "empty-5s": EMPTY_RESET,
   missed_calls: { missed: 8 },
   close_rate: { closeRate: 35 },
   ticket: { ticket: 450 },
@@ -51,21 +55,7 @@ const RESETS: Record<string, Partial<SlamCtx>> = {
   pay: { pay: 35 },
   materials: { materials: 150 },
   margin: { margin: 20 },
-  combo: {
-    missed: 8,
-    closeRate: 35,
-    ticket: 450,
-    people: 4,
-    hoursWk: 12,
-    workers: 2,
-    jobHours: 4,
-    pay: 35,
-    materials: 150,
-    margin: 20,
-    leadsDay: 6,
-    loseRate: 25,
-    replyTicket: 450,
-  },
+  combo: { ...EMPTY_RESET },
 };
 
 export function resetForSlam(id: string): Partial<SlamCtx> {
@@ -92,11 +82,11 @@ function copy(
 export function emptyFieldSlam(lang: SlamLang): SlamCopy {
   return copy(
     lang === "en",
-    "empty",
+    "empty-5s",
     "Still there?",
     "¿Sigue ahí?",
-    "That was three Mississippis. An empty box doesn't run a shop. Punch in a real number, or we'll drop in a baseline so you can keep going.",
-    "Fueron tres Mississippis. Una casilla vacía no corre un taller. Ponga un número real, o le ponemos una base para que pueda seguir.",
+    "That was five Mississippis. An empty box doesn't run a shop. Punch in a real number, or we'll drop in a baseline so you can keep going.",
+    "Fueron cinco Mississippis. Una casilla vacía no corre un taller. Ponga un número real, o le ponemos una base para que pueda seguir.",
   );
 }
 

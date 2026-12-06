@@ -1,16 +1,354 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import {
-  Banknote,
-  Bell,
-  Briefcase,
-  Flame,
-  Frown,
-  Hourglass,
-  Smile,
-} from "lucide-react";
+import { Flame } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
+
+/** Illustrated bill — used in cash before/after metaphors. */
+function CashBill({
+  className = "",
+  tone = "good",
+}: {
+  className?: string;
+  tone?: "good" | "bad";
+}) {
+  const uid = useId().replace(/:/g, "");
+  const fillId = `billFill-${uid}`;
+  const good = tone === "good";
+  const ink = good ? "#ecfdf5" : "#ffe4e6";
+  const inkSoft = good ? "rgba(236,253,245,0.45)" : "rgba(255,228,230,0.4)";
+  const edge = good ? "#064e3b" : "#881337";
+  return (
+    <svg viewBox="0 0 160 78" className={className} aria-hidden>
+      <defs>
+        <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
+          {good ? (
+            <>
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="45%" stopColor="#10b981" />
+              <stop offset="100%" stopColor="#6ee7b7" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#9f1239" />
+              <stop offset="50%" stopColor="#e11d48" />
+              <stop offset="100%" stopColor="#fb7185" />
+            </>
+          )}
+        </linearGradient>
+      </defs>
+      {/* thickness / stack edge */}
+      <rect x="4" y="8" width="152" height="66" rx="8" fill={edge} opacity="0.9" />
+      {/* face */}
+      <rect x="0" y="0" width="152" height="66" rx="8" fill={`url(#${fillId})`} />
+      <rect
+        x="6"
+        y="6"
+        width="140"
+        height="54"
+        rx="5"
+        fill="none"
+        stroke={inkSoft}
+        strokeWidth="1.5"
+      />
+      {/* corner marks */}
+      <text x="14" y="22" fill={ink} fontSize="11" fontWeight="800" fontFamily="ui-sans-serif, system-ui">
+        $
+      </text>
+      <text
+        x="138"
+        y="56"
+        fill={ink}
+        fontSize="11"
+        fontWeight="800"
+        fontFamily="ui-sans-serif, system-ui"
+        textAnchor="end"
+      >
+        $
+      </text>
+      {/* seal */}
+      <circle cx="76" cy="33" r="14" fill="none" stroke={ink} strokeWidth="1.4" opacity="0.85" />
+      <circle cx="76" cy="33" r="8" fill="none" stroke={inkSoft} strokeWidth="1" />
+      <text
+        x="76"
+        y="37"
+        fill={ink}
+        fontSize="12"
+        fontWeight="800"
+        fontFamily="ui-sans-serif, system-ui"
+        textAnchor="middle"
+      >
+        $
+      </text>
+      {/* fine lines */}
+      <path d="M18 48h40M102 18h34" stroke={inkSoft} strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Stressed face — brows pinched, tense mouth, sweat. */
+function FaceStressed({ className = "" }: { className?: string }) {
+  const uid = useId().replace(/:/g, "");
+  const skinId = `stressSkin-${uid}`;
+  return (
+    <svg viewBox="0 0 120 120" className={className} aria-hidden>
+      <defs>
+        <radialGradient id={skinId} cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#fecdd3" />
+          <stop offset="70%" stopColor="#fda4af" />
+          <stop offset="100%" stopColor="#e11d48" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="48" fill={`url(#${skinId})`} />
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#ffe4e6" strokeWidth="2.5" opacity="0.55" />
+      {/* furrowed brows */}
+      <path
+        d="M28 44c8-10 18-8 24-2M92 44c-8-10-18-8-24-2"
+        fill="none"
+        stroke="#881337"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      {/* tense eyes */}
+      <path d="M34 58c6 5 14 5 20 0" fill="none" stroke="#881337" strokeWidth="3" strokeLinecap="round" />
+      <path d="M66 58c6 5 14 5 20 0" fill="none" stroke="#881337" strokeWidth="3" strokeLinecap="round" />
+      {/* frown */}
+      <path
+        d="M42 88c6-10 30-10 36 0"
+        fill="none"
+        stroke="#881337"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      {/* sweat */}
+      <path d="M96 38c0 8-6 12-6 12s-6-4-6-12a6 6 0 1 1 12 0z" fill="#67e8f9" opacity="0.9" />
+    </svg>
+  );
+}
+
+/** Calm face — soft eyes, easy smile. */
+function FaceCalm({ className = "" }: { className?: string }) {
+  const uid = useId().replace(/:/g, "");
+  const skinId = `calmSkin-${uid}`;
+  return (
+    <svg viewBox="0 0 120 120" className={className} aria-hidden>
+      <defs>
+        <radialGradient id={skinId} cx="50%" cy="40%" r="60%">
+          <stop offset="0%" stopColor="#d1fae5" />
+          <stop offset="65%" stopColor="#6ee7b7" />
+          <stop offset="100%" stopColor="#10b981" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="48" fill={`url(#${skinId})`} />
+      <circle cx="60" cy="60" r="48" fill="none" stroke="#ecfdf5" strokeWidth="2.5" opacity="0.5" />
+      {/* soft cheeks */}
+      <circle cx="34" cy="70" r="8" fill="#34d399" opacity="0.35" />
+      <circle cx="86" cy="70" r="8" fill="#34d399" opacity="0.35" />
+      {/* easy eyes */}
+      <path d="M32 56c6-7 16-7 22 0" fill="none" stroke="#064e3b" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M66 56c6-7 16-7 22 0" fill="none" stroke="#064e3b" strokeWidth="3.2" strokeLinecap="round" />
+      {/* smile */}
+      <path
+        d="M38 72c8 16 36 16 44 0"
+        fill="none"
+        stroke="#064e3b"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/** Job lead card — missed vs caught. */
+function JobLeadCard({
+  className = "",
+  tone = "good",
+  label = "HVAC",
+  amount = "$420",
+}: {
+  className?: string;
+  tone?: "good" | "bad";
+  label?: string;
+  amount?: string;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const fillId = `jobCard-${uid}`;
+  const good = tone === "good";
+  const ink = good ? "#ecfdf5" : "#ffe4e6";
+  const muted = good ? "rgba(236,253,245,0.5)" : "rgba(255,228,230,0.45)";
+  const accent = good ? "#6ee7b7" : "#fb7185";
+  return (
+    <svg viewBox="0 0 200 88" className={className} aria-hidden>
+      <defs>
+        <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
+          {good ? (
+            <>
+              <stop offset="0%" stopColor="#064e3b" />
+              <stop offset="55%" stopColor="#047857" />
+              <stop offset="100%" stopColor="#10b981" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#4c0519" />
+              <stop offset="55%" stopColor="#9f1239" />
+              <stop offset="100%" stopColor="#e11d48" />
+            </>
+          )}
+        </linearGradient>
+      </defs>
+      <rect x="2" y="6" width="196" height="80" rx="12" fill={good ? "#022c22" : "#4c0519"} opacity="0.85" />
+      <rect x="0" y="0" width="196" height="80" rx="12" fill={`url(#${fillId})`} />
+      <rect x="8" y="8" width="180" height="64" rx="8" fill="none" stroke={muted} strokeWidth="1.4" />
+      {/* briefcase glyph */}
+      <rect x="18" y="28" width="22" height="18" rx="3" fill="none" stroke={ink} strokeWidth="2" />
+      <path d="M24 28v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3" fill="none" stroke={ink} strokeWidth="2" />
+      <path d="M18 36h22" stroke={ink} strokeWidth="1.5" />
+      {/* copy lines */}
+      <text x="52" y="32" fill={ink} fontSize="13" fontWeight="800" fontFamily="ui-sans-serif, system-ui">
+        {label}
+      </text>
+      <rect x="52" y="40" width="72" height="5" rx="2.5" fill={muted} />
+      <rect x="52" y="50" width="48" height="4" rx="2" fill={muted} opacity="0.7" />
+      {/* amount chip */}
+      <rect x="136" y="28" width="48" height="24" rx="7" fill={accent} opacity="0.25" />
+      <text
+        x="160"
+        y="44"
+        fill={ink}
+        fontSize="12"
+        fontWeight="800"
+        fontFamily="ui-sans-serif, system-ui"
+        textAnchor="middle"
+      >
+        {amount}
+      </text>
+    </svg>
+  );
+}
+
+/** Illustrated hourglass with sand level 0–1. */
+function HourglassArt({
+  className = "",
+  tone = "bad",
+  sandTop = 0.55,
+  sandBottom = 0.25,
+}: {
+  className?: string;
+  tone?: "good" | "bad";
+  sandTop?: number;
+  sandBottom?: number;
+}) {
+  const uid = useId().replace(/:/g, "");
+  const glassId = `glass-${uid}`;
+  const sandId = `sand-${uid}`;
+  const good = tone === "good";
+  const frame = good ? "#064e3b" : "#881337";
+  const glassStroke = good ? "#a7f3d0" : "#fecdd3";
+  const sand = good ? "#34d399" : "#fb7185";
+  const topH = Math.max(2, 28 * sandTop);
+  const botH = Math.max(2, 28 * sandBottom);
+  return (
+    <svg viewBox="0 0 100 140" className={className} aria-hidden>
+      <defs>
+        <linearGradient id={glassId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={good ? "#ecfdf5" : "#fff1f2"} stopOpacity="0.2" />
+          <stop offset="100%" stopColor={good ? "#10b981" : "#e11d48"} stopOpacity="0.12" />
+        </linearGradient>
+        <linearGradient id={sandId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={sand} />
+          <stop offset="100%" stopColor={good ? "#059669" : "#9f1239"} />
+        </linearGradient>
+        <clipPath id={`topBulb-${uid}`}>
+          <path d="M22 22h56l-22 36H44L22 22z" />
+        </clipPath>
+        <clipPath id={`botBulb-${uid}`}>
+          <path d="M44 82h12l22 36H22L44 82z" />
+        </clipPath>
+      </defs>
+      {/* caps */}
+      <rect x="16" y="10" width="68" height="12" rx="3" fill={frame} />
+      <rect x="16" y="118" width="68" height="12" rx="3" fill={frame} />
+      {/* pillars */}
+      <rect x="18" y="20" width="6" height="100" rx="2" fill={frame} opacity="0.85" />
+      <rect x="76" y="20" width="6" height="100" rx="2" fill={frame} opacity="0.85" />
+      {/* glass outline */}
+      <path
+        d="M24 22h52l-22 38 22 38H24l22-38-22-38z"
+        fill={`url(#${glassId})`}
+        stroke={glassStroke}
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      {/* sand top */}
+      <g clipPath={`url(#topBulb-${uid})`}>
+        <rect x="22" y={58 - topH} width="56" height={topH} fill={`url(#${sandId})`} />
+      </g>
+      {/* sand bottom */}
+      <g clipPath={`url(#botBulb-${uid})`}>
+        <rect x="22" y={118 - botH} width="56" height={botH} fill={`url(#${sandId})`} />
+      </g>
+      {/* neck stream hint */}
+      <rect x="48" y="58" width="4" height="24" rx="1" fill={sand} opacity="0.55" />
+    </svg>
+  );
+}
+
+/** Grow font until the longest sample fills the container width (single line). */
+function useFitWidth(
+  samples: readonly string[],
+  deps: unknown[] = [],
+): { ref: RefObject<HTMLElement | null>; px: number } {
+  const ref = useRef<HTMLElement | null>(null);
+  const [px, setPx] = useState(40);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const fit = () => {
+      const width = el.clientWidth;
+      if (width < 40) return;
+
+      const { fontFamily, fontWeight, letterSpacing, textTransform } = getComputedStyle(el);
+      const transform = textTransform === "uppercase" ? (s: string) => s.toUpperCase() : (s: string) => s;
+      const space = letterSpacing === "normal" ? 0 : Number.parseFloat(letterSpacing) || 0;
+
+      let lo = 18;
+      let hi = Math.min(200, width * 0.58);
+      for (let i = 0; i < 24; i++) {
+        const mid = (lo + hi) / 2;
+        ctx.font = `${fontWeight} ${mid}px ${fontFamily}`;
+        let max = 0;
+        for (const raw of samples) {
+          const text = transform(raw);
+          const measured = ctx.measureText(text).width + Math.max(0, text.length - 1) * space;
+          if (measured > max) max = measured;
+        }
+        if (max <= width * 0.995) lo = mid;
+        else hi = mid;
+      }
+      setPx(Math.floor(lo * 10) / 10);
+    };
+
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener("resize", fit);
+    // Fonts may load after first paint — re-fit once ready.
+    document.fonts?.ready?.then(fit).catch(() => {});
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", fit);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- samples + explicit deps drive refits
+  }, [samples.join("\0"), ...deps]);
+
+  return { ref, px };
+}
 
 interface HeroProps {
   onContactClick?: () => void;
@@ -19,234 +357,263 @@ interface HeroProps {
 const PAIN_EN = ["Losing jobs?", "Bleeding cash?", "Hours gone?", "Always stressed?"] as const;
 const PAIN_ES = ["¿Trabajos perdidos?", "¿Sangrando dinero?", "¿Horas perdidas?", "¿Siempre estresado?"] as const;
 const ROTATE_MS = 7200;
-const FLIP_AFTER_MS = 3200;
+const RELIEF_AFTER_MS = 3200;
 
 type PairId = "jobs" | "cash" | "hours" | "stress";
+type Tone = "bad" | "good";
 
 const PAIRS: PairId[] = ["jobs", "cash", "hours", "stress"];
 
-function FaceShell({
-  tone,
-  children,
-}: {
-  tone: "bad" | "good";
-  children: ReactNode;
-}) {
+/** Soft atmospheric bloom behind free-floating figures — no card, no border.
+ *  Position with a static wrapper; animate only the inner node so Framer
+ *  transforms never clobber centering (that was shoving the glow down-right).
+ */
+function Atmosphere({ tone }: { tone: Tone }) {
   const bad = tone === "bad";
   return (
-    <div
-      className={`absolute inset-0 overflow-hidden rounded-2xl border ${
-        bad
-          ? "border-rose-400/35 bg-[#120a0c] shadow-[0_30px_80px_-28px_rgba(244,63,94,0.5)]"
-          : "border-[#10b981]/40 bg-[#0a1410] shadow-[0_30px_80px_-28px_rgba(16,185,129,0.55)]"
-      }`}
-      style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
-    >
-      <div
-        className={`pointer-events-none absolute inset-0 ${
-          bad
-            ? "bg-[radial-gradient(ellipse_at_30%_20%,rgba(244,63,94,0.28),transparent_55%)]"
-            : "bg-[radial-gradient(ellipse_at_70%_15%,rgba(16,185,129,0.28),transparent_55%)]"
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
+      <motion.div
+        className={`h-[280px] w-[280px] rounded-full blur-3xl md:h-[340px] md:w-[340px] ${
+          bad ? "bg-rose-500/40" : "bg-[#10b981]/28"
         }`}
+        animate={{ opacity: [0.55, 0.95, 0.65], scale: [0.94, 1.05, 0.98] }}
+        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
       />
-      <div className="relative flex h-full min-h-[340px] items-center justify-center p-8">
-        {children}
-      </div>
+      <motion.div
+        className={`absolute h-20 w-20 rounded-full blur-2xl ${
+          bad ? "bg-rose-400/35" : "bg-[#34d399]/25"
+        }`}
+        animate={{ opacity: [0.35, 0.7, 0.4], scale: [0.9, 1.12, 0.95] }}
+        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+      />
     </div>
   );
 }
 
-/** Losing jobs: card dissolves → phone keeps catching jobs */
+function Stage({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return (
+    <div className="relative flex min-h-[300px] w-full items-center justify-center sm:min-h-[340px]">
+      <Atmosphere tone={tone} />
+      <div className="relative z-10">{children}</div>
+    </div>
+  );
+}
+
+/** Losing jobs: lead slips away → jobs land on the board */
 function JobsBefore() {
   return (
-    <FaceShell tone="bad">
+    <Stage tone="bad">
       <div className="relative">
         <motion.div
-          className="rounded-xl border border-rose-300/40 bg-rose-500/15 px-6 py-5"
           animate={{
-            opacity: [1, 0.25, 0.85, 0.2],
-            scale: [1, 0.94, 0.9, 0.86],
-            x: [0, -6, 4, -10],
-            filter: ["blur(0px)", "blur(1px)", "blur(3px)", "blur(7px)"],
+            opacity: [1, 0.55, 0.25, 0.08],
+            x: [0, -10, 18, 42],
+            y: [0, 4, -6, -18],
+            rotate: [0, -4, 6, 12],
+            filter: ["blur(0px)", "blur(1px)", "blur(5px)", "blur(10px)"],
+            scale: [1, 0.97, 0.9, 0.82],
           }}
           transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Briefcase className="mx-auto h-14 w-14 text-rose-200" strokeWidth={1.5} />
-          <div className="mt-3 h-2 w-24 rounded-full bg-rose-200/40" />
-          <div className="mt-2 h-2 w-16 rounded-full bg-rose-200/25" />
+          <JobLeadCard
+            tone="bad"
+            label="LEAD"
+            amount="???"
+            className="h-28 w-[220px] drop-shadow-[0_14px_30px_rgba(225,29,72,0.35)] sm:h-32 sm:w-[240px]"
+          />
         </motion.div>
-        {[0, 1, 2].map((i) => (
+        {["✕", "✕", "✕"].map((mark, i) => (
           <motion.span
             key={i}
-            className="absolute text-2xl font-black text-rose-300/90"
-            style={{ right: -4 + i * 10, top: -6 }}
-            animate={{ opacity: [0, 1, 0], scale: [0.5, 1.15, 1.4], y: [0, -14, -28] }}
-            transition={{ duration: 1.8, delay: i * 0.45, repeat: Infinity }}
+            className="absolute text-2xl font-black text-rose-300"
+            style={{ right: -4 + i * 16, top: -6 + i * 4 }}
+            animate={{ opacity: [0, 1, 0], scale: [0.6, 1.2, 1.35], y: [0, -12, -28] }}
+            transition={{ duration: 1.6, delay: i * 0.35, repeat: Infinity }}
           >
-            ✦
+            {mark}
           </motion.span>
         ))}
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
+
+const CAUGHT_JOBS = [
+  { label: "HVAC", amount: "$420" },
+  { label: "Waste", amount: "$380" },
+  { label: "GC", amount: "$1.2k" },
+] as const;
 
 function JobsAfter() {
   return (
-    <FaceShell tone="good">
-      <div className="relative flex flex-col items-center">
-        <div className="relative rounded-[1.75rem] border border-[#10b981]/45 bg-black/50 px-5 pb-6 pt-4 shadow-inner">
-          <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-white/20" />
-          <div className="space-y-2">
-            {[0, 1, 2].map((i) => (
-              <motion.div
-                key={i}
-                className="flex items-center gap-2 rounded-lg border border-[#10b981]/35 bg-[#10b981]/15 px-3 py-2"
-                animate={{
-                  opacity: [0.35, 1, 1, 0.35],
-                  x: [18, 0, 0, -6],
-                  scale: [0.92, 1, 1, 0.96],
-                }}
-                transition={{
-                  duration: 3.2,
-                  delay: i * 0.55,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
+    <Stage tone="good">
+      <div className="relative flex w-[240px] flex-col items-stretch gap-2.5 sm:w-[260px]">
+        {CAUGHT_JOBS.map((job, i) => (
+          <motion.div
+            key={job.label}
+            style={{ zIndex: CAUGHT_JOBS.length - i }}
+            animate={{
+              opacity: [0, 1, 1, 1, 0],
+              y: [-32, 0, 0, 0, 10],
+              x: [40, 0, 0, 0, -4],
+              scale: [0.88, 1.03, 1, 1, 0.96],
+            }}
+            transition={{
+              duration: 4.4,
+              delay: i * 0.65,
+              repeat: Infinity,
+              times: [0, 0.14, 0.55, 0.82, 1],
+              ease: "easeOut",
+            }}
+          >
+            <div className="relative">
+              <JobLeadCard
+                tone="good"
+                label={job.label}
+                amount={job.amount}
+                className="h-auto w-full drop-shadow-[0_12px_24px_rgba(16,185,129,0.35)]"
+              />
+              <motion.span
+                className="absolute -right-1 -top-2 rounded-md bg-[#86efac] px-1.5 py-0.5 text-[9px] font-black tracking-wider text-emerald-950"
+                animate={{ scale: [0.8, 1.08, 1], opacity: [0, 1, 1] }}
+                transition={{ duration: 0.45, delay: i * 0.65 + 0.12, repeat: Infinity, repeatDelay: 3.95 }}
               >
-                <motion.span
-                  animate={{ scale: [1, 1.25, 1], opacity: [0.6, 1, 0.6] }}
-                  transition={{ duration: 1.4, delay: i * 0.2, repeat: Infinity }}
-                >
-                  <Bell className="h-4 w-4 text-[#86efac]" />
-                </motion.span>
-                <Briefcase className="h-4 w-4 text-[#10b981]" />
-                <div className="h-1.5 flex-1 rounded-full bg-[#10b981]/50" />
-              </motion.div>
-            ))}
-          </div>
-        </div>
+                NEW
+              </motion.span>
+            </div>
+          </motion.div>
+        ))}
         <motion.span
-          className="absolute -right-1 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-[#10b981] text-xs font-black text-zinc-950"
-          animate={{ scale: [1, 1.2, 1], rotate: [0, -6, 0] }}
-          transition={{ duration: 1.4, repeat: Infinity }}
+          className="mt-1 self-center text-sm font-black tracking-widest text-[#86efac]"
+          animate={{ opacity: [0.35, 1, 1, 0.35], scale: [0.92, 1.06, 1, 0.92] }}
+          transition={{ duration: 4.4, repeat: Infinity, times: [0, 0.35, 0.75, 1] }}
         >
-          3
+          +3
         </motion.span>
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
 
-/** Cash: burning stack → money stacking / settling */
+/** Cash: burning bill → bills stacking like blocks */
 function CashBefore() {
   return (
-    <FaceShell tone="bad">
+    <Stage tone="bad">
       <div className="relative">
         <motion.div
-          animate={{ rotate: [0, -3, 2, 0], y: [0, 2, 0] }}
-          transition={{ duration: 1.1, repeat: Infinity }}
+          animate={{ rotate: [0, -5, 4, 0], y: [0, 4, 0] }}
+          transition={{ duration: 1.15, repeat: Infinity }}
         >
-          <Banknote className="h-24 w-24 text-rose-200/90" strokeWidth={1.25} />
+          <CashBill tone="bad" className="h-28 w-[180px] drop-shadow-[0_12px_28px_rgba(225,29,72,0.35)] sm:h-32 sm:w-[200px]" />
         </motion.div>
         <motion.div
-          className="absolute -top-4 left-1/2 -translate-x-1/2"
-          animate={{ y: [-2, -14, -2], opacity: [0.7, 1, 0.55], scale: [1, 1.15, 0.95] }}
+          className="absolute -top-6 left-1/2 -translate-x-1/2"
+          animate={{ y: [-2, -18, -2], opacity: [0.75, 1, 0.55], scale: [1, 1.2, 0.95] }}
           transition={{ duration: 0.75, repeat: Infinity }}
         >
-          <Flame className="h-12 w-12 text-orange-400" fill="currentColor" />
+          <Flame className="h-14 w-14 text-orange-400" fill="currentColor" />
         </motion.div>
-        {[0, 1, 2].map((i) => (
+        {[0, 1, 2, 3].map((i) => (
           <motion.span
             key={i}
-            className="absolute left-1/2 h-2 w-2 rounded-full bg-orange-300/80"
-            style={{ marginLeft: (i - 1) * 10 }}
-            animate={{ y: [-8, -36], opacity: [0.9, 0], scale: [1, 0.4] }}
-            transition={{ duration: 0.9, delay: i * 0.2, repeat: Infinity }}
+            className="absolute left-1/2 h-2 w-2 rounded-full bg-orange-300/90"
+            style={{ marginLeft: (i - 1.5) * 14 }}
+            animate={{ y: [-8, -48], opacity: [0.95, 0], scale: [1, 0.3] }}
+            transition={{ duration: 0.95, delay: i * 0.16, repeat: Infinity }}
           />
         ))}
-        <motion.div
-          className="absolute inset-x-4 bottom-2 h-8 rounded-full bg-orange-500/30 blur-md"
-          animate={{ opacity: [0.35, 0.9, 0.35], scaleX: [0.8, 1.2, 0.85] }}
-          transition={{ duration: 0.95, repeat: Infinity }}
-        />
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
+
+const CASH_STACK = 5;
+const CASH_BILL_STEP = 30; // strip of each bill visible — stack, not a single blob
 
 function CashAfter() {
   return (
-    <FaceShell tone="good">
-      <div className="relative flex items-end gap-1">
-        {[0, 1, 2, 3].map((i) => (
-          <motion.div
-            key={i}
-            className="rounded-md border border-[#10b981]/40 bg-[#10b981]/20 p-2"
-            animate={{
-              y: [10, 0, 0, 2, 0],
-              opacity: [0.4, 1, 1, 1, 1],
-              scale: [0.92, 1, 1.03, 1, 1],
-            }}
-            transition={{
-              duration: 3.4,
-              delay: i * 0.28,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{ marginBottom: i * 6 }}
-          >
-            <Banknote className="h-10 w-10 text-[#86efac]" strokeWidth={1.4} />
-          </motion.div>
-        ))}
+    <Stage tone="good">
+      <div className="relative h-[280px] w-[200px]">
+        <motion.div
+          className="absolute bottom-4 left-1/2 h-4 w-28 -translate-x-1/2 rounded-full bg-[#10b981]/35 blur-md"
+          animate={{
+            opacity: [0.12, 0.35, 0.55, 0.7, 0.7, 0.12],
+            scaleX: [0.5, 0.7, 0.9, 1.05, 1.05, 0.5],
+          }}
+          transition={{ duration: 5.2, repeat: Infinity, times: [0, 0.18, 0.36, 0.55, 0.85, 1] }}
+        />
+        {Array.from({ length: CASH_STACK }, (_, i) => {
+          const restBottom = 24 + i * CASH_BILL_STEP;
+          return (
+            <motion.div
+              key={i}
+              className="absolute left-1/2 w-[168px] -translate-x-1/2 sm:w-[180px]"
+              style={{ bottom: restBottom, zIndex: i + 1 }}
+              animate={{
+                y: [-(190 - i * 12), 0, 0, 0],
+                opacity: [0, 1, 1, 0],
+                scale: [0.92, 1.04, 1, 1],
+              }}
+              transition={{
+                duration: 5.2,
+                delay: i * 0.4,
+                repeat: Infinity,
+                times: [0, 0.15, 0.8, 1],
+                ease: "easeOut",
+              }}
+            >
+              <CashBill
+                tone="good"
+                className="h-auto w-full drop-shadow-[0_10px_18px_rgba(16,185,129,0.28)]"
+              />
+            </motion.div>
+          );
+        })}
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
 
-/** Hours: spilling hourglass → rising progress bar */
+/** Hours: sand spilling out → time banked and climbing */
 const SAND_GRAINS = [
-  { x: -6, delay: 0, dur: 1.1 },
-  { x: 2, delay: 0.12, dur: 1.25 },
-  { x: 10, delay: 0.05, dur: 1.05 },
-  { x: -12, delay: 0.22, dur: 1.35 },
-  { x: 6, delay: 0.18, dur: 1.15 },
-  { x: -2, delay: 0.32, dur: 1.2 },
-  { x: 14, delay: 0.28, dur: 1.4 },
-  { x: -16, delay: 0.4, dur: 1.1 },
-  { x: 0, delay: 0.48, dur: 1.3 },
-  { x: 8, delay: 0.55, dur: 1.15 },
+  { x: -10, delay: 0, dur: 1.05 },
+  { x: 2, delay: 0.1, dur: 1.2 },
+  { x: 12, delay: 0.04, dur: 1.0 },
+  { x: -16, delay: 0.2, dur: 1.3 },
+  { x: 8, delay: 0.16, dur: 1.1 },
+  { x: -4, delay: 0.28, dur: 1.15 },
+  { x: 16, delay: 0.24, dur: 1.35 },
+  { x: -20, delay: 0.36, dur: 1.05 },
+  { x: 0, delay: 0.44, dur: 1.25 },
+  { x: 10, delay: 0.5, dur: 1.1 },
 ] as const;
 
 function HoursBefore() {
   return (
-    <FaceShell tone="bad">
-      <div className="relative flex h-[220px] w-[160px] flex-col items-center">
+    <Stage tone="bad">
+      <div className="relative flex h-[260px] w-[200px] flex-col items-center">
         <motion.div
           className="relative z-10"
-          animate={{ rotate: [12, 22, 12], y: [0, 3, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ rotate: [14, 26, 14], y: [0, 4, 0] }}
+          transition={{ duration: 1.7, repeat: Infinity, ease: "easeInOut" }}
         >
-          <Hourglass className="h-28 w-28 text-rose-200" strokeWidth={1.25} />
-          {/* draining sand in the glass */}
-          <motion.div
-            className="pointer-events-none absolute left-1/2 top-[42%] h-8 w-1 -translate-x-1/2 rounded-full bg-rose-300/70"
-            animate={{ opacity: [0.2, 0.9, 0.2], scaleY: [0.4, 1, 0.5] }}
-            transition={{ duration: 0.7, repeat: Infinity }}
+          <HourglassArt
+            tone="bad"
+            sandTop={0.7}
+            sandBottom={0.15}
+            className="h-44 w-32 drop-shadow-[0_16px_32px_rgba(225,29,72,0.35)] sm:h-48 sm:w-36"
           />
         </motion.div>
-
-        {/* spill stream */}
-        <div className="absolute left-1/2 top-[58%] h-[120px] w-24 -translate-x-1/2">
+        <div className="absolute left-1/2 top-[58%] h-[120px] w-32 -translate-x-1/2">
           {SAND_GRAINS.map((g, i) => (
             <motion.span
               key={i}
-              className="absolute left-1/2 top-0 h-1.5 w-1.5 rounded-full bg-rose-300/90"
+              className="absolute left-1/2 top-0 h-2 w-2 rounded-full bg-rose-300"
               style={{ marginLeft: g.x }}
               animate={{
                 y: [0, 110],
                 opacity: [0, 1, 1, 0],
-                scale: [0.6, 1, 0.8, 0.4],
+                scale: [0.5, 1, 0.85, 0.35],
               }}
               transition={{
                 duration: g.dur,
@@ -256,160 +623,139 @@ function HoursBefore() {
               }}
             />
           ))}
-          <motion.div
-            className="absolute bottom-0 left-1/2 h-6 w-16 -translate-x-1/2 rounded-full bg-rose-500/35 blur-md"
-            animate={{ opacity: [0.3, 0.75, 0.3], scaleX: [0.7, 1.15, 0.8] }}
-            transition={{ duration: 1.1, repeat: Infinity }}
-          />
         </div>
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
 
 function HoursAfter() {
   return (
-    <FaceShell tone="good">
-      <div className="relative flex h-[220px] items-end gap-5">
+    <Stage tone="good">
+      <div className="relative flex h-[260px] items-end gap-5 sm:gap-7">
         <motion.div
           className="mb-2 self-center"
-          animate={{ opacity: [0.35, 0.12, 0.2], rotate: [12, 0, 0], scale: [1, 0.88, 0.9] }}
-          transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ rotate: [8, 0, 0], opacity: [0.55, 1, 1], scale: [0.92, 1, 1] }}
+          transition={{ duration: 4.4, repeat: Infinity, times: [0, 0.28, 1], ease: "easeOut" }}
         >
-          <Hourglass className="h-16 w-16 text-[#86efac]/50" strokeWidth={1.3} />
+          <HourglassArt
+            tone="good"
+            sandTop={0.12}
+            sandBottom={0.85}
+            className="h-40 w-28 drop-shadow-[0_14px_28px_rgba(16,185,129,0.35)] sm:h-44 sm:w-32"
+          />
         </motion.div>
 
-        <div className="relative flex h-full flex-col items-center justify-end">
-          <div className="relative h-[200px] w-11 overflow-hidden rounded-full border border-[#10b981]/45 bg-white/5">
-            <motion.div
-              className="absolute inset-x-0 bottom-0 rounded-full bg-gradient-to-t from-[#059669] via-[#10b981] to-[#6ee7b7]"
-              animate={{ height: ["12%", "88%", "88%", "70%", "88%"] }}
-              transition={{ duration: 3.6, repeat: Infinity, ease: [0.22, 1, 0.36, 1] }}
-            />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <motion.span
-                key={i}
-                className="absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#86efac]"
-                animate={{
-                  top: ["10%", `${78 - i * 12}%`],
-                  opacity: [0, 1, 0],
-                }}
-                transition={{
-                  duration: 1.4,
-                  delay: 0.18 * i,
-                  repeat: Infinity,
-                  ease: "easeOut",
-                }}
+        <div className="relative flex h-full flex-col items-center justify-end pb-2">
+          {/* Gauge frame */}
+          <div className="relative h-[200px] w-14 overflow-hidden rounded-2xl border border-[#10b981]/35 bg-gradient-to-b from-white/[0.07] to-[#064e3b]/40 shadow-[inset_0_0_24px_rgba(16,185,129,0.12)]">
+            {/* tick marks */}
+            {[18, 36, 54, 72, 90].map((top) => (
+              <span
+                key={top}
+                className="absolute right-1.5 h-px w-2.5 bg-[#86efac]/45"
+                style={{ top: `${top}%` }}
               />
             ))}
+            <motion.div
+              className="absolute inset-x-1 bottom-1 rounded-xl bg-gradient-to-t from-[#047857] via-[#10b981] to-[#a7f3d0]"
+              animate={{
+                height: ["10%", "34%", "58%", "82%", "94%", "94%", "10%"],
+                filter: [
+                  "brightness(0.75)",
+                  "brightness(0.9)",
+                  "brightness(1.05)",
+                  "brightness(1.2)",
+                  "brightness(1.35)",
+                  "brightness(1.4)",
+                  "brightness(0.75)",
+                ],
+                boxShadow: [
+                  "0 0 0 rgba(16,185,129,0)",
+                  "0 0 14px rgba(16,185,129,0.2)",
+                  "0 0 20px rgba(16,185,129,0.35)",
+                  "0 0 28px rgba(52,211,153,0.45)",
+                  "0 0 34px rgba(167,243,208,0.55)",
+                  "0 0 38px rgba(167,243,208,0.65)",
+                  "0 0 0 rgba(16,185,129,0)",
+                ],
+              }}
+              transition={{
+                duration: 4.4,
+                repeat: Infinity,
+                times: [0, 0.2, 0.4, 0.6, 0.78, 0.9, 1],
+                ease: "easeOut",
+              }}
+            />
           </div>
-          <motion.div
-            className="mt-3 h-1.5 w-14 rounded-full bg-[#10b981]/55"
-            animate={{ scaleX: [0.55, 1, 0.9, 1], opacity: [0.5, 1, 0.85, 1] }}
-            transition={{ duration: 2.4, repeat: Infinity }}
-          />
+          <motion.span
+            className="mt-2 text-[10px] font-black tracking-widest text-[#86efac]"
+            animate={{ opacity: [0.4, 0.85, 1, 1, 0.4] }}
+            transition={{ duration: 4.4, repeat: Infinity, times: [0, 0.35, 0.7, 0.9, 1] }}
+          >
+            SAVED
+          </motion.span>
         </div>
       </div>
-    </FaceShell>
+    </Stage>
   );
 }
 
-/** Stress: rattled frown → calm living smile */
+/** Stress: rattled face → calm face */
 function StressBefore() {
   return (
-    <FaceShell tone="bad">
-      <motion.div
-        animate={{
-          y: [0, -5, 3, -4, 0],
-          rotate: [0, -6, 5, -3, 0],
-          scale: [1, 1.04, 0.97, 1.02, 1],
-        }}
-        transition={{ duration: 1.15, repeat: Infinity }}
-      >
-        <Frown className="h-32 w-32 text-rose-200" strokeWidth={1.2} />
-      </motion.div>
-      <motion.div
-        className="pointer-events-none absolute inset-x-16 top-16 h-20 rounded-full bg-rose-500/20 blur-2xl"
-        animate={{ opacity: [0.2, 0.65, 0.25] }}
-        transition={{ duration: 1.1, repeat: Infinity }}
-      />
-    </FaceShell>
+    <Stage tone="bad">
+      <div className="relative">
+        <motion.div
+          animate={{
+            y: [0, -7, 5, -6, 0],
+            rotate: [0, -8, 7, -5, 0],
+            scale: [1, 1.04, 0.97, 1.03, 1],
+          }}
+          transition={{ duration: 1.05, repeat: Infinity }}
+        >
+          <FaceStressed className="h-40 w-40 drop-shadow-[0_16px_36px_rgba(225,29,72,0.4)] sm:h-44 sm:w-44" />
+        </motion.div>
+        {/* extra sweat beads flying off */}
+        {[0, 1].map((i) => (
+          <motion.span
+            key={i}
+            className="absolute h-2.5 w-2 rounded-full bg-cyan-300/90"
+            style={{ right: 18 + i * 10, top: 28 }}
+            animate={{ x: [0, 14 + i * 8], y: [0, 22 + i * 10], opacity: [0.9, 0], scale: [1, 0.4] }}
+            transition={{ duration: 0.85, delay: i * 0.25, repeat: Infinity }}
+          />
+        ))}
+      </div>
+    </Stage>
   );
 }
 
 function StressAfter() {
   return (
-    <FaceShell tone="good">
+    <Stage tone="good">
       <motion.div
         animate={{
-          scale: [0.96, 1.04, 1, 1.03, 1],
+          scale: [0.97, 1.04, 1, 1.02, 1],
           y: [4, 0, 0, -2, 0],
-          rotate: [0, -2, 0, 2, 0],
         }}
-        transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+        transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
       >
-        <Smile className="h-32 w-32 text-[#86efac]" strokeWidth={1.2} />
+        <FaceCalm className="h-40 w-40 drop-shadow-[0_16px_36px_rgba(16,185,129,0.4)] sm:h-44 sm:w-44" />
       </motion.div>
-      <motion.div
-        className="pointer-events-none absolute inset-x-12 bottom-14 h-16 rounded-full bg-[#10b981]/25 blur-2xl"
-        animate={{ opacity: [0.25, 0.55, 0.3], scaleX: [0.8, 1.1, 0.9] }}
-        transition={{ duration: 2.6, repeat: Infinity }}
-      />
-    </FaceShell>
+    </Stage>
   );
 }
 
-function PairFaces({ id, flipped }: { id: PairId; flipped: boolean }) {
-  const before =
-    id === "jobs" ? (
-      <JobsBefore />
-    ) : id === "cash" ? (
-      <CashBefore />
-    ) : id === "hours" ? (
-      <HoursBefore />
-    ) : (
-      <StressBefore />
-    );
-  const after =
-    id === "jobs" ? (
-      <JobsAfter />
-    ) : id === "cash" ? (
-      <CashAfter />
-    ) : id === "hours" ? (
-      <HoursAfter />
-    ) : (
-      <StressAfter />
-    );
-
-  return (
-    <motion.div
-      className="relative min-h-[340px] w-full"
-      style={{ transformStyle: "preserve-3d" }}
-      animate={{ rotateY: flipped ? 180 : 0 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div
-        className="absolute inset-0"
-        style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
-      >
-        {before}
-      </div>
-      <div
-        className="absolute inset-0"
-        style={{
-          backfaceVisibility: "hidden",
-          WebkitBackfaceVisibility: "hidden",
-          transform: "rotateY(180deg)",
-        }}
-      >
-        {after}
-      </div>
-    </motion.div>
-  );
+function pairScene(id: PairId, relief: boolean) {
+  if (id === "jobs") return relief ? <JobsAfter /> : <JobsBefore />;
+  if (id === "cash") return relief ? <CashAfter /> : <CashBefore />;
+  if (id === "hours") return relief ? <HoursAfter /> : <HoursBefore />;
+  return relief ? <StressAfter /> : <StressBefore />;
 }
 
-/** Pain-synced flip: before → after imagery only. */
-function ShopFlipCard({
+/** Free-floating before → after morph. No card flip, no shell. */
+function HeroMetaphor({
   pairIndex,
   reduceMotion,
 }: {
@@ -417,34 +763,31 @@ function ShopFlipCard({
   reduceMotion: boolean;
 }) {
   const pair = PAIRS[pairIndex % PAIRS.length];
-  const [flipped, setFlipped] = useState(reduceMotion);
+  const [relief, setRelief] = useState(reduceMotion);
 
   useEffect(() => {
     if (reduceMotion) {
-      setFlipped(true);
+      setRelief(true);
       return;
     }
-    setFlipped(false);
-    const id = window.setTimeout(() => setFlipped(true), FLIP_AFTER_MS);
+    setRelief(false);
+    const id = window.setTimeout(() => setRelief(true), RELIEF_AFTER_MS);
     return () => window.clearTimeout(id);
   }, [pairIndex, reduceMotion]);
 
   return (
-    <div className="relative mx-auto w-full max-w-sm md:mx-0 md:max-w-md md:justify-self-end">
-      <div className="pointer-events-none absolute -inset-8 rounded-full bg-[#10b981]/20 blur-3xl md:-inset-12" />
-      <div className="relative" style={{ perspective: "1200px" }}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={pair}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <PairFaces id={pair} flipped={flipped} />
-          </motion.div>
-        </AnimatePresence>
-      </div>
+    <div className="relative mx-auto w-full max-w-md md:mx-0 md:justify-self-end">
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={`${pair}-${relief ? "after" : "before"}`}
+          initial={{ opacity: 0, scale: 0.94, filter: "blur(6px)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+          exit={{ opacity: 0, scale: 1.03, filter: "blur(8px)" }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {pairScene(pair, relief)}
+        </motion.div>
+      </AnimatePresence>
     </div>
   );
 }
@@ -475,20 +818,24 @@ const Hero = (_props: HeroProps) => {
     return () => window.clearInterval(id);
   }, [reduceMotion, pains.length]);
 
-  const longestPain = pains.reduce((a, b) => (a.length >= b.length ? a : b), pains[0]);
+  const activePain = pains[index];
+  const support = en ? "We got your back." : "Aquí estamos.";
+  // Fit the live line so each pain stretches to the full column width.
+  const { ref: painFitRef, px: painPx } = useFitWidth([activePain], [lang, index]);
+  const { ref: supportFitRef, px: supportPx } = useFitWidth([support], [lang]);
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#07090c] md:min-h-[92vh]">
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden md:min-h-[88vh]">
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 55% 70% at 85% 45%, rgba(16,185,129,0.22) 0%, transparent 58%), radial-gradient(ellipse 40% 45% at 8% 70%, rgba(39,52,68,0.55) 0%, transparent 50%), linear-gradient(155deg, #0a0d11 0%, #121820 42%, #0b1016 100%)",
+            "radial-gradient(ellipse 55% 70% at 85% 45%, rgba(16,185,129,0.22) 0%, transparent 58%), radial-gradient(ellipse 40% 45% at 8% 70%, rgba(39,52,68,0.55) 0%, transparent 50%)",
         }}
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay"
+        className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
         style={{
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
@@ -496,64 +843,73 @@ const Hero = (_props: HeroProps) => {
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-6 pb-16 pt-24 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-12 md:pb-16 md:pt-28 lg:gap-16">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          className="max-w-2xl"
-        >
-          <h1 className="w-full font-display uppercase leading-[0.95] hyphens-none [overflow-wrap:normal] [word-break:normal]">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-5 px-6 pb-10 pt-24 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-x-12 md:gap-y-0 md:pb-12 md:pt-28 lg:gap-x-16">
+        {/*
+          Mobile: `contents` lets children participate in the parent grid with order
+          (headline → metaphor → subtext → CTAs).
+          Desktop: becomes one flex stack beside the metaphor — no stretched row gaps.
+        */}
+        <div className="contents md:col-start-1 md:row-start-1 md:flex md:flex-col md:self-center">
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7 }}
+            className="order-1 w-full min-w-0 font-display uppercase leading-[0.92] tracking-normal hyphens-none [overflow-wrap:normal] [word-break:normal]"
+          >
             <span
-              className={`relative block font-black tracking-normal text-white ${
-                en
-                  ? "text-[clamp(1.85rem,6.5vw,4.25rem)] sm:text-5xl lg:text-6xl xl:text-7xl"
-                  : "text-[clamp(1.55rem,5.5vw,3.1rem)] sm:text-4xl lg:text-5xl"
-              }`}
+              ref={painFitRef as RefObject<HTMLSpanElement>}
+              className="relative block w-full whitespace-nowrap font-black text-white"
+              style={{ fontSize: `${painPx}px` }}
               aria-live="polite"
             >
               <span className="invisible block" aria-hidden>
-                {longestPain}
+                {activePain}
               </span>
               {reduceMotion ? (
                 <span className="absolute inset-x-0 top-0 block">{pains[0]}</span>
               ) : (
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={pains[index]}
+                    key={activePain}
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.28, ease: "easeInOut" }}
                     className="absolute inset-x-0 top-0 block"
                   >
-                    {pains[index]}
+                    {activePain}
                   </motion.span>
                 </AnimatePresence>
               )}
             </span>
             <span
-              className={`mt-3 block font-black tracking-normal text-[#10b981] ${
-                en
-                  ? "text-[clamp(1.55rem,5.8vw,3.25rem)] sm:text-4xl lg:text-5xl xl:text-6xl"
-                  : "text-[clamp(1.4rem,5vw,2.6rem)] sm:text-3xl lg:text-4xl xl:text-5xl"
-              }`}
+              ref={supportFitRef as RefObject<HTMLSpanElement>}
+              className="mt-2 block w-full whitespace-nowrap font-black text-[#10b981] md:mt-3"
+              style={{ fontSize: `${supportPx}px` }}
             >
-              {en ? "We got your back." : "Aquí estamos."}
+              {support}
             </span>
-          </h1>
+          </motion.h1>
 
-          <p
-            className={`mt-6 max-w-xl font-medium leading-snug text-zinc-200 sm:mt-7 md:mt-8 ${
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.12 }}
+            className={`order-3 max-w-xl font-medium leading-snug text-zinc-200 md:mt-7 lg:mt-8 ${
               en ? "text-lg md:text-xl" : "text-base md:text-lg"
             }`}
           >
             {en
               ? "We build the shop apps for trades. Your clients book without the phone tag and you run the work from one job board."
               : "Armamos las apps de taller para oficios. Sus clientes agendan sin el teléfono y usted corre el trabajo desde un tablero."}
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex w-full max-w-md flex-col items-stretch gap-5 sm:mt-8 sm:max-w-none sm:flex-row sm:items-center sm:gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.18 }}
+            className="order-4 mt-2 flex w-full max-w-md flex-col items-stretch gap-5 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 md:mt-8"
+          >
             <Link
               to="/book"
               className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-lg font-bold uppercase text-zinc-950 shadow-[0_12px_40px_rgba(16,185,129,0.28)] transition-colors hover:bg-[#0ea672]"
@@ -566,17 +922,17 @@ const Hero = (_props: HeroProps) => {
             >
               {en ? "Try a demo" : "Pruebe un demo"}
             </a>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.75, delay: 0.12 }}
-          className="mt-2 md:mt-0"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.08 }}
+          className="order-2 md:col-start-2 md:row-start-1 md:self-center"
           aria-hidden
         >
-          <ShopFlipCard pairIndex={index} reduceMotion={reduceMotion} />
+          <HeroMetaphor pairIndex={index} reduceMotion={reduceMotion} />
         </motion.div>
       </div>
     </section>

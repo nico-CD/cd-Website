@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ExternalLink, HardHat, Languages, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
-import { InlineWidget } from "react-calendly";
+import { HardHat, Languages, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
+import { CalBooking } from "@/components/CalBooking";
 import { useTranslation } from "@/components/LanguageProvider";
+import { CALL_COVERS } from "@/data/callCovers";
 import { DEMO_HUB_URL, TRADE_LINKS, hubTradeUrl } from "@/data/trades";
 
 const TRADE_ICONS: Record<string, typeof Snowflake> = {
@@ -16,8 +17,18 @@ const TRADE_ICONS: Record<string, typeof Snowflake> = {
   custom: Wrench,
 };
 
+const TRADE_ACCENT: Record<string, string> = {
+  hvac: "group-hover:border-sky-400/50",
+  waste: "group-hover:border-amber-400/50",
+  construction: "group-hover:border-orange-400/50",
+  landscaping: "group-hover:border-lime-400/50",
+  custom: "group-hover:border-[#10b981]/50",
+};
+
 /** Unlisted YouTube walk-through for business-card QR scanners. */
 const DEMO_VIDEO_ID = "0dcWE4plkrY";
+
+const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * QR-only landing. Not linked from the public homepage.
@@ -26,16 +37,10 @@ const DEMO_VIDEO_ID = "0dcWE4plkrY";
 const Start = () => {
   const { lang, setLanguage } = useTranslation();
   const [searchParams] = useSearchParams();
-  const [calendlyHeight, setCalendlyHeight] = useState(630);
-
-  useEffect(() => {
-    const syncHeight = () => {
-      setCalendlyHeight(window.innerWidth < 640 ? 720 : window.innerWidth < 768 ? 680 : 630);
-    };
-    syncHeight();
-    window.addEventListener("resize", syncHeight);
-    return () => window.removeEventListener("resize", syncHeight);
-  }, []);
+  const en = lang === "en";
+  const covers = CALL_COVERS[en ? "en" : "es"];
+  const demos = TRADE_LINKS.filter((t) => t.id !== "custom");
+  const custom = TRADE_LINKS.find((t) => t.id === "custom");
 
   const hubHome = useMemo(() => {
     const url = new URL(DEMO_HUB_URL);
@@ -46,88 +51,106 @@ const Start = () => {
     return url.toString();
   }, [searchParams]);
 
-  const copy =
-    lang === "en"
-      ? {
-          title: "Watch the demo.",
-          titleAccent: "Book a call.",
-          subtitle:
-            "70-second walkthrough of the shop apps we engineer for local operators. Then book a call or open our five live demos.",
-          videoTitle: "Carrillo Dynamics demo walk-through",
-          bookPrimary: "Book a call",
-          demosEyebrow: "Pick your trade.",
-          demosBody: "Don't see yours? Reach out. We make it custom.",
-          openHub: "Build yours.",
-          bookTitleLead: "Book your",
-          bookTitleAccent: "15-min call",
-          bookBody:
-            "We'll map the bottlenecks and lock your shop-app baseline: the site customers use, and the phone board you use to run the shop. Most go live in 7-14 days.",
-          langToggle: "ES",
-        }
-      : {
-          title: "Vea el demo.",
-          titleAccent: "Agende una llamada.",
-          subtitle:
-            "Recorrido de 70 segundos de las apps que armamos para operadores locales. Luego agende una llamada o abra nuestros cinco demos en vivo.",
-          videoTitle: "Recorrido demo de Carrillo Dynamics",
-          bookPrimary: "Agende su llamada",
-          demosEyebrow: "Elija su oficio.",
-          demosBody: "¿No ve el suyo? Escribanos. Lo hacemos a medida.",
-          openHub: "Construya la suya.",
-          bookTitleLead: "Agende su",
-          bookTitleAccent: "llamada de 15 min",
-          bookBody:
-            "Vemos los cuellos de botella y fijamos la base de su app de taller: el sitio donde el cliente pide, y el tablero en el teléfono con el que usted corre el taller. La mayoría sale en 7-14 días.",
-          langToggle: "EN",
-        };
+  const copy = en
+    ? {
+        subtitle:
+          "Seventy seconds on the shop apps we build for local operators. Then book a call or try a live trade demo.",
+        videoTitle: "Carrillo Dynamics demo walk-through",
+        bookCta: "Book a call",
+        bookLead: "Fifteen minutes. Shop app made for you.",
+        bookPitch: "No pitch deck.",
+        pickTime: "Pick a time",
+        demosTitle: "Pick your trade.",
+        demosAccent: "Try a shop app.",
+        demosBody: "Don't see yours? Reach out. We make it custom.",
+        buildYours: "Build yours.",
+        langToggle: "ES",
+        langAria: "Switch language to Spanish (ES)",
+      }
+    : {
+        subtitle:
+          "Setenta segundos de las apps que armamos para operadores locales. Luego agende una llamada o pruebe un demo en vivo.",
+        videoTitle: "Recorrido demo de Carrillo Dynamics",
+        bookCta: "Agende su llamada",
+        bookLead: "Quince minutos. App de taller hecha para usted.",
+        bookPitch: "Sin presentación de ventas.",
+        pickTime: "Elija una hora",
+        demosTitle: "Elija su oficio.",
+        demosAccent: "Pruebe una app.",
+        demosBody: "¿No ve el suyo? Escribanos. Lo hacemos a medida.",
+        buildYours: "Construya la suya.",
+        langToggle: "EN",
+        langAria: "Cambiar idioma a inglés (EN)",
+      };
 
   const scrollToBook = () => {
     document.getElementById("book")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground selection:bg-[#10b981]/10">
+    <div className="min-h-screen overflow-x-hidden bg-[#07090c] font-sans text-foreground selection:bg-[#10b981]/10">
       <SEOManager isNoindex={true} />
 
-      <header className="sticky top-0 z-50 flex h-14 items-center border-b border-[#27272A] bg-background/90 px-4 backdrop-blur-md sm:h-16 sm:px-6">
-        <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2">
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-8 w-8 shrink-0 sm:h-9 sm:w-9" />
-            <span className="truncate font-display text-base font-black tracking-tighter sm:text-lg">
-              CARRILLO <span className="text-[#10b981]">DYNAMICS</span>
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl">
+        <div className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-6 sm:py-4 md:px-8">
+          <a href="#main" className="group flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden sm:h-10 sm:w-10">
+              <img
+                src="/bull_PNGs/vect.bull.svg"
+                alt=""
+                className="h-full w-full object-contain transition-transform group-hover:scale-105"
+              />
+            </div>
+            <span className="truncate text-[11px] font-black uppercase tracking-[0.2em] text-foreground sm:text-xs">
+              Carrillo Dynamics
             </span>
-          </div>
+          </a>
           <button
             type="button"
-            onClick={() => setLanguage(lang === "en" ? "es" : "en")}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-white/15 px-3 py-1.5 text-[10px] font-black uppercase tracking-wider text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-[#10b981]"
+            aria-label={copy.langAria}
+            onClick={() => setLanguage(en ? "es" : "en")}
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border border-zinc-800 px-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400 transition-all hover:border-[#10b981] hover:bg-zinc-900/50 hover:text-white"
           >
-            <Languages className="h-3.5 w-3.5" />
+            <Languages className="h-3.5 w-3.5" aria-hidden />
             {copy.langToggle}
           </button>
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="relative z-10">
-        <div
-          className="pointer-events-none absolute inset-0 bg-repeat opacity-[0.22]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M 24 0 L 0 0 0 24' fill='none' stroke='%2310b981' stroke-width='0.6' stroke-opacity='0.45'/%3E%3C/svg%3E")`,
-          }}
-        />
-        <div className="pointer-events-none absolute left-1/2 top-20 h-64 w-[28rem] -translate-x-1/2 rounded-full bg-[#10b981]/10 blur-[90px]" />
+      <main id="main" tabIndex={-1} className="relative z-10 bg-[#07090c]">
+        {/* Hero: brand + one line + video + CTA */}
+        <section className="relative overflow-hidden px-6 pb-16 pt-28 md:pb-24 md:pt-36">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 48% 38% at 14% 16%, rgba(16,185,129,0.14) 0%, transparent 58%), radial-gradient(ellipse 42% 40% at 88% 22%, rgba(16,185,129,0.1) 0%, transparent 62%)",
+            }}
+            aria-hidden
+          />
 
-        <section className="relative px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-14">
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <h1 className="font-display text-5xl font-black uppercase leading-[0.92] tracking-tighter sm:text-6xl md:text-7xl">
-              <span className="block text-foreground">{copy.title}</span>
-              <span className="mt-3 block text-[#10b981]">{copy.titleAccent}</span>
+          <motion.div
+            className="relative z-10 mx-auto max-w-3xl"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, ease }}
+          >
+            <h1 className="text-center font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+              {en ? (
+                <>
+                  Watch the <span className="text-[#10b981]">demo.</span>
+                </>
+              ) : (
+                <>
+                  Vea el <span className="text-[#10b981]">demo.</span>
+                </>
+              )}
             </h1>
-            <p className="mx-auto mt-10 max-w-lg text-base font-medium leading-relaxed text-zinc-400 sm:mt-12 sm:text-lg">
+            <p className="mx-auto mt-5 max-w-lg text-center text-base font-medium leading-relaxed text-zinc-300 md:mt-6 md:text-lg">
               {copy.subtitle}
             </p>
 
-            <div className="relative mt-8 w-full overflow-hidden border border-[#27272A] bg-[#09090b]">
+            <div className="relative mt-10 w-full overflow-hidden border border-white/15 bg-[#09090b] md:mt-12">
               <div className="relative aspect-video w-full">
                 <iframe
                   src={`https://www.youtube-nocookie.com/embed/${DEMO_VIDEO_ID}?rel=0`}
@@ -140,138 +163,178 @@ const Start = () => {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={scrollToBook}
-              className="mt-8 inline-flex min-h-[48px] w-full items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto"
-            >
-              {copy.bookPrimary}
-            </button>
-          </div>
-        </section>
-
-        <section
-          id="book"
-          className="relative z-10 scroll-mt-20 border-t border-[#27272A] px-4 pb-10 pt-14 sm:px-6 sm:pb-12 sm:pt-20"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative z-10 mx-auto w-full max-w-4xl"
-          >
-            <div className="mb-5 text-center">
-              <h2 className="font-display text-4xl font-black uppercase leading-[0.92] tracking-tighter sm:text-5xl md:text-6xl">
-                <span className="block text-foreground">{copy.bookTitleLead}</span>
-                <span className="mt-3 block text-[#10b981]">{copy.bookTitleAccent}</span>
-              </h2>
-              <p className="mx-auto mt-10 max-w-xl text-base font-medium text-zinc-400 sm:mt-12">
-                {copy.bookBody}
-              </p>
-            </div>
-
-            <div className="overflow-hidden rounded-xl border border-[#27272A] bg-white leading-[0] [&_iframe]:block">
-              <InlineWidget
-                url={`https://calendly.com/nico-carrillodynamics/15-minute-strategy-session?hide_event_type_details=1&hide_gdpr_banner=1&locale=${lang === "en" ? "en" : "es"}`}
-                styles={{
-                  height: `${calendlyHeight}px`,
-                  minWidth: "100%",
-                  width: "100%",
-                  border: "none",
-                  overflow: "hidden",
-                }}
-                pageSettings={{
-                  backgroundColor: "ffffff",
-                  hideEventTypeDetails: true,
-                  hideLandingPageDetails: true,
-                  primaryColor: "10b981",
-                  textColor: "1a1a1a",
-                }}
-              />
+            <div className="mt-8 flex justify-center md:mt-10">
+              <button
+                type="button"
+                onClick={scrollToBook}
+                className="inline-flex min-h-14 w-full items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto"
+              >
+                {copy.bookCta}
+              </button>
             </div>
           </motion.div>
         </section>
 
-        <section className="relative z-10 overflow-hidden border-t border-[#27272A] px-4 py-20 sm:px-6 sm:py-24">
+        {/* Book: covers + Cal, same language as /book */}
+        <section id="book" className="relative scroll-mt-24 overflow-hidden px-6 pb-20 pt-10 md:pb-28 md:pt-16">
           <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.12),transparent_55%)]"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 44% 48% at 82% 30%, rgba(16,185,129,0.12) 0%, transparent 60%), radial-gradient(ellipse 36% 40% at 18% 78%, rgba(56,189,248,0.04) 0%, transparent 70%)",
+            }}
             aria-hidden
           />
-          <div className="pointer-events-none absolute -right-8 bottom-[-10%] opacity-[0.06]" aria-hidden>
-            <img src="/bull_PNGs/vect.bull.svg" alt="" className="h-56 w-56 object-contain" decoding="async" />
-          </div>
 
-          <div className="relative z-10 mx-auto grid max-w-4xl gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] md:items-end md:gap-14">
-            <div className="space-y-6 text-center md:text-left">
-              <h2 className="font-display text-3xl font-black uppercase tracking-tighter text-white sm:text-4xl md:text-5xl">
-                <span className="block">{copy.demosEyebrow}</span>
-                <span className="mt-1 block text-[#10b981]">
-                  {lang === "en" ? "Try a shop app." : "Pruebe una app."}
-                </span>
+          <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-16">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, ease }}
+              className="lg:sticky lg:top-28"
+            >
+              <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+                {en ? (
+                  <>
+                    <span className="block">Book your</span>
+                    <span className="block text-[#10b981]">call.</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="block">Agende su</span>
+                    <span className="block text-[#10b981]">llamada.</span>
+                  </>
+                )}
               </h2>
-              <p className="mx-auto max-w-md text-base font-medium leading-relaxed text-zinc-400 md:mx-0">
-                {copy.demosBody}
+              <p className="mt-5 max-w-md text-base font-medium leading-relaxed text-zinc-300 md:mt-6 md:text-lg">
+                <span className="block">{copy.bookLead}</span>
+                <span className="mt-1 block text-zinc-400">{copy.bookPitch}</span>
               </p>
-              <a
-                href={hubHome}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-[#10b981] px-6 py-3.5 text-sm font-bold uppercase tracking-wide text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto"
-              >
-                {copy.openHub}
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </div>
 
-            <div>
-              <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.16em] text-zinc-300 md:text-left">
-                {lang === "en" ? "Available trades" : "Oficios disponibles"}
+              <ol className="mt-10 space-y-0 border-t border-white/10 md:mt-12">
+                {covers.map((c) => (
+                  <li key={c.n} className="border-b border-white/10 py-5 md:py-6">
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-mono text-[10px] font-bold text-[#10b981]/80">
+                        {c.n.padStart(2, "0")}
+                      </span>
+                      <p className="font-display text-lg font-black uppercase tracking-normal text-white md:text-xl">
+                        {c.title.replace(/\.$/, "")}
+                      </p>
+                    </div>
+                    <p className="mt-2 pl-8 text-base leading-relaxed text-zinc-400 md:text-[1.05rem]">
+                      {c.body}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: 0.06, ease }}
+              className="relative"
+            >
+              <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#10b981]/90">
+                {copy.pickTime}
               </p>
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4">
-                {TRADE_LINKS.map((trade) => {
-                  const label = lang === "en" ? trade.labelEn : trade.labelEs;
-                  const isCustom = trade.id === "custom";
-                  const Icon = TRADE_ICONS[trade.id] ?? Wrench;
-                  const className = `group flex min-h-[64px] items-center gap-3 rounded-md border px-3.5 py-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#10b981]/55 hover:bg-[#10b981]/10 ${
-                    isCustom
-                      ? "border-[#10b981]/40 bg-[#10251c]/80 text-zinc-50"
-                      : "border-white/15 bg-[#121214]/80 text-zinc-50"
-                  }`;
-                  const icon = (
-                    <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border transition-colors ${
-                        isCustom
-                          ? "border-[#10b981]/45 bg-[#10b981]/15 text-[#10b981]"
-                          : "border-white/10 bg-black/30 text-[#10b981] group-hover:border-[#10b981]/40"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4" aria-hidden />
-                    </span>
-                  );
-                  return (
-                    <li key={trade.id} className={isCustom ? "col-span-2" : undefined}>
-                      {isCustom ? (
-                        <Link to="/book?trade=custom" className={className}>
-                          {icon}
-                          <span className="text-sm font-semibold tracking-wide">{label}</span>
-                        </Link>
-                      ) : (
+              <div className="overflow-hidden border border-white/15">
+                <CalBooking />
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Trades: same job as homepage VideoGate */}
+        <section className="relative z-10 overflow-hidden px-6 pb-20 pt-16 md:pb-28 md:pt-24">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 70% at 88% 48%, rgba(16,185,129,0.16) 0%, transparent 58%), radial-gradient(ellipse 36% 42% at 72% 28%, rgba(56,189,248,0.06) 0%, transparent 70%), radial-gradient(ellipse 34% 40% at 78% 78%, rgba(132,204,22,0.06) 0%, transparent 70%)",
+            }}
+            aria-hidden
+          />
+
+          <motion.div
+            className="relative z-10 mx-auto max-w-6xl"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.45, ease }}
+          >
+            <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
+              <div>
+                <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white md:text-5xl lg:text-6xl">
+                  <span className="block">{copy.demosTitle}</span>
+                  <span className="mt-1 block text-[#10b981]">{copy.demosAccent}</span>
+                </h2>
+                <p className="mt-6 max-w-md text-base font-medium leading-relaxed text-zinc-300 md:text-lg">
+                  {copy.demosBody}
+                </p>
+                <div className="mt-9">
+                  <a
+                    href={hubHome}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
+                  >
+                    {copy.buildYours}
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <ul className="grid grid-cols-2 gap-3 sm:gap-5">
+                  {demos.map((trade) => {
+                    const label =
+                      trade.id === "construction"
+                        ? en
+                          ? "Contracting"
+                          : "Contratación"
+                        : en
+                          ? trade.labelEn
+                          : trade.labelEs;
+                    const Icon = TRADE_ICONS[trade.id] ?? Wrench;
+                    const accent = TRADE_ACCENT[trade.id] ?? "";
+                    return (
+                      <li key={trade.id}>
                         <a
                           href={hubTradeUrl(trade.hubTrade)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={className}
+                          className={`group flex min-h-[88px] flex-col items-start gap-3 rounded-lg border border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] px-3.5 py-4 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:bg-[#10b981]/10 sm:min-h-[96px] sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-5 ${accent}`}
                         >
-                          {icon}
-                          <span className="text-sm font-semibold tracking-wide">{label}</span>
+                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-[#10b981] transition-colors group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15 sm:h-12 sm:w-12">
+                            <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
+                          </span>
+                          <span className="min-w-0 text-sm font-bold leading-snug tracking-wide sm:text-lg">
+                            {label}
+                          </span>
                         </a>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {custom ? (
+                  <Link
+                    to="/book?trade=custom"
+                    className="group flex min-h-[72px] items-center gap-4 rounded-lg border border-[#10b981]/40 bg-[#10251c]/80 px-5 py-5 text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:border-[#10b981]/60 hover:bg-[#10b981]/15"
+                  >
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-[#10b981]/45 bg-[#10b981]/15 text-[#10b981]">
+                      <Wrench className="h-6 w-6" aria-hidden />
+                    </span>
+                    <span className="text-lg font-bold tracking-wide">
+                      {en ? custom.labelEn : custom.labelEs}
+                    </span>
+                  </Link>
+                ) : null}
+              </div>
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
 
