@@ -317,8 +317,8 @@ function useFitWidth(
       const transform = textTransform === "uppercase" ? (s: string) => s.toUpperCase() : (s: string) => s;
       const space = letterSpacing === "normal" ? 0 : Number.parseFloat(letterSpacing) || 0;
 
-      let lo = 18;
-      let hi = Math.min(200, width * 0.58);
+      let lo = 28;
+      let hi = Math.min(220, width * 0.72);
       for (let i = 0; i < 24; i++) {
         const mid = (lo + hi) / 2;
         ctx.font = `${fontWeight} ${mid}px ${fontFamily}`;
@@ -834,16 +834,7 @@ const Hero = (_props: HeroProps) => {
         }}
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.14] mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-        }}
-        aria-hidden
-      />
-
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-5 px-6 pb-10 pt-24 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-x-12 md:gap-y-0 md:pb-12 md:pt-28 lg:gap-x-16">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-6 px-6 pb-16 pt-28 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:gap-x-12 md:gap-y-0 md:pb-20 md:pt-32 lg:gap-x-16">
         {/*
           Mobile: `contents` lets children participate in the parent grid with order
           (headline → metaphor → subtext → CTAs).
@@ -895,8 +886,8 @@ const Hero = (_props: HeroProps) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.12 }}
-            className={`order-3 max-w-xl font-medium leading-snug text-zinc-200 md:mt-7 lg:mt-8 ${
-              en ? "text-lg md:text-xl" : "text-base md:text-lg"
+            className={`order-3 max-w-xl font-medium leading-relaxed text-zinc-200 md:mt-8 lg:mt-10 ${
+              en ? "text-xl md:text-2xl" : "text-lg md:text-xl"
             }`}
           >
             {en
@@ -908,7 +899,7 @@ const Hero = (_props: HeroProps) => {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.18 }}
-            className="order-4 mt-2 flex w-full max-w-md flex-col items-stretch gap-5 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 md:mt-8"
+            className="order-4 mt-4 flex w-full max-w-md flex-col items-stretch gap-5 sm:max-w-none sm:flex-row sm:items-center sm:gap-4 md:mt-10"
           >
             <Link
               to="/book"
