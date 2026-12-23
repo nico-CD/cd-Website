@@ -52,8 +52,8 @@ const Hero = () => {
             className="mt-8 max-w-xl text-base font-medium leading-relaxed text-zinc-200 md:mt-10 md:text-xl"
           >
             {en
-              ? "We build the shop app your clients request work on, and the job board you track it on, from intake to paid."
-              : "Armamos la app de taller donde sus clientes piden el trabajo, y el tablero de trabajos donde usted lo sigue, desde la captación hasta el cobro."}
+              ? "We build the shop app your clients request work on, with the job board you track it on, from intake to paid."
+              : "Armamos la app de taller donde sus clientes piden el trabajo, con el tablero de trabajos donde usted lo sigue, desde la captación hasta el cobro."}
           </motion.p>
 
           <motion.div

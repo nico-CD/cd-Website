@@ -119,6 +119,16 @@
   .tech-mono {
     font-family: "JetBrains Mono", ui-monospace, monospace;
   }
+
+  /* Keep Cal.com from stretching Book/Start into a long slot list. */
+  .cal-booking-shell,
+  .cal-booking-shell .cal-inline-container {
+    max-height: min(42rem, calc(100svh - 10rem));
+  }
+
+  .cal-booking-shell iframe {
+    max-height: min(42rem, calc(100svh - 10rem)) !important;
+  }
 }
 
 @layer utilities {

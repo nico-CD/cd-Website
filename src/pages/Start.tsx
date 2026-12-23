@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { HardHat, Languages, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
+import { HardHat, Snowflake, Sprout, Trash2, Wrench } from "lucide-react";
 import Footer from "@/components/Footer";
 import SEOManager from "@/components/SEOManager";
 import { CalBooking } from "@/components/CalBooking";
@@ -58,8 +58,8 @@ const Start = () => {
           "Seventy seconds on the shop apps we build for local operators. Then book a call or try a live trade demo.",
         videoTitle: "Carrillo Dynamics demo walk-through",
         bookCta: "Book a call",
-        bookLead: "Fifteen minutes. Shop app made for you.",
-        bookPitch: "No pitch deck.",
+        bookLead: "Fifteen minutes. No pitch deck.",
+        bookPitch: "Shop app made for you.",
         pickTime: "Pick a time",
         demosTitle: "Pick your trade.",
         demosAccent: "Try a shop app.",
@@ -73,8 +73,8 @@ const Start = () => {
           "Setenta segundos de las apps que armamos para operadores locales. Luego agende una llamada o pruebe un demo en vivo.",
         videoTitle: "Recorrido demo de Carrillo Dynamics",
         bookCta: "Agende su llamada",
-        bookLead: "Quince minutos. App de taller hecha para usted.",
-        bookPitch: "Sin presentación de ventas.",
+        bookLead: "Quince minutos. Sin presentación de ventas.",
+        bookPitch: "App de taller hecha para usted.",
         pickTime: "Elija una hora",
         demosTitle: "Elija su oficio.",
         demosAccent: "Pruebe una app.",
@@ -102,7 +102,7 @@ const Start = () => {
                 className="h-full w-full object-contain transition-transform group-hover:scale-105"
               />
             </div>
-            <span className="truncate text-[11px] font-black uppercase tracking-[0.2em] text-foreground sm:text-xs">
+            <span className="truncate text-sm font-semibold text-foreground">
               Carrillo Dynamics
             </span>
           </a>
@@ -110,9 +110,8 @@ const Start = () => {
             type="button"
             aria-label={copy.langAria}
             onClick={() => setLanguage(en ? "es" : "en")}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border border-zinc-800 px-3 text-[11px] font-black uppercase tracking-[0.2em] text-zinc-400 transition-all hover:border-[#10b981] hover:bg-zinc-900/50 hover:text-white"
+            className="inline-flex min-h-10 min-w-10 items-center justify-center border border-white/25 px-2.5 text-sm font-medium text-zinc-300 transition-colors hover:border-white/50 hover:text-white"
           >
-            <Languages className="h-3.5 w-3.5" aria-hidden />
             {copy.langToggle}
           </button>
         </div>
@@ -136,7 +135,7 @@ const Start = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease }}
           >
-            <h1 className="text-center font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+            <h1 className="text-center font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-white sm:text-5xl md:text-6xl">
               {en ? (
                 <>
                   Watch the <span className="text-[#10b981]">demo.</span>
@@ -168,7 +167,7 @@ const Start = () => {
               <button
                 type="button"
                 onClick={scrollToBook}
-                className="inline-flex min-h-14 w-full items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#10b981] px-7 py-3 text-sm font-bold text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto"
               >
                 {copy.bookCta}
               </button>
@@ -187,15 +186,15 @@ const Start = () => {
             aria-hidden
           />
 
-          <div className="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-16">
+          <div className="relative z-10 mx-auto grid max-w-7xl gap-12 xl:grid-cols-[minmax(20rem,24rem)_minmax(40rem,1fr)] xl:items-start xl:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, ease }}
-              className="lg:sticky lg:top-28"
+              className="xl:sticky xl:top-28"
             >
-              <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl">
+              <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-white sm:text-5xl">
                 {en ? (
                   <>
                     <span className="block">Book your</span>
@@ -220,7 +219,7 @@ const Start = () => {
                       <span className="font-mono text-[10px] font-bold text-[#10b981]/80">
                         {c.n.padStart(2, "0")}
                       </span>
-                      <p className="font-display text-lg font-black uppercase tracking-normal text-white md:text-xl">
+                      <p className="font-display text-lg font-extrabold uppercase tracking-[0.02em] text-white md:text-xl">
                         {c.title.replace(/\.$/, "")}
                       </p>
                     </div>
@@ -239,7 +238,7 @@ const Start = () => {
               transition={{ duration: 0.5, delay: 0.06, ease }}
               className="relative"
             >
-              <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#10b981]/90">
+              <p className="mb-3 text-sm font-medium text-[#10b981]">
                 {copy.pickTime}
               </p>
               <div className="overflow-hidden border border-white/15">
@@ -269,7 +268,7 @@ const Start = () => {
           >
             <div className="relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end lg:gap-16">
               <div>
-                <h2 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white md:text-5xl lg:text-6xl">
+                <h2 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-white md:text-5xl lg:text-6xl">
                   <span className="block">{copy.demosTitle}</span>
                   <span className="mt-1 block text-[#10b981]">{copy.demosAccent}</span>
                 </h2>
@@ -279,7 +278,7 @@ const Start = () => {
                 <div className="mt-9">
                   <a
                     href={hubHome}
-                    className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
+                    className="inline-flex min-h-12 items-center justify-center rounded-md bg-[#10b981] px-7 py-3 text-sm font-bold text-zinc-950 transition-colors hover:bg-[#0ea672]"
                   >
                     {copy.buildYours}
                   </a>

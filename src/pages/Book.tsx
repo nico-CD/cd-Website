@@ -13,9 +13,9 @@ const Book = () => {
   const covers = CALL_COVERS[en ? "en" : "es"];
 
   const bookLead = en
-    ? "Fifteen minutes. Shop app made for you."
-    : "Quince minutos. App de taller hecha para usted.";
-  const bookPitch = en ? "No pitch deck." : "Sin presentación de ventas.";
+    ? "Fifteen minutes. No pitch deck."
+    : "Quince minutos. Sin presentación de ventas.";
+  const bookPitch = en ? "Shop app made for you." : "App de taller hecha para usted.";
   const bookLine = `${bookLead} ${bookPitch}`;
 
   return (
@@ -36,14 +36,14 @@ const Book = () => {
       <Navbar />
 
       <main id="main" tabIndex={-1} className="relative z-10 pb-20 pt-28 md:pb-28 md:pt-36">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:items-start lg:gap-16">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 xl:grid-cols-[minmax(20rem,24rem)_minmax(40rem,1fr)] xl:items-start xl:gap-12">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:sticky lg:top-28"
+            className="xl:sticky xl:top-28"
           >
-            <h1 className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            <h1 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-white sm:text-5xl">
               {en ? (
                 <>
                   <span className="block">Book your</span>
@@ -68,7 +68,7 @@ const Book = () => {
                     <span className="font-mono text-[10px] font-bold text-[#10b981]/80">
                       {c.n.padStart(2, "0")}
                     </span>
-                    <p className="font-display text-lg font-black uppercase tracking-normal text-white md:text-xl">
+                    <p className="font-display text-lg font-extrabold uppercase tracking-[0.02em] text-white md:text-xl">
                       {c.title.replace(/\.$/, "")}
                     </p>
                   </div>
@@ -86,7 +86,7 @@ const Book = () => {
             transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="relative"
           >
-            <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-[#10b981]/90">
+            <p className="mb-3 text-sm font-medium text-[#10b981]">
               {en ? "Pick a time" : "Elija una hora"}
             </p>
             <div className="overflow-hidden border border-white/15">
