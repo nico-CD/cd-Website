@@ -26,6 +26,7 @@ const ArticleDetail = React.lazy(() => import("./pages/ArticleDetail"));
 const Book = React.lazy(() => import("./pages/Book"));
 const Start = React.lazy(() => import("./pages/Start"));
 const Tools = React.lazy(() => import("./pages/Tools"));
+const About = React.lazy(() => import("./pages/About"));
 
 const queryClient = new QueryClient();
 
@@ -77,6 +78,7 @@ const App = () => (
                   <Route path="/privacy" element={<PrivacyPolicy />} />
                   <Route path="/terms" element={<TermsConditions />} />
                   <Route path="/faq" element={<FAQPage />} />
+                  <Route path="/about" element={<About />} />
                   <Route path="/unsubscribed" element={<Unsubscribed />} />
                   <Route path="/resources" element={<ArticlesPage />} />
                   <Route path="/resources/:id" element={<ArticleDetail />} />

@@ -55,7 +55,7 @@ const ArticlesPage = () => {
           className="relative space-y-10"
         >
           <div className="max-w-3xl space-y-4">
-            <h1 className="font-display text-5xl font-black uppercase leading-[0.9] tracking-tighter text-foreground sm:text-6xl md:text-7xl">
+            <h1 className="font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-foreground sm:text-5xl md:text-6xl">
               {t.pageTitles.articles.main}{" "}
               <span className="text-[#10b981]">{t.pageTitles.articles.accent}.</span>
             </h1>
@@ -87,12 +87,12 @@ const ArticlesPage = () => {
                   </picture>
                 </div>
               )}
-              <div className="flex flex-col justify-between space-y-8 p-8 md:p-10">
+              <div className="flex flex-col justify-between space-y-6 p-5 sm:p-8 md:p-10">
                 <div className="space-y-4">
                   <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#10b981]">
                     {lang === "en" ? "Featured" : "Destacado"}
                   </p>
-                  <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white transition-colors group-hover:text-[#34d399] md:text-4xl">
+                  <h2 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-[0.02em] text-white transition-colors group-hover:text-[#34d399] md:text-4xl">
                     {featured.title}
                   </h2>
                   <p className="text-base font-medium leading-relaxed text-zinc-300 md:text-lg">
@@ -115,7 +115,7 @@ const ArticlesPage = () => {
               <Link
                 key={article.id}
                 to={`/resources/${article.id}`}
-                className="group flex h-full flex-col justify-between border border-[#27272A] bg-[#0c0c0e]/90 p-7 transition-colors hover:border-[#10b981]/40 md:p-8"
+                className="group flex h-full flex-col justify-between border border-[#27272A] bg-[#0c0c0e]/90 p-5 transition-colors hover:border-[#10b981]/40 md:p-8"
               >
                 <div className="space-y-4">
                   {insightImages[article.id] && (
@@ -134,7 +134,7 @@ const ArticlesPage = () => {
                       </picture>
                     </div>
                   )}
-                  <h2 className="font-display text-2xl font-black uppercase tracking-tight text-foreground transition-colors group-hover:text-[#10b981] md:text-3xl">
+                  <h2 className="font-display text-xl font-extrabold uppercase leading-tight tracking-[0.02em] text-foreground transition-colors group-hover:text-[#10b981] md:text-3xl">
                     {article.title}
                   </h2>
                   <p className="line-clamp-3 text-base font-medium leading-relaxed text-zinc-300">

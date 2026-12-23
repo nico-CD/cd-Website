@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "./LanguageProvider";
 import { cn } from "@/lib/utils";
-import { DEMO_HUB_URL } from "@/data/trades";
+import { TRY_PATH } from "@/data/trades";
 
 const ArticleSidebar = () => {
   const { lang, t } = useTranslation();
@@ -43,14 +43,12 @@ const ArticleSidebar = () => {
             >
               {lang === "en" ? "Book a call" : "Agende su llamada"}
             </Link>
-            <a
-              href={DEMO_HUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={TRY_PATH}
               className="block px-4 text-xs font-black uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-[#10b981]"
             >
               {lang === "en" ? "Try a demo" : "Pruebe un demo"}
-            </a>
+            </Link>
             <Link
               to="/faq"
               className="block px-4 text-xs font-black uppercase tracking-[0.1em] text-zinc-400 transition-colors hover:text-[#10b981]"

@@ -1,74 +1,70 @@
 import { Mail, MapPin } from "lucide-react";
 import { useTranslation } from "./LanguageProvider";
 import { Link } from "react-router-dom";
-import { DEMO_HUB_URL } from "@/data/trades";
+import { TRY_PATH } from "@/data/trades";
+
+const footerLinkClass =
+  "text-sm font-medium text-zinc-300 transition-colors hover:text-white";
 
 const Footer = () => {
   const { lang, t } = useTranslation();
+  const en = lang === "en";
+
+  const links = [
+    { to: "/book", label: t.nav.strategy, accent: true },
+    { to: TRY_PATH, label: en ? "Try a demo" : "Pruebe un demo" },
+    { to: "/tools", label: en ? "Calculators" : "Calculadoras" },
+    { to: "/resources", label: t.nav.articles },
+    { to: "/about", label: en ? "About" : "Nosotros" },
+    { to: "/faq", label: "FAQ" },
+    { to: "/terms", label: t.nav.terms },
+    { to: "/privacy", label: t.nav.privacy },
+  ];
 
   return (
-    <footer className="relative z-10 bg-[#07090c] px-6 pb-10 pt-8 md:pb-12 md:pt-10 transition-colors duration-300">
-      <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:gap-12 md:items-start">
-        <div className="space-y-4">
+    <footer className="relative z-10 border-t border-white/10 bg-[#07090c] px-6 py-10 font-sans md:py-12">
+      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
+        <div>
           <div className="flex items-center gap-3">
             <img
               src="/bull_PNGs/vect.bull.svg"
               alt=""
               className="h-8 w-8 object-contain"
             />
-            <span className="text-sm font-black uppercase tracking-[0.2em] text-foreground">
-              Carrillo Dynamics LLC
-            </span>
+            <span className="text-sm font-semibold text-white">Carrillo Dynamics LLC</span>
           </div>
-          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#10b981]/90">
-            {lang === "en" ? "Shop apps for trades." : "Apps de taller para oficios."}
+          <p className="mt-3 text-sm font-medium text-zinc-300">
+            {en ? "Shop apps for trades." : "Apps de taller para oficios."}
           </p>
-          <div className="space-y-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+          <div className="mt-5 space-y-2 text-sm font-medium text-zinc-300">
             <a
               href="mailto:engineering@carrillodynamics.com"
-              className="flex items-center gap-2 transition-colors hover:text-foreground"
+              className="flex items-center gap-2 transition-colors hover:text-white"
             >
-              <Mail className="h-3 w-3 opacity-60" />
-              {lang === "en" ? "Email Us" : "Escríbanos"}
+              <Mail className="h-4 w-4" />
+              {en ? "Email us" : "Escríbanos"}
             </a>
-            <div className="flex items-center gap-2 opacity-60">
-              <MapPin className="h-3 w-3" />
+            <div className="flex items-center gap-2">
+              <MapPin className="h-4 w-4" />
               Chicago, IL
             </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground md:justify-end">
-          <Link
-            to="/book"
-            className="text-[#10b981] transition-colors hover:text-[#0ea672]"
-          >
-            {t.nav.strategy}
-          </Link>
-          <a
-            href={DEMO_HUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
-          >
-            {lang === "en" ? "Try a demo" : "Pruebe un demo"}
-          </a>
-          <Link to="/tools" className="transition-colors hover:text-foreground">
-            {lang === "en" ? "Calculators" : "Calculadoras"}
-          </Link>
-          <Link to="/resources" className="transition-colors hover:text-foreground">
-            {t.nav.articles}
-          </Link>
-          <Link to="/faq" className="transition-colors hover:text-foreground">
-            FAQ
-          </Link>
-          <Link to="/terms" className="transition-colors hover:text-foreground">
-            {t.nav.terms}
-          </Link>
-          <Link to="/privacy" className="transition-colors hover:text-foreground">
-            {t.nav.privacy}
-          </Link>
-        </div>
+        <nav
+          className="grid grid-cols-2 gap-x-8 gap-y-3 self-start md:justify-self-end"
+          aria-label={en ? "Footer" : "Pie de página"}
+        >
+          {links.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className={link.accent ? "text-sm font-medium text-[#10b981] transition-colors hover:text-[#0ea672]" : footerLinkClass}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
       </div>
     </footer>
   );

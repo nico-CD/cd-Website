@@ -280,7 +280,7 @@ export const i18nData: Record<Language, I18nContent> = {
             },
             {
                 q: "What does Carrillo Dynamics actually do?",
-                a: "We're operations and automation engineers. We engineer and ship shop apps for local service businesses: intake to owner board, not slide decks. Book 15 minutes and we'll map the baseline for your trade."
+                a: "Carrillo Dynamics LLC is an operations and automation engineering agency in Chicago. We engineer and ship shop apps for local service businesses: intake to owner board. Book 15 minutes and we'll map the baseline for your trade."
             },
             {
                 q: "Do you work in English and Spanish?",
@@ -626,7 +626,7 @@ I'm not here to sell you a pretty website or a buzzword deck. I'm here to help y
             },
             {
                 q: "¿Qué hace realmente Carrillo Dynamics?",
-                a: "Somos ingenieros de operaciones y automatización. Diseñamos y entregamos apps de taller para negocios de servicios locales: de la captación al tablero de dueño, no presentaciones. Reserve 15 minutos y armamos el punto de partida de su oficio."
+                a: "Carrillo Dynamics LLC es una agencia de ingeniería de operaciones y automatización en Chicago. Diseñamos y entregamos apps de taller para negocios de servicios locales: de la captación al tablero de dueño. Reserve 15 minutos y armamos el punto de partida de su oficio."
             },
             {
                 q: "¿Trabajan en inglés y español?",

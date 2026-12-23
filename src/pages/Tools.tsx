@@ -397,7 +397,7 @@ const Tools = () => {
             >
               {en ? (
                 <>
-                  <span className="block text-white">Keep the money</span>
+                  <span className="block text-white">Keep money</span>
                   <span className="mt-0.5 block text-[#10b981] sm:mt-1">on the table.</span>
                 </>
               ) : (

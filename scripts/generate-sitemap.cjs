@@ -29,6 +29,7 @@ function generate() {
             { path: 'systems', freq: 'weekly', priority: '0.95' },
             { path: 'tools', freq: 'weekly', priority: '0.9' },
             { path: 'faq', freq: 'monthly', priority: '0.8' },
+            { path: 'about', freq: 'monthly', priority: '0.9' },
             { path: 'resources', freq: 'weekly', priority: '0.9' },
             { path: 'book', freq: 'weekly', priority: '0.9' },
             { path: 'start', freq: 'monthly', priority: '0.7' },

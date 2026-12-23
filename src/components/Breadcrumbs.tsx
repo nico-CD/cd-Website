@@ -14,7 +14,7 @@ const Breadcrumbs = () => {
   return (
     <nav 
       aria-label="Breadcrumb" 
-      className="flex items-center space-x-2 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 py-4 px-6 relative z-10"
+      className="sr-only"
     >
       <Link 
         to="/" 
@@ -32,6 +32,7 @@ const Breadcrumbs = () => {
         const readableTitle = (val: string) => {
           if (val === 'articles') return t.nav.articles;
           if (val === 'faq') return t.nav.faq;
+          if (val === 'about') return lang === 'en' ? 'About' : 'Nosotros';
           if (val === 'privacy') return lang === 'en' ? 'Privacy' : 'Privacidad';
           if (val === 'terms') return lang === 'en' ? 'Terms' : 'Términos';
           return val.toUpperCase();

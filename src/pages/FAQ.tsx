@@ -85,8 +85,8 @@ const FAQPage = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.4 }}
         >
-          <p className="font-display text-2xl font-black uppercase leading-snug tracking-normal text-foreground md:text-3xl">
-            {en ? "Still have a gap?" : "¿Todavía tiene un hueco?"}
+          <p className="max-w-2xl text-2xl font-semibold leading-snug text-white md:text-3xl">
+            {en ? "If we didn't answer your question here, call us." : "Si no respondimos su pregunta aquí, llámenos."}
           </p>
           <p className="mt-3 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
             {en
@@ -101,7 +101,7 @@ const FAQPage = () => {
               {en ? "Book a call" : "Agende su llamada"}
             </Link>
             <a
-              href="/#engines"
+              href="/#try"
               className="inline-flex min-h-14 items-center justify-center gap-2 rounded-md border border-white/25 px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-100 transition-colors hover:border-[#10b981]/60 hover:text-white md:text-base"
             >
               {en ? "Pick your trade" : "Elija su oficio"}

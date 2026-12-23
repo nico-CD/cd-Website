@@ -9,7 +9,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SEOManager from "../components/SEOManager";
 import { Button } from "../components/ui/button";
-import { DEMO_HUB_URL } from "@/data/trades";
+import { TRY_PATH } from "@/data/trades";
 
 const insightImages: Record<string, { webp: string; png: string }> = {
   "60-second-lead-rule": { webp: "/insights/insight-1.webp", png: "/insights/insight-1.png" },
@@ -89,15 +89,15 @@ const ArticleDetail = () => {
       <SEOManager title={article.title} description={article.description} type="article" />
       <Navbar />
 
-      <div className="relative flex min-h-screen flex-col bg-background pt-20 print:pt-0 lg:flex-row">
+      <div className="relative flex min-h-screen flex-col bg-background pt-16 print:pt-0 lg:flex-row lg:pt-20">
         <ArticleSidebar />
 
         <main id="main" tabIndex={-1} className="relative flex-1 overflow-x-hidden lg:ml-80 print:ml-0">
-          <div className="relative z-10 mx-auto max-w-6xl space-y-16 px-6 py-12 md:px-12 md:py-20 print:max-w-none print:space-y-3 print:px-0 print:py-0">
+          <div className="relative z-10 mx-auto max-w-6xl space-y-10 px-6 py-5 md:space-y-16 md:px-12 md:py-16 print:max-w-none print:space-y-3 print:px-0 print:py-0">
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-14 print:space-y-3"
+              className="space-y-8 print:space-y-3 md:space-y-14"
             >
               <div className="print-brand mb-1 hidden items-center justify-between border-b-2 border-[#10b981] pb-1 print:flex">
                 <div className="flex items-center gap-1.5">
@@ -120,7 +120,7 @@ const ArticleDetail = () => {
                   {t.articleLabels.backToArchive}
                 </Link>
 
-                <h1 className="font-display text-4xl font-black uppercase leading-[0.95] tracking-tighter text-foreground break-words sm:text-5xl md:text-6xl">
+                <h1 className="font-display text-3xl font-extrabold uppercase leading-[1.08] tracking-[0.02em] text-foreground break-words sm:text-5xl md:text-6xl">
                   {article.title}
                 </h1>
 
@@ -151,6 +151,10 @@ const ArticleDetail = () => {
                 </div>
               </div>
 
+              <p className="text-lg font-medium leading-relaxed text-zinc-300 lg:hidden print:hidden">
+                {article.description}
+              </p>
+
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
                 <div className="space-y-10 lg:col-span-8">
                   {insightImages[article.id] && (
@@ -177,7 +181,7 @@ const ArticleDetail = () => {
                       ),
                       h3: ({ node, ...props }) => (
                         <h3
-                          className="mb-5 mt-14 font-display text-2xl font-black uppercase tracking-tight text-foreground md:text-3xl"
+                          className="mb-4 mt-10 font-display text-2xl font-black uppercase tracking-tight text-foreground md:mb-5 md:mt-14 md:text-3xl"
                           {...props}
                         />
                       ),
@@ -200,7 +204,7 @@ const ArticleDetail = () => {
                   </ReactMarkdown>
                 </div>
 
-                <aside className="space-y-8 lg:col-span-4 print:hidden">
+                <aside className="hidden space-y-8 lg:col-span-4 lg:block print:hidden">
                   <div className="space-y-4 border border-[#10b981]/40 bg-[#0c0c0e]/90 p-6">
                     <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#10b981]">
                       {t.articleLabels.abstract}
@@ -274,6 +278,59 @@ const ArticleDetail = () => {
                 </aside>
               </div>
 
+              {isPhilosophy ? (
+                <div className="border border-[#10b981]/40 bg-[#0c0c0e]/90 p-5 lg:hidden print:hidden">
+                  <div className="space-y-3">
+                    <h2 className="text-sm font-semibold text-[#10b981]">
+                      {lang === "en" ? "Do not press" : "No pulse"}
+                    </h2>
+                    {!eggPressed ? (
+                      <button
+                        type="button"
+                        onClick={() => setEggPressed(true)}
+                        className="inline-flex w-full items-center justify-center rounded-md border border-[#10b981]/40 bg-[#10b981]/10 px-4 py-3 text-sm font-bold text-[#34d399] transition-colors hover:border-[#10b981]/70 hover:bg-[#10b981]/18"
+                      >
+                        {lang === "en" ? "Press this anyway" : "Púlselo igual"}
+                      </button>
+                    ) : (
+                      <div className="space-y-3">
+                        <p className="text-base font-medium leading-relaxed text-zinc-300">
+                          {lang === "en"
+                            ? "Nice. You ignore bad instructions. Operators do that. Now go secure some jobs."
+                            : "Bien. Ignora instrucciones malas. Los operadores hacen eso. Ahora vaya a asegurar trabajos."}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => navigate("/book")}
+                          className="inline-flex w-full items-center justify-center rounded-md bg-[#10b981] px-4 py-3 text-sm font-bold text-zinc-950"
+                        >
+                          {lang === "en" ? "Book a call" : "Agende su llamada"}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="flex flex-col gap-3 lg:hidden print:hidden">
+                <Button
+                  onClick={handlePrint}
+                  variant="outline"
+                  className="h-12 w-full justify-start rounded-md border-[#10b981]/40 text-xs font-bold uppercase tracking-widest hover:bg-[#10b981]/10"
+                >
+                  <Printer className="mr-3 h-4 w-4 text-[#10b981]" />
+                  {t.articleLabels.downloadPdf}
+                </Button>
+                <Button
+                  onClick={handleShare}
+                  variant="outline"
+                  className="h-12 w-full justify-start rounded-md border-[#10b981]/40 text-xs font-bold uppercase tracking-widest hover:bg-[#10b981]/10"
+                >
+                  <Share2 className="mr-3 h-4 w-4 text-[#10b981]" />
+                  {t.articleLabels.shareEntry}
+                </Button>
+              </div>
+
               <div className="flex flex-col gap-3 border-t border-[#27272A] pt-8 sm:flex-row sm:justify-between print:hidden">
                 {prev ? (
                   <Link
@@ -320,14 +377,12 @@ const ArticleDetail = () => {
                       {lang === "en" ? "Book a call" : "Agende su llamada"}
                       <ArrowRight className="ml-3 h-5 w-5" />
                     </Button>
-                    <a
-                      href={DEMO_HUB_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      to={TRY_PATH}
                       className="inline-flex h-14 items-center justify-center rounded-md border border-white/15 px-6 text-sm font-semibold uppercase tracking-wide text-zinc-200 transition-colors hover:border-[#10b981]/50 hover:text-white"
                     >
                       {lang === "en" ? "Try a demo" : "Pruebe un demo"}
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </section>

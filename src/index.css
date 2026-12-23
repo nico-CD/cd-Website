@@ -96,12 +96,23 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight;
+    @apply font-bold tracking-normal;
     font-family: "Archivo", "Figtree", system-ui, sans-serif;
   }
 
   .font-display {
     font-family: "Archivo", "Figtree", system-ui, sans-serif;
+  }
+
+  nav,
+  footer,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  a {
+    font-family: "Figtree", system-ui, sans-serif;
   }
 
   /* Numerical data only — not marketing labels */

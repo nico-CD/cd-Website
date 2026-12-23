@@ -1,39 +1,73 @@
 import { useTranslation } from "./LanguageProvider";
 
+const LINKEDIN_URL = "https://www.linkedin.com/company/carrillo-dynamics-llc";
+
 const StructuredData = () => {
     const { lang } = useTranslation();
 
     const descriptionEn =
-        "Losing jobs? We got your back. We build the shop apps for trades. Your clients book without the phone tag and you run the work from one job board. Book a call. English and Spanish.";
+        "Carrillo Dynamics LLC is an operations and automation engineering agency in Chicago, Illinois. We build shop apps for trades: clients request the work, and the owner runs every job from one board.";
     const descriptionEs =
-        "¿Trabajos perdidos? Aquí estamos. Armamos las apps de taller para oficios. Los clientes agendan sin el teléfono. Usted corre el trabajo desde un tablero. Agende su llamada. Inglés y español.";
+        "Carrillo Dynamics LLC es una agencia de ingeniería de operaciones y automatización en Chicago, Illinois. Construimos apps de taller para oficios: los clientes piden el trabajo y el dueño corre cada trabajo desde un tablero.";
+    const description = lang === "en" ? descriptionEn : descriptionEs;
+
+    const organization = {
+        "@type": "Organization",
+        "@id": "https://carrillodynamics.com/#organization",
+        "name": "Carrillo Dynamics",
+        "legalName": "Carrillo Dynamics LLC",
+        "url": "https://carrillodynamics.com",
+        "logo": "https://carrillodynamics.com/bull_PNGs/vect.bull.png",
+        "email": "engineering@carrillodynamics.com",
+        "foundingDate": "2026-04-17",
+        "foundingLocation": {
+            "@type": "Place",
+            "name": "Chicago, Illinois",
+        },
+        "founder": {
+            "@type": "Person",
+            "name": "Nico Carrillo",
+            "jobTitle": "Owner",
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Chicago",
+            "addressRegion": "IL",
+            "addressCountry": "US",
+        },
+        "sameAs": [LINKEDIN_URL],
+    };
 
     const websiteSchema = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        "name": "Carrillo Dynamics LLC",
+        "@id": "https://carrillodynamics.com/#website",
+        "name": "Carrillo Dynamics",
+        "alternateName": ["Carrillo Dynamics LLC"],
         "url": "https://carrillodynamics.com",
-        "alternateName": ["Carrillo Dynamics", "CD Demos"],
-        "description": lang === "en" ? descriptionEn : descriptionEs,
+        "description": description,
         "inLanguage": ["en", "es"],
-        "publisher": {
-            "@type": "Organization",
-            "name": "Carrillo Dynamics LLC",
-            "url": "https://carrillodynamics.com",
-            "logo": "https://carrillodynamics.com/bull_PNGs/vect.bull.png",
-            "email": "engineering@carrillodynamics.com",
-        },
+        "publisher": { "@id": "https://carrillodynamics.com/#organization" },
     };
 
     const localBusinessSchema = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
+        "@id": "https://carrillodynamics.com/#business",
         "name": "Carrillo Dynamics LLC",
+        "legalName": "Carrillo Dynamics LLC",
+        "alternateName": "Carrillo Dynamics",
         "url": "https://carrillodynamics.com",
         "logo": "https://carrillodynamics.com/bull_PNGs/vect.bull.png",
         "image": "https://carrillodynamics.com/bull_PNGs/vect.bull.png",
         "email": "engineering@carrillodynamics.com",
-        "description": lang === "en" ? descriptionEn : descriptionEs,
+        "description": description,
+        "foundingDate": "2026-04-17",
+        "founder": {
+            "@type": "Person",
+            "name": "Nico Carrillo",
+            "jobTitle": "Owner",
+        },
         "address": {
             "@type": "PostalAddress",
             "addressLocality": "Chicago",
@@ -51,20 +85,18 @@ const StructuredData = () => {
             { "@type": "Country", "name": "United States" },
         ],
         "knowsAbout": [
-            "Service business automation",
+            "Operations and automation engineering",
             "Trade shop apps",
             "Lead intake and dispatch",
             "Bilingual English Spanish shop apps",
-            "HVAC plumbing electrical workflow automation",
         ],
         "brand": {
             "@type": "Brand",
             "name": "Carrillo Dynamics",
             "slogan": lang === "en" ? "Shop apps for trades." : "Apps de taller para oficios.",
         },
-        "sameAs": [
-            "https://demo.carrillodynamics.com",
-        ],
+        "parentOrganization": { "@id": "https://carrillodynamics.com/#organization" },
+        "sameAs": [LINKEDIN_URL],
         "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "sales",
@@ -83,7 +115,7 @@ const StructuredData = () => {
                 "name": "What does Carrillo Dynamics do?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Carrillo Dynamics builds shop apps for local service businesses: the site customers use to request work, and the phone board owners use to run the shop. Book a 15-minute call to map the baseline for your trade.",
+                    "text": "Carrillo Dynamics LLC is an operations and automation engineering agency in Chicago. We build shop apps for local service businesses: the site customers use to request work, and the board owners use to run the shop.",
                 },
             },
             {
@@ -107,7 +139,7 @@ const StructuredData = () => {
                 "name": "How do I get started?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Book a 15-minute call at https://carrillodynamics.com/book. You can also preview live trade demos at https://demo.carrillodynamics.com.",
+                    "text": "Book a 15-minute call at https://carrillodynamics.com/book. You can also try a live shop app at https://carrillodynamics.com/#try.",
                 },
             },
         ],
@@ -115,6 +147,7 @@ const StructuredData = () => {
 
     return (
         <>
+            <script type="application/ld+json">{JSON.stringify({ "@context": "https://schema.org", ...organization })}</script>
             <script type="application/ld+json">{JSON.stringify(websiteSchema)}</script>
             <script type="application/ld+json">{JSON.stringify(localBusinessSchema)}</script>
             <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>

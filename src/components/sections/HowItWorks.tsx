@@ -50,7 +50,7 @@ const HowItWorks = () => {
         {
           n: "03",
           title: "We build your app",
-          description: "We take care of the shop app. You take care of your clients.",
+          description: "We set up the shop app for your trade. You keep running the jobs.",
           Scene: BuildScene,
         },
       ]
@@ -72,21 +72,13 @@ const HowItWorks = () => {
         {
           n: "03",
           title: "Construimos su app",
-          description: "Nosotros cuidamos la app de taller. Usted cuida a sus clientes.",
+          description: "Armamos la app de taller para su oficio. Usted sigue corriendo los trabajos.",
           Scene: BuildScene,
         },
       ];
 
   return (
-    <section className="relative overflow-hidden px-6 pb-24 pt-24 md:pb-32 md:pt-32">
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 52% 48% at 50% 28%, rgba(16,185,129,0.1) 0%, transparent 62%), radial-gradient(ellipse 36% 40% at 8% 78%, rgba(39,52,68,0.35) 0%, transparent 65%)",
-        }}
-        aria-hidden
-      />
+    <section className="relative overflow-hidden bg-[#c9d4db] px-6 pb-20 pt-16 text-[#122027] md:pb-28 md:pt-24">
 
       <div className="relative z-10 mx-auto max-w-6xl">
         <motion.div
@@ -96,17 +88,17 @@ const HowItWorks = () => {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
-          <h2 className="font-display text-4xl font-black uppercase leading-[1.08] tracking-normal text-foreground md:text-6xl lg:text-7xl">
+          <h2 className="font-display text-3xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-[#122027] md:text-5xl">
             {en ? "How we work" : "Cómo trabajamos"}
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base font-medium leading-relaxed text-zinc-400 md:mt-5 md:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#1c2c34] md:text-lg">
             {en
-              ? "Three steps to get your shop app live. No bull."
-              : "Tres pasos para tener su app de taller en vivo. Sin rodeos."}
+              ? "Try a shop, talk through the gaps, then we build yours. No bull."
+              : "Pruebe un taller, hablamos de los huecos y armamos el suyo. Sin rodeos."}
           </p>
         </motion.div>
 
-        <ol className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:gap-10">
+        <ol className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-6 lg:gap-8">
           {steps.map((step, index) => {
             const isActive = reduceMotion ? index === 0 : active === index;
             return (
@@ -116,37 +108,25 @@ const HowItWorks = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.4 }}
-                className="relative flex flex-col items-center text-center"
+                className="relative flex flex-col items-center border border-[#7d909b] bg-[#e7eef1] px-5 py-8 text-center"
               >
-                <motion.div
-                  animate={{
-                    scale: isActive ? 1.04 : 0.96,
-                    opacity: isActive ? 1 : 0.72,
-                  }}
-                  transition={{ duration: 0.45 }}
-                  className="relative"
-                >
-                  <step.Scene active={isActive} />
-                </motion.div>
-                <p
-                  className={`mt-5 font-mono text-xs font-bold uppercase tracking-[0.2em] transition-colors duration-500 ${
-                    isActive ? "text-[#10b981]" : "text-[#10b981]/55"
-                  }`}
-                >
-                  {en ? `Step ${step.n}` : `Paso ${step.n}`}
-                </p>
-                <h3
-                  className={`mt-2.5 font-display text-2xl font-black uppercase leading-snug tracking-normal transition-colors duration-500 md:text-3xl ${
-                    isActive ? "text-zinc-50" : "text-zinc-400"
-                  }`}
-                >
+                <div className="flex h-[188px] w-full items-center justify-center md:h-[168px] lg:h-[204px]">
+                  <div className="origin-center scale-[1.55] md:scale-[1.12] lg:scale-[1.6] xl:scale-[1.7]">
+                    <motion.div
+                      animate={{
+                        scale: isActive ? 1.03 : 1,
+                      }}
+                      transition={{ duration: 0.45 }}
+                      className="relative"
+                    >
+                      <step.Scene active={isActive} />
+                    </motion.div>
+                  </div>
+                </div>
+                <h3 className="mt-4 text-xl font-semibold leading-snug text-[#122027] md:text-2xl">
                   {step.title}
                 </h3>
-                <p
-                  className={`mt-3 max-w-xs text-base font-medium leading-relaxed transition-colors duration-500 md:text-lg ${
-                    isActive ? "text-zinc-300" : "text-zinc-500"
-                  }`}
-                >
+                <p className="mt-3 max-w-xs text-base font-medium leading-relaxed text-[#1c2c34] md:text-lg">
                   {step.description}
                 </p>
                 {index < steps.length - 1 ? (
@@ -158,22 +138,15 @@ const HowItWorks = () => {
         </ol>
 
         <motion.div
-          className="mt-14 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4 md:mt-20"
+          className="mt-16 flex justify-center md:mt-20"
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.35 }}
         >
-          <a
-            href="#engines"
-            className="inline-flex min-h-14 w-full max-w-xs items-center justify-center gap-2 rounded-md bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-950 transition-colors hover:bg-[#0ea672] sm:w-auto md:text-base"
-          >
-            {en ? "Pick your trade" : "Elija su oficio"}
-            <ArrowRight className="h-5 w-5" aria-hidden />
-          </a>
           <Link
             to="/book"
-            className="inline-flex min-h-14 w-full max-w-xs items-center justify-center rounded-md border border-white/25 px-8 py-4 text-sm font-black uppercase tracking-wider text-zinc-100 transition-colors hover:border-[#10b981]/60 hover:text-white sm:w-auto md:text-base"
+            className="inline-flex min-h-12 items-center justify-center border border-[#0b6b4d] bg-[#10b981] px-7 py-3 text-sm font-bold text-zinc-950 shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_2px_0_#0b6b4d,0_8px_14px_-8px_rgba(11,107,77,0.55)] transition-[background-color,transform,box-shadow] hover:bg-[#12c98d] active:translate-y-[2px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_0_0_#0b6b4d]"
           >
             {en ? "Book a call" : "Agende su llamada"}
           </Link>

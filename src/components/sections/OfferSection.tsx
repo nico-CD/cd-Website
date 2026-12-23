@@ -1,13 +1,6 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { BoardProofMock } from "@/components/BoardProofMock";
 import { useTranslation } from "@/components/LanguageProvider";
 import { BoardScene, IntakeScene, MoneyScene } from "@/components/sections/HomeScenes";
 
-/**
- * Product proof: the shop app. Board stays here, not in the hero.
- * One story: proof → how a job runs (intake → board → money).
- */
 const OfferSection = () => {
   const { lang } = useTranslation();
   const en = lang === "en";
@@ -15,35 +8,41 @@ const OfferSection = () => {
   const steps = en
     ? [
         {
-          title: "Job intake",
-          body: "Clients book without phone tag. English and Spanish intake that lands as a real job.",
+          title: "Clients request the work",
+          description:
+            "They open your shop, say what they need, and send it. The request becomes a job, not a text left sitting on your phone.",
           Scene: IntakeScene,
         },
         {
-          title: "Owner board",
-          body: "Every open job in one phone view. Status moves. Cash stays visible.",
+          title: "You run it from the board",
+          description:
+            "The owner board shows what is new, what is scheduled, and what is waiting. You move the job. The same job stays in front of you until it is done.",
           Scene: BoardScene,
         },
         {
-          title: "Money trail",
-          body: "Quoted, done, paid. You see what is still open before the week gets away.",
+          title: "You see what got paid",
+          description:
+            "When the job is finished and paid, it stays marked paid. You can see the money without digging through messages or paper.",
           Scene: MoneyScene,
         },
       ]
     : [
         {
-          title: "Captación de trabajos",
-          body: "Los clientes agendan sin el teléfono. Captación en inglés y español que llega como trabajo real.",
+          title: "Los clientes piden el trabajo",
+          description:
+            "Abren su taller, dicen qué necesitan y lo envían. El pedido se vuelve un trabajo, no un mensaje que se queda en su teléfono.",
           Scene: IntakeScene,
         },
         {
-          title: "Tablero del dueño",
-          body: "Cada trabajo abierto en una vista. El estado se mueve. El dinero se ve.",
+          title: "Usted lo corre desde el tablero",
+          description:
+            "El tablero de dueño muestra lo nuevo, lo agendado y lo que está en espera. Usted mueve el trabajo. El mismo trabajo queda a la vista hasta que termina.",
           Scene: BoardScene,
         },
         {
-          title: "Rastro del dinero",
-          body: "Cotizado, listo, cobrado. Ve lo que sigue abierto antes de que se escape la semana.",
+          title: "Usted ve lo que se cobró",
+          description:
+            "Cuando el trabajo termina y se cobra, queda marcado como pagado. Ve el dinero sin rebuscar en mensajes o papeles.",
           Scene: MoneyScene,
         },
       ];
@@ -51,91 +50,45 @@ const OfferSection = () => {
   return (
     <section
       id="offer"
-      className="relative scroll-mt-20 overflow-hidden px-6 pb-24 pt-28 md:pb-36 md:pt-36"
+      className="relative scroll-mt-28 px-6 py-20 md:py-28"
       aria-labelledby="offer-heading"
     >
-      {/* Local bloom only. Page base color lives on <main>. */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 48% 55% at 16% 42%, rgba(16,185,129,0.14) 0%, transparent 62%), radial-gradient(ellipse 40% 45% at 90% 18%, rgba(56,189,248,0.05) 0%, transparent 70%)",
-        }}
-        aria-hidden
-      />
+      <div className="mx-auto max-w-6xl">
+        <h2
+          id="offer-heading"
+          className="text-center font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-[0.02em] text-white md:text-5xl"
+        >
+          {en ? (
+            "From request to paid."
+          ) : (
+            <>
+              <span className="block">Del pedido</span>
+              <span className="block">al cobro.</span>
+            </>
+          )}
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-base leading-relaxed text-zinc-300 md:text-lg">
+          {en
+            ? "The client asks for the job. You run it on the board. Paid means the job is done and the money is on the record."
+            : "El cliente pide el trabajo. Usted lo corre en el tablero. Cobrado significa que el trabajo terminó y el dinero quedó registrado."}
+        </p>
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-14">
-          <motion.div
-            className="order-2 min-w-0 lg:order-1"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <BoardProofMock compact />
-          </motion.div>
-
-          <motion.div
-            className="order-1 lg:order-2"
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.45, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <h2
-              id="offer-heading"
-              className="font-display text-4xl font-black uppercase leading-[1.05] tracking-normal text-foreground md:text-6xl lg:text-7xl"
+        <ol className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-6">
+          {steps.map((step) => (
+            <li
+              key={step.title}
+              className="flex flex-col items-center border border-white/15 bg-white/[0.03] px-5 py-8 text-center md:px-6"
             >
-              <span className="block">{en ? "Your shop." : "Su taller."}</span>
-              <span className="block text-[#10b981]">{en ? "One app." : "Una app."}</span>
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-300 md:mt-6 md:text-lg">
-              {en
-                ? "Job intake, owner board, and money trail under your name. English and Spanish."
-                : "Captación de trabajos, tablero del dueño y rastro del dinero con su nombre. Inglés y español."}
-            </p>
-
-            <div className="mt-8 md:mt-9">
-              <Link
-                to="/book"
-                className="inline-flex min-h-14 items-center justify-center bg-[#10b981] px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-zinc-950 hover:bg-[#0ea672] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#10b981]"
-              >
-                {en ? "Book a call" : "Agende su llamada"}
-              </Link>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="mt-12 md:mt-14">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#10b981]/90">
-            {en ? "How a job runs" : "Cómo corre un trabajo"}
-          </p>
-
-          <ol className="mt-7 grid gap-9 md:grid-cols-3 md:gap-8">
-            {steps.map(({ title, body, Scene }, i) => (
-              <motion.li
-                key={title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ delay: i * 0.08, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="relative flex flex-col items-center text-center md:items-start md:text-left"
-              >
-                <div className="relative">
-                  <span className="absolute -left-1 -top-1 font-mono text-[10px] font-bold text-[#10b981]/70 md:-left-2">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <Scene />
+              <div className="flex h-[196px] w-full items-center justify-center">
+                <div className="origin-center scale-[1.7]">
+                  <step.Scene active />
                 </div>
-                <h3 className="mt-4 font-display text-xl font-black uppercase tracking-normal text-white md:text-2xl">
-                  {title}
-                </h3>
-                <p className="mt-2.5 max-w-xs text-base leading-relaxed text-zinc-300">{body}</p>
-              </motion.li>
-            ))}
-          </ol>
-        </div>
+              </div>
+              <h3 className="mt-5 text-lg font-semibold text-white">{step.title}</h3>
+              <p className="mt-3 max-w-xs text-base leading-relaxed text-zinc-300">{step.description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

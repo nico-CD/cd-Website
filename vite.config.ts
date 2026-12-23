@@ -12,13 +12,13 @@ export default defineConfig(({ mode }) => ({
     },
     headers: {
       "X-Frame-Options": "DENY",
-      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://grainy-gradients.vercel.app; connect-src 'self' https://n8n.carrillodynamics.com https://buy.stripe.com;"
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com; font-src 'self' https://fonts.gstatic.com https://app.cal.com; img-src 'self' data: https://grainy-gradients.vercel.app https://app.cal.com https://cal.com; connect-src 'self' https://n8n.carrillodynamics.com https://buy.stripe.com https://app.cal.com https://cal.com; frame-src 'self' https://cal.com https://app.cal.com https://hvac.carrillodynamics.com https://waste.carrillodynamics.com https://construction.carrillodynamics.com https://landscaping.carrillodynamics.com;"
     }
   },
   preview: {
     headers: {
       "X-Frame-Options": "DENY",
-      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://grainy-gradients.vercel.app; connect-src 'self' https://n8n.carrillodynamics.com https://buy.stripe.com;"
+      "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://app.cal.com https://cal.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://app.cal.com; font-src 'self' https://fonts.gstatic.com https://app.cal.com; img-src 'self' data: https://grainy-gradients.vercel.app https://app.cal.com https://cal.com; connect-src 'self' https://n8n.carrillodynamics.com https://buy.stripe.com https://app.cal.com https://cal.com; frame-src 'self' https://cal.com https://app.cal.com https://hvac.carrillodynamics.com https://waste.carrillodynamics.com https://construction.carrillodynamics.com https://landscaping.carrillodynamics.com;"
     }
   },
   plugins: [react()].filter(Boolean),

@@ -7,7 +7,7 @@ import SEOManager from "@/components/SEOManager";
 import { CalBooking } from "@/components/CalBooking";
 import { useTranslation } from "@/components/LanguageProvider";
 import { CALL_COVERS } from "@/data/callCovers";
-import { DEMO_HUB_URL, TRADE_LINKS, hubTradeUrl } from "@/data/trades";
+import { TRADE_LINKS, tryTradePath } from "@/data/trades";
 
 const TRADE_ICONS: Record<string, typeof Snowflake> = {
   hvac: Snowflake,
@@ -43,12 +43,13 @@ const Start = () => {
   const custom = TRADE_LINKS.find((t) => t.id === "custom");
 
   const hubHome = useMemo(() => {
-    const url = new URL(DEMO_HUB_URL);
+    const params = new URLSearchParams();
     ["utm_source", "utm_medium", "utm_campaign", "src", "v"].forEach((key) => {
       const val = searchParams.get(key);
-      if (val) url.searchParams.set(key, val);
+      if (val) params.set(key, val);
     });
-    return url.toString();
+    const query = params.toString();
+    return query ? `/?${query}#try` : "/#try";
   }, [searchParams]);
 
   const copy = en
@@ -278,8 +279,6 @@ const Start = () => {
                 <div className="mt-9">
                   <a
                     href={hubHome}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex min-h-14 items-center justify-center rounded-md bg-[#10b981] px-8 py-4 text-base font-bold uppercase text-zinc-950 transition-colors hover:bg-[#0ea672]"
                   >
                     {copy.buildYours}
@@ -303,9 +302,7 @@ const Start = () => {
                     return (
                       <li key={trade.id}>
                         <a
-                          href={hubTradeUrl(trade.hubTrade)}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={tryTradePath(trade.hubTrade)}
                           className={`group flex min-h-[88px] flex-col items-start gap-3 rounded-lg border border-white/20 bg-gradient-to-br from-white/[0.07] to-[#121214] px-3.5 py-4 text-left text-zinc-50 transition-all duration-200 hover:-translate-y-1 hover:bg-[#10b981]/10 sm:min-h-[96px] sm:flex-row sm:items-center sm:gap-4 sm:px-5 sm:py-5 ${accent}`}
                         >
                           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-black/40 text-[#10b981] transition-colors group-hover:border-[#10b981]/50 group-hover:bg-[#10b981]/15 sm:h-12 sm:w-12">
