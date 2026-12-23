@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useTranslation } from "@/components/LanguageProvider";
 
-const STEP_MS = 4400;
+const STEP_MS = 3900;
 
 function RequestNotice({ en, reduceMotion }: { en: boolean; reduceMotion: boolean }) {
   return (
